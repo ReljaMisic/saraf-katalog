@@ -1,0 +1,4298 @@
+{
+  "auditMetadata": {
+    "catalogPath": "/home/antigravity/saraf-katalog/data/catalog.json",
+    "etlScriptPath": "/home/antigravity/saraf-katalog/scripts/build_catalog.py",
+    "frontendScriptPath": "/home/antigravity/saraf-katalog/js/app.js",
+    "sourceExcelPath": "/home/antigravity/upload/Popis robe 2026 novi.xlsx",
+    "auditDate": "2026-12-14",
+    "catalogStats": {
+      "rawExcelRows": 2581,
+      "duplicatesMerged": 27,
+      "totalProducts": 1097,
+      "totalSkus": 2554
+    },
+    "categoriesCount": 6,
+    "subcategoriesCount": 31
+  },
+  "executiveSummary": {
+    "totalProductsAudited": 1097,
+    "totalSkusAudited": 2554,
+    "misclassifiedProductsCount": 92,
+    "erroneousMergesCount": 1,
+    "unmergedSemanticDuplicateFamiliesCount": 64,
+    "missingSpaceOrGluedNameCount": 67,
+    "crypticOrAbbreviatedNameCount": 136,
+    "dinDrawActiveProductsCount": 23,
+    "dinDrawFalsePositivesCount": 1,
+    "keyCriticalFindings": [
+      "build_catalog.py classify_item() contains multiple naive substring collisions ('ugao'->'šestougaoni', 'mast'->'master', 'kljuc'->'prikljucak', 'zavrtanj'->'zavrtanje', 'metar'->'manometar', 'rezica'->'mrezica', 'scotch'->'Scotch busilica') and shadowed dead rules ('makaze za krevet', 'dvokomponenta za beton').",
+      "Critical ETL data loss bug: dedup_key stripped punctuation, erroneously merging 'Burgija HSS Co 15mm' (SAR-1337) into 'Burgija HSS Co 1,5mm' (SAR-1322).",
+      "Critical dimension/standard parsing bugs: glued prefixes truncated decimals ('4.8X32'->'8x32', '3,9x12'->'9x12'); DIN582/580 regex ate 'M' from 'M-6..M-20'; 'DIJAMANT BRUS 125 M14' false-matched DIN 125 washer; 'Lijepljena podloška 4,8' false-matched strength 4,8; 'Nosac krune A4' false-matched stainless A4.",
+      "DIN lookup tables in js/app.js (DIN_WRENCH_HEX, DIN_ALLEN_912, DIN_WASHER_125) are 100% accurate for all currently listed sizes against DIN specs (verified via schrauben-lexikon.de), but miss catalog sizes (M3, M7 in wrench hex; M3, M18, M22, M24, M27, M30 in DIN 125; entire DIN 9021 table) and lack explicit DIN-vs-ISO differentiation warnings.",
+      "SVG technical drawings contain geometric errors: DIN 934/985 hexagon front view has across-corners e=72px < across-flats s=88px (impossible geometry); DIN 7991/965 countersunk cone draws ~66° instead of 90°; DIN 975 branch is dead code (0 products tagged); only 23/1,097 products (2.1%) render technical drawings."
+    ]
+  },
+  "check1_misclassificationsAndCollisions": {
+    "keywordCollisionsSummary": [
+      {
+        "pattern": "\"ugao\" in L656",
+        "hit": "šestougaoni / šestougaona / ugaonik",
+        "affectedCount": 5,
+        "fix": "Use word boundaries / move VIJČANA ROBA fastener & DIN rules before Okov brackets; move Magnetni ugaonik to Zavarivanje."
+      },
+      {
+        "pattern": "\"mast\" in L611",
+        "hit": "master (Rukavica master)",
+        "affectedCount": 1,
+        "fix": "Use word-boundary regex \\bmast\\b and classify HTZ gloves before chemical grease."
+      },
+      {
+        "pattern": "\"dizna\"/\"dizni\" in L608",
+        "hit": "Pištolj TVARDY 1,3 dizna & Komplet za pop dizni 1,4",
+        "affectedCount": 2,
+        "fix": "Spray guns/nozzle kits belong in Farbanje i pneumatika; keep CO2/MIG tips ('dizna 0,8/1mm') in Zavarivanje."
+      },
+      {
+        "pattern": "\"kljuc\" in L596",
+        "hit": "prikljucak (4 pneumatic air couplings)",
+        "affectedCount": 4,
+        "fix": "Use \\bkljuc\\w* word boundary and check pneumatic fittings before Ključevi i gedore."
+      },
+      {
+        "pattern": "\"zavrtanj\" in L683",
+        "hit": "zavrtanje (Držač nastavka za zavrtanje)",
+        "affectedCount": 1,
+        "fix": "Match 'nastavk' (stem) at L604 and use \\bzavrtanj\\b."
+      },
+      {
+        "pattern": "\"metar\" / \"pumpa za\" in L599",
+        "hit": "manometar / pumpanje",
+        "affectedCount": 2,
+        "fix": "Use \\bmetar\\b and \\bpumpa za\\b word boundaries; route manometers/inflators before hand tools."
+      },
+      {
+        "pattern": "\"rezica\" in L647",
+        "hit": "mrezica (SAR-1806)",
+        "affectedCount": 1,
+        "fix": "Use \\brezic[ae]\\b word boundary."
+      },
+      {
+        "pattern": "\"makaze\" in L599",
+        "hit": "makaze za krevet (L650 shadowed dead rule)",
+        "affectedCount": 1,
+        "fix": "Check specific 'makaze za krevet' before generic 'makaze'."
+      },
+      {
+        "pattern": "\"dvokompon\" in L611",
+        "hit": "Dvokomponenta za beton (L637 shadowed dead rule)",
+        "affectedCount": 1,
+        "fix": "Check 'dvokomponenta za beton' before generic 'dvokompon'."
+      },
+      {
+        "pattern": "\"scotch\" in L620",
+        "hit": "Scotch busilica 150mm (Scotch-Brite abrasive wheel)",
+        "affectedCount": 1,
+        "fix": "Match 'scotch' + 'busilica' to Rezne i brusne ploče / Bitovi, ureznice i pribor."
+      },
+      {
+        "pattern": "\"bison\" in L611",
+        "hit": "Bison obostrana traka",
+        "affectedCount": 1,
+        "fix": "Check 'obostrana traka' before brand 'bison'."
+      },
+      {
+        "pattern": "\"traka\" in L620",
+        "hit": "Spaner traka 5m",
+        "affectedCount": 1,
+        "fix": "Check 'spaner' before 'traka'."
+      },
+      {
+        "pattern": "\"sajla\" in L627",
+        "hit": "Zabica sajla A2",
+        "affectedCount": 1,
+        "fix": "Check 'zabica' before 'sajla' within Sajle, lanci."
+      },
+      {
+        "pattern": "\"maska\" in L617 vs \"maska var\"/\"varenje\" in L608",
+        "hit": "7 welding masks split into HTZ",
+        "affectedCount": 7,
+        "fix": "Expand welding mask regex to catch 'maska za var.', 'maska za vare.', 'autom.maska flame', etc."
+      },
+      {
+        "pattern": "\"brusn\" in L389 (missing \"brus\")",
+        "hit": "DIJAMANT BRUS 125 M14 -> DIN 125",
+        "affectedCount": 1,
+        "fix": "Add 'brus' (not just 'brusn') to is_dim_false_pos."
+      },
+      {
+        "pattern": "\"DIN 7985\" in L677",
+        "hit": "Mašinski vijak DIN 7985 in Vijci za lim",
+        "affectedCount": 1,
+        "fix": "Move DIN 7985 to Mašinski vijci (metric pan-head screw, ISO 7045)."
+      },
+      {
+        "pattern": "\"tx \" / \"iveric\" in L680",
+        "hit": "Vijak TX20/TX40/Spid/za iver fell to Specijalni vijci",
+        "affectedCount": 6,
+        "fix": "Use \\btx\\d*\\b, \\biver\\w*, and \\bspid\\b."
+      },
+      {
+        "pattern": "\"pistolj za plast\" in L614 & \"soba\" in L614",
+        "hit": "Pištolj za plastiku 100W (hot glue gun) & Šoba fi12 (MIG nozzle)",
+        "affectedCount": 2,
+        "fix": "Move glue gun to Lepkovi and Šoba fi12 to Zavarivanje."
+      }
+    ],
+    "misclassifiedProducts": [
+      {
+        "productId": "samobuseci-vijak-za-lim-sestougaona-glava-din-7504-k",
+        "productName": "Samobušeći vijak za lim šestougaona glava DIN 7504 K",
+        "skuCount": 5,
+        "sampleSkus": [
+          "SAR-1248",
+          "SAR-2166",
+          "SAR-2165",
+          "SAR-2168",
+          "SAR-2167"
+        ],
+        "sampleRawNames": [
+          "Vijak din7504K 4,8X80",
+          "VIJAK 7504K 5.5X60",
+          "VIJAK 7504K 5.5X70"
+        ],
+        "currentCategory": "okov-galanterija",
+        "currentSubcategory": "Vezni limovi, uglovi i čepovi",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za lim",
+        "ruleCollisionOrCause": "classify_item() L656: \"ugao\" matched inside din_nouns \"šestougaona\" before VIJČANA ROBA rules (L677)",
+        "note": "DIN 7504 K hex-head self-drilling screws belong with samobuseci-vijak-din-7504-k in Vijci za lim."
+      },
+      {
+        "productId": "samobuseci-vijak-za-lim-sestougaona-glava-din-7504-k-a2",
+        "productName": "Samobušeći vijak za lim šestougaona glava DIN 7504 K A2",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2006"
+        ],
+        "sampleRawNames": [
+          "VIJAK A2 7504K 5.5X25"
+        ],
+        "currentCategory": "okov-galanterija",
+        "currentSubcategory": "Vezni limovi, uglovi i čepovi",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za lim",
+        "ruleCollisionOrCause": "classify_item() L656: \"ugao\" matched inside \"šestougaona\" before VIJČANA ROBA rules (L677)",
+        "note": "Stainless A2 DIN 7504 K self-drilling screw belongs in Vijci za lim."
+      },
+      {
+        "productId": "vijak-za-drvo-sestougaoni-din-571",
+        "productName": "Vijak za drvo šestougaoni DIN 571",
+        "skuCount": 4,
+        "sampleSkus": [
+          "SAR-2415",
+          "SAR-2408",
+          "SAR-1235",
+          "SAR-2386"
+        ],
+        "sampleRawNames": [
+          "571 8x220",
+          "571 10x70",
+          "Vijak din571 10x240"
+        ],
+        "currentCategory": "okov-galanterija",
+        "currentSubcategory": "Vezni limovi, uglovi i čepovi",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za drvo i ivericu",
+        "ruleCollisionOrCause": "classify_item() L656: \"ugao\" matched inside din_nouns \"šestougaoni\" before VIJČANA ROBA rules (L680)",
+        "note": "DIN 571 hex wood lag screws belong with vijak-za-drvo-din-571 in Vijci za drvo i ivericu."
+      },
+      {
+        "productId": "vijak-za-drvo-sestougaoni-din-571-a2",
+        "productName": "Vijak za drvo šestougaoni DIN 571 A2",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1236"
+        ],
+        "sampleRawNames": [
+          "Vijak din571 A2 6X60"
+        ],
+        "currentCategory": "okov-galanterija",
+        "currentSubcategory": "Vezni limovi, uglovi i čepovi",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za drvo i ivericu",
+        "ruleCollisionOrCause": "classify_item() L656: \"ugao\" matched inside \"šestougaoni\" before VIJČANA ROBA rules (L680)",
+        "note": "Stainless A2 DIN 571 hex wood screw belongs with vijak-za-drvo-din-571-a2 in Vijci za drvo i ivericu."
+      },
+      {
+        "productId": "magnetni-ugaonik",
+        "productName": "Magnetni ugaonik",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1870"
+        ],
+        "sampleRawNames": [
+          "MAGNETNI UGAONIK 34,5kg"
+        ],
+        "currentCategory": "okov-galanterija",
+        "currentSubcategory": "Vezni limovi, uglovi i čepovi",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zavarivanje i lemljenje",
+        "ruleCollisionOrCause": "classify_item() L656: \"ugao\" matched inside \"ugaonik\" (welding magnetic angle holder, 34.5 kg pull)",
+        "note": "Magnetic welding holder (MAGNETNI UGAONIK 34,5kg) belongs in Zavarivanje i lemljenje (or Alat i oprema), not furniture brackets."
+      },
+      {
+        "productId": "nosac-krune-a4",
+        "productName": "Nosac krune A4",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2435"
+        ],
+        "sampleRawNames": [
+          "Nosac krune A4"
+        ],
+        "currentCategory": "okov-galanterija",
+        "currentSubcategory": "Vezni limovi, uglovi i čepovi",
+        "recommendedCategory": "alat-oprema",
+        "recommendedSubcategory": "Burgije, boreri i krune",
+        "ruleCollisionOrCause": "classify_item() L656: \"nosac\" matched into Vezni limovi; also L419 false-matched \"A4\" as stainless steel A4 (Prohrom)",
+        "note": "Hole saw mandrel/arbor (Bosch-type A4 adapter, positioned in Excel between diamond disc and wood saw) belongs in Burgije, boreri i krune."
+      },
+      {
+        "productId": "brza-spojnica-plast",
+        "productName": "Brza spojnica plast",
+        "skuCount": 2,
+        "sampleSkus": [
+          "SAR-2503",
+          "SAR-2504"
+        ],
+        "sampleRawNames": [
+          "Brza spojnica plast 6mm",
+          "Brza spojnica plast 8mm"
+        ],
+        "currentCategory": "okov-galanterija",
+        "currentSubcategory": "Šarke, baglame i klizači",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Farbanje i pneumatika",
+        "ruleCollisionOrCause": "classify_item() L650: \"spojnica\" in Šarke, baglame i klizači matched plastic pneumatic push-in fittings (6mm/8mm)",
+        "note": "Pneumatic quick-connect push-in air couplings belong in Farbanje i pneumatika."
+      },
+      {
+        "productId": "mrezica",
+        "productName": "Mrezica",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1806"
+        ],
+        "sampleRawNames": [
+          "MREZICA"
+        ],
+        "currentCategory": "okov-galanterija",
+        "currentSubcategory": "Brave, cilindri i katanci",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Ostala oprema i domaćinstvo",
+        "ruleCollisionOrCause": "classify_item() L647: \"rezica\" (door latch) matched as substring inside \"mrezica\"",
+        "note": "Mesh filter/aerator or sleeve (next to sprays in Sheet 62) collided with 'rezica' in Brave, cilindri i katanci; verify exact item (mesh sleeve -> Ankeri, faucet aerator/filter -> Ostala oprema)."
+      },
+      {
+        "productId": "zubcanik-za-mjesalicu",
+        "productName": "Zubčanik za mješalicu",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-0851"
+        ],
+        "sampleRawNames": [
+          "Zubčanik za mješalicu"
+        ],
+        "currentCategory": "okov-galanterija",
+        "currentSubcategory": "Vezni limovi, uglovi i čepovi",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Ostala oprema i domaćinstvo",
+        "ruleCollisionOrCause": "classify_item() L656: \"zubcanik\" hardcoded in Vezni limovi, uglovi i čepovi",
+        "note": "Concrete mixer drive gear is a machine spare part, not furniture/joinery bracket hardware."
+      },
+      {
+        "productId": "caure-za-strug-komlet",
+        "productName": "Čaure za strug komlet",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1036"
+        ],
+        "sampleRawNames": [
+          "Čaure za strug komlet"
+        ],
+        "currentCategory": "okov-galanterija",
+        "currentSubcategory": "Vezni limovi, uglovi i čepovi",
+        "recommendedCategory": "alat-oprema",
+        "recommendedSubcategory": "Bitovi, ureznice i pribor",
+        "ruleCollisionOrCause": "classify_item() L656: \"caure za strug\" hardcoded in Vezni limovi, uglovi i čepovi",
+        "note": "Lathe collet set is a machining tool-holding accessory, not joinery hardware."
+      },
+      {
+        "productId": "pneumatski-prikljucak-za-vazduh",
+        "productName": "Pneumatski priključak za vazduh",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1991"
+        ],
+        "sampleRawNames": [
+          "PRIK.ZA VAZ.KUMP.M-1/2"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Ključevi i gedore",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Farbanje i pneumatika",
+        "ruleCollisionOrCause": "classify_item() L596: \"kljuc\" matched inside \"prikljucak\" before Farbanje i pneumatika (L614)",
+        "note": "Pneumatic air coupling (M 1/2) collided with 'kljuc' in Ključevi i gedore."
+      },
+      {
+        "productId": "pneumatski-prikljucak-za-vazduh-2",
+        "productName": "Pneumatski priključak za vazduh /2",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1480"
+        ],
+        "sampleRawNames": [
+          "Prikljucak zraka M-1/2"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Ključevi i gedore",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Farbanje i pneumatika",
+        "ruleCollisionOrCause": "classify_item() L596: \"kljuc\" matched inside \"prikljucak\" before Farbanje i pneumatika (L614)",
+        "note": "Pneumatic air coupling (M 1/2) collided with 'kljuc' in Ključevi i gedore."
+      },
+      {
+        "productId": "pneumatski-prikljucak-za-vazduh-ms",
+        "productName": "Pneumatski priključak za vazduh ms",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1481"
+        ],
+        "sampleRawNames": [
+          "Prikljucak zraka 9mm MS"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Ključevi i gedore",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Farbanje i pneumatika",
+        "ruleCollisionOrCause": "classify_item() L596: \"kljuc\" matched inside \"prikljucak\" before Farbanje i pneumatika (L614)",
+        "note": "Brass pneumatic hose fitting (9mm MS) collided with 'kljuc' in Ključevi i gedore."
+      },
+      {
+        "productId": "prikljucak-za-zrak-1-4",
+        "productName": "Prikljucak za zrak 1/4",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1606"
+        ],
+        "sampleRawNames": [
+          "PRIKLJUCAK ZA ZRAK 1/4"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Ključevi i gedore",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Farbanje i pneumatika",
+        "ruleCollisionOrCause": "classify_item() L596: \"kljuc\" matched inside \"prikljucak\" before Farbanje i pneumatika (L614)",
+        "note": "Pneumatic 1/4 air connector collided with 'kljuc' in Ključevi i gedore."
+      },
+      {
+        "productId": "sprej-odvijac",
+        "productName": "Sprej Odvijač",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1489"
+        ],
+        "sampleRawNames": [
+          "Sprej odvijac"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Lepkovi, silikoni i hemija",
+        "ruleCollisionOrCause": "classify_item() L599: \"odvijac\" matched before \"sprej\" in Lepkovi, silikoni i hemija (L611)",
+        "note": "Penetrating rust-loosening spray (Sprej odvijač) is workshop chemistry, not a hand screwdriver."
+      },
+      {
+        "productId": "sprej-odvijac-ice",
+        "productName": "Sprej Odvijač ice",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1961"
+        ],
+        "sampleRawNames": [
+          "SPREJ ODVIJAC ICE"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Lepkovi, silikoni i hemija",
+        "ruleCollisionOrCause": "classify_item() L599: \"odvijac\" matched before \"sprej\" in Lepkovi, silikoni i hemija (L611)",
+        "note": "Freeze-shock rust-loosening spray (Sprej odvijač ice) is workshop chemistry, not a hand screwdriver."
+      },
+      {
+        "productId": "makaze-za-krevet",
+        "productName": "Makaze za krevet",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-0852"
+        ],
+        "sampleRawNames": [
+          "Makaze za krevet"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "okov-galanterija",
+        "recommendedSubcategory": "Šarke, baglame i klizači",
+        "ruleCollisionOrCause": "classify_item() L599: \"makaze\" matched before dead rule \"makaze za krevet\" at L650",
+        "note": "Bed lift/hinge mechanism belongs in Šarke, baglame i klizači (rule L650 is unreachable due to L599)."
+      },
+      {
+        "productId": "manometar-pritiska-vazd",
+        "productName": "Manometar pritiska vazd",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1921"
+        ],
+        "sampleRawNames": [
+          "MANOMETAR PRITISKA VAZD"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Farbanje i pneumatika",
+        "ruleCollisionOrCause": "classify_item() L599: \"metar\" matched as substring inside \"manometar\" before \"manometar\" at L614",
+        "note": "Air pressure gauge belongs in Farbanje i pneumatika (rule L614 'manometar' is shadowed by L599 'metar')."
+      },
+      {
+        "productId": "pistolj-za-pumpanje-manometar",
+        "productName": "Pištolj za pumpanje manometar",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1662"
+        ],
+        "sampleRawNames": [
+          "Pist.za pumpanje MANOMETAR"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Farbanje i pneumatika",
+        "ruleCollisionOrCause": "classify_item() L599: \"metar\" inside \"manometar\" and \"pumpa za\" inside \"pumpanje\" matched before L614",
+        "note": "Pneumatic tire inflator gun with pressure gauge belongs in Farbanje i pneumatika."
+      },
+      {
+        "productId": "klijesta-za-masu",
+        "productName": "Kliješta za masu",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-0964"
+        ],
+        "sampleRawNames": [
+          "Kliješta za masu"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zavarivanje i lemljenje",
+        "ruleCollisionOrCause": "classify_item() L599: \"klijest\" matched welding ground clamp before Zavarivanje i lemljenje (L608)",
+        "note": "Welding earth/ground clamp belongs in Zavarivanje i lemljenje."
+      },
+      {
+        "productId": "klijesta-za-masu-300-a",
+        "productName": "Kliješta za masu 300 A",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1193"
+        ],
+        "sampleRawNames": [
+          "Klijesta za masu 300 A"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zavarivanje i lemljenje",
+        "ruleCollisionOrCause": "classify_item() L599: \"klijest\" matched 300A welding ground clamp before L608",
+        "note": "Welding earth/ground clamp 300A belongs in Zavarivanje i lemljenje."
+      },
+      {
+        "productId": "klijesta-mase-600a",
+        "productName": "Kliješta mase 600a",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1823"
+        ],
+        "sampleRawNames": [
+          "KLIJESTA MASE 600A"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zavarivanje i lemljenje",
+        "ruleCollisionOrCause": "classify_item() L599: \"klijest\" matched 600A welding ground clamp before L608",
+        "note": "Welding earth/ground clamp 600A belongs in Zavarivanje i lemljenje."
+      },
+      {
+        "productId": "klijesta-za-varenje",
+        "productName": "Kliješta za varenje",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-0965"
+        ],
+        "sampleRawNames": [
+          "Kliješta za VARENJE"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zavarivanje i lemljenje",
+        "ruleCollisionOrCause": "classify_item() L599: \"klijest\" matched welding electrode holder before \"varenje\" at L608",
+        "note": "Welding electrode holder clamp belongs in Zavarivanje i lemljenje."
+      },
+      {
+        "productId": "klijesta-za-varenje-160a",
+        "productName": "Kliješta za varenje 160a",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1824"
+        ],
+        "sampleRawNames": [
+          "KLIJESTA ZA VARENJE 160A"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zavarivanje i lemljenje",
+        "ruleCollisionOrCause": "classify_item() L599: \"klijest\" matched 160A welding holder before \"varenje\" at L608",
+        "note": "Welding electrode holder 160A belongs in Zavarivanje i lemljenje."
+      },
+      {
+        "productId": "klijesta-za-varenje-300a",
+        "productName": "Kliješta za varenje 300a",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2012"
+        ],
+        "sampleRawNames": [
+          "KLIJ.ZA VARENJE 300A"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zavarivanje i lemljenje",
+        "ruleCollisionOrCause": "classify_item() L599: \"klij.\" matched 300A welding holder before \"varenje\" at L608",
+        "note": "Welding electrode holder 300A belongs in Zavarivanje i lemljenje."
+      },
+      {
+        "productId": "klijesta-za-varenje-400-a",
+        "productName": "Kliješta za varenje 400 A",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1136"
+        ],
+        "sampleRawNames": [
+          "Kliješta za varenje 400 A"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zavarivanje i lemljenje",
+        "ruleCollisionOrCause": "classify_item() L599: \"klijest\" matched 400A welding holder before \"varenje\" at L608",
+        "note": "Welding electrode holder 400A belongs in Zavarivanje i lemljenje."
+      },
+      {
+        "productId": "klijesta-varenje-15ak",
+        "productName": "Kliješta varenje 15ak",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1821"
+        ],
+        "sampleRawNames": [
+          "KLIJESTA VARENJE 15AK"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zavarivanje i lemljenje",
+        "ruleCollisionOrCause": "classify_item() L599: \"klijest\" matched MIG torch/clamp 15AK before \"varenje\" at L608",
+        "note": "MIG welding accessory (15AK) belongs in Zavarivanje i lemljenje."
+      },
+      {
+        "productId": "klijesta-varenje-24kd",
+        "productName": "Kliješta varenje 24kd",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1822"
+        ],
+        "sampleRawNames": [
+          "KLIJESTA VARENJE 24KD"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zavarivanje i lemljenje",
+        "ruleCollisionOrCause": "classify_item() L599: \"klijest\" matched MIG torch/clamp 24KD before \"varenje\" at L608",
+        "note": "MIG welding accessory (24KD) belongs in Zavarivanje i lemljenje."
+      },
+      {
+        "productId": "nipl-h1-mazalica",
+        "productName": "Nipl h1 mazalica",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2086"
+        ],
+        "sampleRawNames": [
+          "NIPL H1 MAZALICA M8"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Ostala oprema i domaćinstvo",
+        "ruleCollisionOrCause": "classify_item() L599: \"mazalica\" matched M8 grease nipple (zerk fitting) into Kliješta, odvijači i čekići",
+        "note": "Grease nipple M8 is a machine fitting (not pliers/hammers); pairs with grease guns or Ostala oprema / Mašinski elementi."
+      },
+      {
+        "productId": "potopna-pumpa",
+        "productName": "Potopna pumpa",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1185"
+        ],
+        "sampleRawNames": [
+          "Potopna pumpa"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Ostala oprema i domaćinstvo",
+        "ruleCollisionOrCause": "classify_item() L599: \"potopna pumpa\" hardcoded into Kliješta, odvijači i čekići",
+        "note": "Submersible water pump is electrical machinery/equipment, not pliers/screwdrivers/hammers (consider dedicated Mašine i pumpe subcat)."
+      },
+      {
+        "productId": "pumpa-za-gorivo",
+        "productName": "Pumpa za gorivo",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1780"
+        ],
+        "sampleRawNames": [
+          "PUMPA ZA GORIVO"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Ostala oprema i domaćinstvo",
+        "ruleCollisionOrCause": "classify_item() L599: \"pumpa za\" hardcoded into Kliješta, odvijači i čekići",
+        "note": "Fuel transfer pump is machinery/equipment, not hand tools (Kliješta, odvijači i čekići)."
+      },
+      {
+        "productId": "pumpa-za-pretakanje",
+        "productName": "Pumpa za pretakanje",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2124"
+        ],
+        "sampleRawNames": [
+          "PUMPA ZA PRETAKANJE"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Ostala oprema i domaćinstvo",
+        "ruleCollisionOrCause": "classify_item() L599: \"pumpa za\" hardcoded into Kliješta, odvijači i čekići",
+        "note": "Fluid transfer pump is equipment, not hand tools (Kliješta, odvijači i čekići)."
+      },
+      {
+        "productId": "pumpa-za-vodu",
+        "productName": "Pumpa za vodu",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1685"
+        ],
+        "sampleRawNames": [
+          "PUMPA ZA VODU"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Kliješta, odvijači i čekići",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Ostala oprema i domaćinstvo",
+        "ruleCollisionOrCause": "classify_item() L599: \"pumpa za\" hardcoded into Kliješta, odvijači i čekići",
+        "note": "Water pump is equipment, not hand tools (Kliješta, odvijači i čekići)."
+      },
+      {
+        "productId": "brusilica-b-d",
+        "productName": "Brusilica B+D",
+        "skuCount": 2,
+        "sampleSkus": [
+          "SAR-2423",
+          "SAR-2424"
+        ],
+        "sampleRawNames": [
+          "Brusilica 710W B+D",
+          "Brusilica 900W B+D"
+        ],
+        "currentCategory": "alat-oprema",
+        "currentSubcategory": "Rezne i brusne ploče",
+        "recommendedCategory": "alat-oprema",
+        "recommendedSubcategory": "Rezne i brusne ploče",
+        "ruleCollisionOrCause": "classify_item() L591: \"brusilica\" hardcoded into Rezne i brusne ploče (consumable discs)",
+        "note": "Black+Decker 710W/900W angle grinders are electric power tools placed inside consumable abrasive discs (recommend dedicated Električni alati subcat)."
+      },
+      {
+        "productId": "drzac-nastavka-za-zavrtanje",
+        "productName": "Držač nastavka za zavrtanje",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-0982"
+        ],
+        "sampleRawNames": [
+          "Držač nastavka za zavrtanje"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Mašinski vijci",
+        "recommendedCategory": "alat-oprema",
+        "recommendedSubcategory": "Bitovi, ureznice i pribor",
+        "ruleCollisionOrCause": "classify_item() L683: \"zavrtanj\" matched inside \"zavrtanje\" after L604 missed genitive \"nastavka\" (checked only \"nastavak\")",
+        "note": "Screwdriver bit holder belongs in Bitovi, ureznice i pribor alongside nastavak-za-zavrtanje-vijaka."
+      },
+      {
+        "productId": "imbus-1-5-10",
+        "productName": "Imbus 1,5-10",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2273"
+        ],
+        "sampleRawNames": [
+          "Imbus 1,5-10/190mm"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Imbus vijci",
+        "recommendedCategory": "alat-oprema",
+        "recommendedSubcategory": "Ključevi i gedore",
+        "ruleCollisionOrCause": "classify_item() L669: \"imbus\" matched hex Allen key set (1.5-10mm, L=190mm) because \"kljuc\" was omitted from Excel name",
+        "note": "Hex wrench set 1.5-10mm/190mm belongs in Ključevi i gedore alongside kljuc-imbus-1-5-10."
+      },
+      {
+        "productId": "masinski-vijak-din-7985",
+        "productName": "Mašinski vijak DIN 7985",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1403"
+        ],
+        "sampleRawNames": [
+          "Mas.vijak 7985 6x12"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Vijci za lim",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Mašinski vijci",
+        "ruleCollisionOrCause": "classify_item() L677: \"DIN 7985\" was mistakenly placed in Vijci za lim list alongside DIN 7981/7982",
+        "note": "DIN 7985 (ISO 7045) is a metric pan-head machine screw (M6x12), NOT a sheet metal tapping screw."
+      },
+      {
+        "productId": "frezeri-za-drvo-kompl",
+        "productName": "Frezeri za drvo kompl",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1027"
+        ],
+        "sampleRawNames": [
+          "Frezeri za drvo kompl,"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Vijci za drvo i ivericu",
+        "recommendedCategory": "alat-oprema",
+        "recommendedSubcategory": "Burgije, boreri i krune",
+        "ruleCollisionOrCause": "classify_item() L680: \"drvo\" matched wood milling/countersink bit set into Vijci za drvo i ivericu",
+        "note": "Wood router/countersink cutter set is a cutting/drilling tool (Burgije, boreri i krune or Bitovi), not a wood screw."
+      },
+      {
+        "productId": "set-tx-t9-t50",
+        "productName": "Set TX T9 - T50",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2433"
+        ],
+        "sampleRawNames": [
+          "Set TX T9 - T50"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Vijci za drvo i ivericu",
+        "recommendedCategory": "alat-oprema",
+        "recommendedSubcategory": "Ključevi i gedore",
+        "ruleCollisionOrCause": "classify_item() L680: \"tx \" matched Torx wrench/bit set T9-T50 into Vijci za drvo i ivericu",
+        "note": "Torx key set T9-T50 belongs in Ključevi i gedore (alongside set-kljuceva-torx / komplet-klucevi-toreks)."
+      },
+      {
+        "productId": "tester-za-drvo-300x32x40t",
+        "productName": "Tester za drvo 300x32x40T",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1683"
+        ],
+        "sampleRawNames": [
+          "TESTER za drvo 300x32x40T"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Vijci za drvo i ivericu",
+        "recommendedCategory": "alat-oprema",
+        "recommendedSubcategory": "Rezne i brusne ploče",
+        "ruleCollisionOrCause": "classify_item() L591 checked \"testera\" (missing typo \"tester \") so L680 \"drvo\" trapped 300x32x40T saw blade in Vijci za drvo",
+        "note": "300mm 40-tooth circular wood saw blade belongs in Rezne i brusne ploče."
+      },
+      {
+        "productId": "cepara-za-drvo-mala",
+        "productName": "Čepara za drvo mala",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1010"
+        ],
+        "sampleRawNames": [
+          "Čepara za drvo mala"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Vijci za drvo i ivericu",
+        "recommendedCategory": "alat-oprema",
+        "recommendedSubcategory": "Burgije, boreri i krune",
+        "ruleCollisionOrCause": "classify_item() L680: \"drvo\" matched wood plug cutter drill bit into Vijci za drvo i ivericu",
+        "note": "Wood plug cutter (čepara za drvo) is a drill bit accessory belonging in Burgije, boreri i krune."
+      },
+      {
+        "productId": "cepara-za-drvo-velika",
+        "productName": "Čepara za drvo velika",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1011"
+        ],
+        "sampleRawNames": [
+          "Čepara za drvo velika"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Vijci za drvo i ivericu",
+        "recommendedCategory": "alat-oprema",
+        "recommendedSubcategory": "Burgije, boreri i krune",
+        "ruleCollisionOrCause": "classify_item() L680: \"drvo\" matched wood plug cutter drill bit into Vijci za drvo i ivericu",
+        "note": "Wood plug cutter (čepara za drvo) is a drill bit accessory belonging in Burgije, boreri i krune."
+      },
+      {
+        "productId": "tx-30-kapica-bijela",
+        "productName": "TX 30 kapica bijela",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2468"
+        ],
+        "sampleRawNames": [
+          "TX 30 kapica bijela"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Vijci za drvo i ivericu",
+        "recommendedCategory": "okov-galanterija",
+        "recommendedSubcategory": "Vezni limovi, uglovi i čepovi",
+        "ruleCollisionOrCause": "classify_item() L680: \"tx \" matched plastic TX 30 screw cover cap into Vijci za drvo i ivericu",
+        "note": "Plastic screw head cover cap (TX 30) belongs with pokrivna-kapa in Vezni limovi, uglovi i čepovi (or Specijalni vijci)."
+      },
+      {
+        "productId": "alat-za-odvrtanje-vijaka",
+        "productName": "Alat za odvrtanje vijaka",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1659"
+        ],
+        "sampleRawNames": [
+          "ALAT ZA ODVRTANJE VIJAKA"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "alat-oprema",
+        "recommendedSubcategory": "Bitovi, ureznice i pribor",
+        "ruleCollisionOrCause": "classify_item() L689: \"vijak\" matched inside \"vijaka\" after tool rules missed \"odvrtanje\"",
+        "note": "Broken screw extractor tool belongs in Bitovi, ureznice i pribor alongside set-za-zalomke-berner."
+      },
+      {
+        "productId": "rucna-klamerica",
+        "productName": "Rucna klamerica",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1707"
+        ],
+        "sampleRawNames": [
+          "RUCNA KLAMERICA"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "alat-oprema",
+        "recommendedSubcategory": "Kliješta, odvijači i čekići",
+        "ruleCollisionOrCause": "classify_item() L686: \"klamerica\" hardcoded in Specijalni vijci i rascjepke",
+        "note": "Manual staple gun is a hand tool, not a screw/cotter pin."
+      },
+      {
+        "productId": "udarna-klamerica",
+        "productName": "Udarna klamerica",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2585"
+        ],
+        "sampleRawNames": [
+          "Udarna klamerica 300mm"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "alat-oprema",
+        "recommendedSubcategory": "Kliješta, odvijači i čekići",
+        "ruleCollisionOrCause": "classify_item() L686: \"klamerica\" hardcoded in Specijalni vijci i rascjepke",
+        "note": "Hammer tacker (300mm) is a hand tool, not a screw/cotter pin."
+      },
+      {
+        "productId": "klamerica-4",
+        "productName": "Klamerica 4",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1739"
+        ],
+        "sampleRawNames": [
+          "KLAMERICA 4-14"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "alat-oprema",
+        "recommendedSubcategory": "Kliješta, odvijači i čekići",
+        "ruleCollisionOrCause": "classify_item() L686: \"klamerica\" hardcoded in Specijalni vijci i rascjepke (unit=kom, KLAMERICA 4-14)",
+        "note": "Staple gun for 4-14mm staples is a hand tool (unlike staple ammo Municija za klamericu)."
+      },
+      {
+        "productId": "stezaljka-a43",
+        "productName": "Stezaljka a43",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1646"
+        ],
+        "sampleRawNames": [
+          "STEZALJKA A43"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "sajle-lanci",
+        "recommendedSubcategory": "Žabice, škopci i kuke",
+        "ruleCollisionOrCause": "classify_item() L686: \"stezaljka\" hardcoded in Specijalni vijci i rascjepke",
+        "note": "Excel Sheet 57 sits immediately after SAJLA INOX 3mm/4mm; A4 stainless 3mm wire rope clamp belongs in Žabice, škopci i kuke."
+      },
+      {
+        "productId": "stezaljka-a44",
+        "productName": "Stezaljka a44",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1647"
+        ],
+        "sampleRawNames": [
+          "STEZALJKA A44"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "sajle-lanci",
+        "recommendedSubcategory": "Žabice, škopci i kuke",
+        "ruleCollisionOrCause": "classify_item() L686: \"stezaljka\" hardcoded in Specijalni vijci i rascjepke",
+        "note": "Excel Sheet 57 sits immediately after SAJLA INOX 3mm/4mm; A4 stainless 4mm wire rope clamp belongs in Žabice, škopci i kuke."
+      },
+      {
+        "productId": "vijakdin7985",
+        "productName": "Vijakdin7985",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2143"
+        ],
+        "sampleRawNames": [
+          "VIJ.DIN7985 5X80"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Mašinski vijci",
+        "ruleCollisionOrCause": "din_patterns L373 failed due to glued \"VIJ.DIN7985\" -> \"Vijakdin7985\", so item fell through to L689 Specijalni vijci",
+        "note": "DIN 7985 M5x80 pan-head machine screw belongs in Mašinski vijci."
+      },
+      {
+        "productId": "vijak-7991a2",
+        "productName": "Vijak 7991a2",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1974"
+        ],
+        "sampleRawNames": [
+          "Vijak 7991A2 6x30"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Imbus vijci",
+        "ruleCollisionOrCause": "din_patterns L373 failed due to glued \"7991A2\", so item fell through to L689 Specijalni vijci",
+        "note": "DIN 7991 A2 countersunk hex socket screw (6x30) belongs in Imbus vijci."
+      },
+      {
+        "productId": "vijak-tx20",
+        "productName": "Vijak TX20",
+        "skuCount": 2,
+        "sampleSkus": [
+          "SAR-1978",
+          "SAR-1977"
+        ],
+        "sampleRawNames": [
+          "Vijak TX20 5x60",
+          "Vijak TX20 5x100"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za drvo i ivericu",
+        "ruleCollisionOrCause": "classify_item() L680 checked \"tx \" (with space) missing \"tx20\", so item fell through to L689 Specijalni vijci",
+        "note": "TX20 wood/chipboard screws (5x60, 5x100) belong in Vijci za drvo i ivericu."
+      },
+      {
+        "productId": "vijak-tx40",
+        "productName": "Vijak TX40",
+        "skuCount": 6,
+        "sampleSkus": [
+          "SAR-1509",
+          "SAR-1508",
+          "SAR-1373",
+          "SAR-1374",
+          "SAR-1507"
+        ],
+        "sampleRawNames": [
+          "Vijak TX40 8X120",
+          "Vijak TX40 8X160",
+          "Vijak TX40 8X200"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za drvo i ivericu",
+        "ruleCollisionOrCause": "classify_item() L680 checked \"tx \" (with space) missing \"tx40\", so item fell through to L689 Specijalni vijci",
+        "note": "TX40 structural timber screws (8x120..8x200) belong in Vijci za drvo i ivericu."
+      },
+      {
+        "productId": "vijak-spid",
+        "productName": "Vijak Spid",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1310"
+        ],
+        "sampleRawNames": [
+          "Vijak Spid 8x200"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za drvo i ivericu",
+        "ruleCollisionOrCause": "classify_item() L680 checked \"speed\" but missed phonetic \"spid\", falling through to L689 Specijalni vijci",
+        "note": "Speed timber screw 8x200 belongs with vijak-za-drvo-speed in Vijci za drvo i ivericu."
+      },
+      {
+        "productId": "vijak-za-iver-a2",
+        "productName": "Vijak za iver A2",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1785"
+        ],
+        "sampleRawNames": [
+          "VIJAK ZA IVER.A2 6X80"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za drvo i ivericu",
+        "ruleCollisionOrCause": "classify_item() L680 checked \"iveric\" (and L295 missed \"za iver\"), falling through to L689 Specijalni vijci",
+        "note": "A2 chipboard screw 6x80 belongs with vijak-za-ivericu-a2 in Vijci za drvo i ivericu."
+      },
+      {
+        "productId": "vijak-za-iver-tx6x50",
+        "productName": "Vijak za iver. tx6x50",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2206"
+        ],
+        "sampleRawNames": [
+          "VIJ ZA IVER. TX6X50"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za drvo i ivericu",
+        "ruleCollisionOrCause": "classify_item() L680 checked \"iveric\" and \"tx \" (missing \"iver.\" and \"tx6x50\"), falling through to L689",
+        "note": "TX chipboard screw 6x50 belongs in Vijci za drvo i ivericu."
+      },
+      {
+        "productId": "vijak-za-iver-tx30",
+        "productName": "Vijak za iver.tx30",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1784"
+        ],
+        "sampleRawNames": [
+          "VIJAK ZA IVER.TX30 6X60"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za drvo i ivericu",
+        "ruleCollisionOrCause": "classify_item() L680 checked \"iveric\" and \"tx \" (missing \"iver.tx30\"), falling through to L689",
+        "note": "TX30 chipboard screw 6x60 belongs in Vijci za drvo i ivericu."
+      },
+      {
+        "productId": "vijak-sam-siroka-gl",
+        "productName": "Vijak sam,siroka gl",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1473"
+        ],
+        "sampleRawNames": [
+          "Vijak sam,siroka gl,4,2x25"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za lim",
+        "ruleCollisionOrCause": "classify_item() L677 missed \"sam,\" abbreviation (L287 requires whitespace/dot before \"vijak\")",
+        "note": "Self-tapping wide-head sheet metal screw 4.2x25 belongs in Vijci za lim."
+      },
+      {
+        "productId": "vijak-sam-p4",
+        "productName": "Vijak sam.p4",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2132"
+        ],
+        "sampleRawNames": [
+          "VIJAK SAM.P4.2X16"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za lim",
+        "ruleCollisionOrCause": "classify_item() L677 missed \"sam.p4\" abbreviation",
+        "note": "Self-tapping screw 4.2x16 belongs in Vijci za lim."
+      },
+      {
+        "productId": "vijaksamou-siroka-glava",
+        "productName": "Vijaksamou.široka glava",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2144"
+        ],
+        "sampleRawNames": [
+          "VIJ.SAMOU.Š.GL.4.2X40"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za lim",
+        "ruleCollisionOrCause": "classify_item() L677 missed glued typo \"Vijaksamou.\"",
+        "note": "Self-drilling wide-head sheet metal screw 4.2x40 belongs in Vijci za lim."
+      },
+      {
+        "productId": "vijak-ral3009",
+        "productName": "Vijak ral3009",
+        "skuCount": 2,
+        "sampleSkus": [
+          "SAR-1592",
+          "SAR-1585"
+        ],
+        "sampleRawNames": [
+          "Vijak 4,8x35 RAL3009",
+          "Vijak 4,8X70 RAL3009"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za lim",
+        "ruleCollisionOrCause": "classify_item() L677 has no \"ral\" roofing/sheet screw pattern, falling through to L689 Specijalni vijci",
+        "note": "Color-coated RAL 3009 roofing/sheet-metal self-drilling screw belongs in Vijci za lim."
+      },
+      {
+        "productId": "vijak-ral5010",
+        "productName": "Vijak ral5010",
+        "skuCount": 2,
+        "sampleSkus": [
+          "SAR-1598",
+          "SAR-1587"
+        ],
+        "sampleRawNames": [
+          "Vijak 4,8x35 RAL5010",
+          "Vijak 4,8X70 RAL5010"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za lim",
+        "ruleCollisionOrCause": "classify_item() L677 has no \"ral\" roofing/sheet screw pattern, falling through to L689 Specijalni vijci",
+        "note": "Color-coated RAL 5010 roofing/sheet-metal self-drilling screw belongs in Vijci za lim."
+      },
+      {
+        "productId": "vijak-ral6028",
+        "productName": "Vijak ral6028",
+        "skuCount": 2,
+        "sampleSkus": [
+          "SAR-1596",
+          "SAR-1589"
+        ],
+        "sampleRawNames": [
+          "Vijak 4,8x35 RAL6028",
+          "Vijak 4,8X70 RAL6028"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za lim",
+        "ruleCollisionOrCause": "classify_item() L677 has no \"ral\" roofing/sheet screw pattern, falling through to L689 Specijalni vijci",
+        "note": "Color-coated RAL 6028 roofing/sheet-metal self-drilling screw belongs in Vijci za lim."
+      },
+      {
+        "productId": "vijak-ral7024",
+        "productName": "Vijak ral7024",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1597"
+        ],
+        "sampleRawNames": [
+          "Vijak 4,8x35 RAL7024"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za lim",
+        "ruleCollisionOrCause": "classify_item() L677 has no \"ral\" roofing/sheet screw pattern, falling through to L689 Specijalni vijci",
+        "note": "Color-coated RAL 7024 roofing/sheet-metal self-drilling screw belongs in Vijci za lim."
+      },
+      {
+        "productId": "vijak-ral8014",
+        "productName": "Vijak Ral8014",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1421"
+        ],
+        "sampleRawNames": [
+          "Vijak Ral8014 4,5x35"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za lim",
+        "ruleCollisionOrCause": "classify_item() L677 has no \"ral\" roofing/sheet screw pattern, falling through to L689 Specijalni vijci",
+        "note": "Color-coated RAL 8014 roofing/sheet-metal self-drilling screw belongs in Vijci za lim."
+      },
+      {
+        "productId": "vijak-ral8019",
+        "productName": "Vijak ral8019",
+        "skuCount": 2,
+        "sampleSkus": [
+          "SAR-1591",
+          "SAR-1586"
+        ],
+        "sampleRawNames": [
+          "Vijak 4,8x35 RAL8019",
+          "Vijak 4,8X70 RAL8019"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za lim",
+        "ruleCollisionOrCause": "classify_item() L677 has no \"ral\" roofing/sheet screw pattern, falling through to L689 Specijalni vijci",
+        "note": "Color-coated RAL 8019 roofing/sheet-metal self-drilling screw belongs in Vijci za lim."
+      },
+      {
+        "productId": "vijak-ral9002",
+        "productName": "Vijak ral9002",
+        "skuCount": 2,
+        "sampleSkus": [
+          "SAR-1595",
+          "SAR-1588"
+        ],
+        "sampleRawNames": [
+          "Vijak 4,8x35 RAL9002",
+          "Vijak 4,8X70 RAL9002"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za lim",
+        "ruleCollisionOrCause": "classify_item() L677 has no \"ral\" roofing/sheet screw pattern, falling through to L689 Specijalni vijci",
+        "note": "Color-coated RAL 9002 roofing/sheet-metal self-drilling screw belongs in Vijci za lim."
+      },
+      {
+        "productId": "vijak-ral9005",
+        "productName": "Vijak ral9005",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1593"
+        ],
+        "sampleRawNames": [
+          "Vijak 4,8x35 RAL9005"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za lim",
+        "ruleCollisionOrCause": "classify_item() L677 has no \"ral\" roofing/sheet screw pattern, falling through to L689 Specijalni vijci",
+        "note": "Color-coated RAL 9005 roofing/sheet-metal self-drilling screw belongs in Vijci za lim."
+      },
+      {
+        "productId": "vijak-ral9006",
+        "productName": "Vijak ral9006",
+        "skuCount": 2,
+        "sampleSkus": [
+          "SAR-1594",
+          "SAR-1590"
+        ],
+        "sampleRawNames": [
+          "Vijak 4,8x35 RAL9006",
+          "Vijak 4,8X70 RAL9006"
+        ],
+        "currentCategory": "vijcana-roba",
+        "currentSubcategory": "Specijalni vijci i rascjepke",
+        "recommendedCategory": "vijcana-roba",
+        "recommendedSubcategory": "Vijci za lim",
+        "ruleCollisionOrCause": "classify_item() L677 has no \"ral\" roofing/sheet screw pattern, falling through to L689 Specijalni vijci",
+        "note": "Color-coated RAL 9006 roofing/sheet-metal self-drilling screw belongs in Vijci za lim."
+      },
+      {
+        "productId": "rukavica-master",
+        "productName": "Rukavica master",
+        "skuCount": 2,
+        "sampleSkus": [
+          "SAR-2151",
+          "SAR-2150"
+        ],
+        "sampleRawNames": [
+          "RUKAVICA MASTER 10",
+          "RUKAVICA MASTER 11"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Lepkovi, silikoni i hemija",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zaštitna HTZ oprema",
+        "ruleCollisionOrCause": "classify_item() L611: \"mast\" matched inside \"master\" before Zaštitna HTZ oprema (L617)",
+        "note": "Work gloves (RUKAVICA MASTER 10/11) collided with 'mast' (grease) in Lepkovi, silikoni i hemija."
+      },
+      {
+        "productId": "bison-obostrana-traka",
+        "productName": "Bison obostrana traka",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2331"
+        ],
+        "sampleRawNames": [
+          "Bison obostrana traka"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Lepkovi, silikoni i hemija",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Trake, vezice i šelne",
+        "ruleCollisionOrCause": "classify_item() L611: \"bison\" matched before \"traka\" in Trake, vezice i šelne (L620)",
+        "note": "Double-sided mounting tape belongs in Trake, vezice i šelne."
+      },
+      {
+        "productId": "dvokomponenta-za-beton",
+        "productName": "Dvokomponenta za beton",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1028"
+        ],
+        "sampleRawNames": [
+          "Dvokomponenta za beton"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Lepkovi, silikoni i hemija",
+        "recommendedCategory": "ankeri-tiple-nitne",
+        "recommendedSubcategory": "Ankeri za beton",
+        "ruleCollisionOrCause": "classify_item() L611: \"dvokompon\" matched before dead rule \"dvokomponenta za beton\" at L637",
+        "note": "Two-component chemical anchor mortar for concrete belongs in Ankeri za beton alongside FIS P300T and Mungo MIT (L637 is unreachable)."
+      },
+      {
+        "productId": "pistolj-tvardy-1-3-dizna",
+        "productName": "Pištolj TVARDY 1,3 dizna",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2359"
+        ],
+        "sampleRawNames": [
+          "Pistolj Tvardy 1,3 dizna"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Zavarivanje i lemljenje",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Farbanje i pneumatika",
+        "ruleCollisionOrCause": "classify_item() L608: \"dizna\" matched before Farbanje i pneumatika (L614)",
+        "note": "Tvardy HVLP 1.3mm paint spray gun belongs in Farbanje i pneumatika alongside pistolj-za-far-1-4-hvlp and pistolj-za-lakiranje-hvlp."
+      },
+      {
+        "productId": "komplet-za-pop-dizni",
+        "productName": "Komplet za pop dizni",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2383"
+        ],
+        "sampleRawNames": [
+          "Komplet za pop dizni 1,4"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Zavarivanje i lemljenje",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Farbanje i pneumatika",
+        "ruleCollisionOrCause": "classify_item() L608: \"dizni\" matched 1.4mm spray gun nozzle repair kit (Sheet 85, Geko/Tvardy) before L614",
+        "note": "1.4mm spray gun nozzle repair kit belongs in Farbanje i pneumatika, not Zavarivanje i lemljenje."
+      },
+      {
+        "productId": "soba",
+        "productName": "Šoba",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1134"
+        ],
+        "sampleRawNames": [
+          "Šoba fi12"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Farbanje i pneumatika",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zavarivanje i lemljenje",
+        "ruleCollisionOrCause": "classify_item() L614: \"soba\" hardcoded in Farbanje i pneumatika",
+        "note": "Excel Sheet 35 sits directly next to Maska za var.kartonska, Kliješta za varenje 400 A, Držač elektrode G-22; Šoba Ø12mm is a MIG welding gas nozzle."
+      },
+      {
+        "productId": "pistolj-za-plastiku",
+        "productName": "Pištolj za plastiku",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2282"
+        ],
+        "sampleRawNames": [
+          "Pistolj za plastiku 100W"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Farbanje i pneumatika",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Lepkovi, silikoni i hemija",
+        "ruleCollisionOrCause": "classify_item() L614: \"pistolj za plast\" hardcoded in Farbanje i pneumatika",
+        "note": "Excel Sheet 82 sits between Patrona za lijepljenje 11x200 and Bison pistolj Hobby; 100W hot-melt glue gun belongs in Lepkovi, silikoni i hemija."
+      },
+      {
+        "productId": "autom-maska-flame",
+        "productName": "Autom.maska flame",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1699"
+        ],
+        "sampleRawNames": [
+          "AUTOM.MASKA FLAME"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Zaštitna HTZ oprema",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zavarivanje i lemljenje",
+        "ruleCollisionOrCause": "classify_item() L608 missed \"autom.maska flame\", falling through to L617 \"maska\" in HTZ",
+        "note": "Auto-darkening welding helmet (Flame) split into HTZ instead of Zavarivanje i lemljenje."
+      },
+      {
+        "productId": "maska-tsp9103",
+        "productName": "Maska tsp9103",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1570"
+        ],
+        "sampleRawNames": [
+          "Maska TSP9103"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Zaštitna HTZ oprema",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zavarivanje i lemljenje",
+        "ruleCollisionOrCause": "classify_item() L608 missed \"maska tsp9103\", falling through to L617 \"maska\" in HTZ",
+        "note": "Welding/protective mask TSP9103 split into HTZ (verify model TSP9103: if welding helmet -> Zavarivanje, if respirator -> keep HTZ)."
+      },
+      {
+        "productId": "maska-za-var-kartonska",
+        "productName": "Maska za var.kartonska",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1135"
+        ],
+        "sampleRawNames": [
+          "Maska za var.kartonska"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Zaštitna HTZ oprema",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zavarivanje i lemljenje",
+        "ruleCollisionOrCause": "classify_item() L608 checked \"maska var\" (no \"za \"), missing \"maska za var.kartonska\" -> fell to L617 HTZ",
+        "note": "Cardboard welding shield belongs in Zavarivanje i lemljenje."
+      },
+      {
+        "productId": "maska-za-var-senzor1503",
+        "productName": "Maska za var.senzor1503",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1836"
+        ],
+        "sampleRawNames": [
+          "MASKA ZA VAR.SENZOR1503"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Zaštitna HTZ oprema",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zavarivanje i lemljenje",
+        "ruleCollisionOrCause": "classify_item() L608 missed \"maska za var.senzor1503\" -> fell to L617 HTZ",
+        "note": "Auto-sensor welding helmet 1503 belongs in Zavarivanje i lemljenje."
+      },
+      {
+        "productId": "maska-za-var-senzor3901",
+        "productName": "Maska za var.senzor3901",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1837"
+        ],
+        "sampleRawNames": [
+          "MASKA ZA VAR.SENZOR3901"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Zaštitna HTZ oprema",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zavarivanje i lemljenje",
+        "ruleCollisionOrCause": "classify_item() L608 missed \"maska za var.senzor3901\" -> fell to L617 HTZ",
+        "note": "Auto-sensor welding helmet 3901 belongs in Zavarivanje i lemljenje."
+      },
+      {
+        "productId": "maska-za-vare-1501nagla",
+        "productName": "Maska za vare.1501nagla",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1835"
+        ],
+        "sampleRawNames": [
+          "MASKA ZA VARE.1501NAGLA"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Zaštitna HTZ oprema",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zavarivanje i lemljenje",
+        "ruleCollisionOrCause": "classify_item() L608 checked \"varenje\" (missed abbrev \"vare.\") -> fell to L617 HTZ",
+        "note": "Headgear welding helmet 1501 belongs in Zavarivanje i lemljenje."
+      },
+      {
+        "productId": "maska-za-vare-rucna",
+        "productName": "Maska za vare.rucna",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1878"
+        ],
+        "sampleRawNames": [
+          "MASKA ZA VARE.RUCNA"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Zaštitna HTZ oprema",
+        "recommendedCategory": "potrosni-materijal",
+        "recommendedSubcategory": "Zavarivanje i lemljenje",
+        "ruleCollisionOrCause": "classify_item() L608 checked \"varenje\" (missed abbrev \"vare.\") -> fell to L617 HTZ",
+        "note": "Handheld welding mask belongs in Zavarivanje i lemljenje."
+      },
+      {
+        "productId": "spaner-traka-5m",
+        "productName": "Spaner traka 5m",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2173"
+        ],
+        "sampleRawNames": [
+          "SPANER TRAKA 25MM 5M"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Trake, vezice i šelne",
+        "recommendedCategory": "sajle-lanci",
+        "recommendedSubcategory": "Španeri i karabinjeri",
+        "ruleCollisionOrCause": "classify_item() L620: \"traka\" matched ratchet tie-down strap before Španeri i karabinjeri (L630)",
+        "note": "Ratchet cargo lashing strap (25mm x 5m) belongs in Sajle, lanci i teretni pribor > Španeri i karabinjeri."
+      },
+      {
+        "productId": "scotch-busilica",
+        "productName": "Scotch busilica",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2574"
+        ],
+        "sampleRawNames": [
+          "Scotch busilica 150mm"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Trake, vezice i šelne",
+        "recommendedCategory": "alat-oprema",
+        "recommendedSubcategory": "Rezne i brusne ploče",
+        "ruleCollisionOrCause": "classify_item() L620: \"scotch\" matched Scotch-Brite 150mm drill abrasive wheel into Trake, vezice i šelne",
+        "note": "Scotch-Brite 150mm abrasive/polishing wheel for drill belongs in Rezne i brusne ploče (or Bitovi, ureznice i pribor), not tapes."
+      },
+      {
+        "productId": "zidarski-konac-plavi",
+        "productName": "Zidarski konac plavi",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2400"
+        ],
+        "sampleRawNames": [
+          "Zidarski konac plavi"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Trake, vezice i šelne",
+        "recommendedCategory": "alat-oprema",
+        "recommendedSubcategory": "Kliješta, odvijači i čekići",
+        "ruleCollisionOrCause": "classify_item() L620: \"zidarski konac\" hardcoded in Trake, vezice i šelne",
+        "note": "Masonry string line is a layout/construction hand tool accessory, not adhesive tape/cable ties/clamps."
+      },
+      {
+        "productId": "municija-za-klamericu",
+        "productName": "Municija za klamericu",
+        "skuCount": 2,
+        "sampleSkus": [
+          "SAR-2278",
+          "SAR-2279"
+        ],
+        "sampleRawNames": [
+          "Municija za klamericu 8mm",
+          "Municija za klamericu 10mm"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Trake, vezice i šelne",
+        "recommendedCategory": "alat-oprema",
+        "recommendedSubcategory": "Bitovi, ureznice i pribor",
+        "ruleCollisionOrCause": "classify_item() L620: \"municija za klamericu\" hardcoded in Trake, vezice i šelne",
+        "note": "Staples (8mm/10mm) are split from staple guns (Specijalni vijci) and placed inside Tapes/Zip-ties/Clamps."
+      },
+      {
+        "productId": "rapid-municija-za-heftalicu",
+        "productName": "Rapid municija za heftalicu",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-0860"
+        ],
+        "sampleRawNames": [
+          "Rapid municija za heftalicu"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Trake, vezice i šelne",
+        "recommendedCategory": "alat-oprema",
+        "recommendedSubcategory": "Bitovi, ureznice i pribor",
+        "ruleCollisionOrCause": "classify_item() L620: \"rapid municija\" hardcoded in Trake, vezice i šelne",
+        "note": "Rapid staples belong with staple gun consumables/accessories, not Tapes/Zip-ties/Clamps."
+      },
+      {
+        "productId": "set-za-wc-solju",
+        "productName": "Set za WC solju",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2409"
+        ],
+        "sampleRawNames": [
+          "Set za WC solju"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Ostala oprema i domaćinstvo",
+        "recommendedCategory": "ankeri-tiple-nitne",
+        "recommendedSubcategory": "Najlonski i udarni tiplovi",
+        "ruleCollisionOrCause": "classify_item() L692 fallback: Ostala oprema i domaćinstvo",
+        "note": "WC toilet floor mounting kit (bolts + plugs + caps) is a fastening kit (Ankeri, tiple i nitne or Vijčana roba)."
+      },
+      {
+        "productId": "set-za-lavabo",
+        "productName": "Set za lavabo",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2410"
+        ],
+        "sampleRawNames": [
+          "Set za lavabo"
+        ],
+        "currentCategory": "potrosni-materijal",
+        "currentSubcategory": "Ostala oprema i domaćinstvo",
+        "recommendedCategory": "ankeri-tiple-nitne",
+        "recommendedSubcategory": "Najlonski i udarni tiplovi",
+        "ruleCollisionOrCause": "classify_item() L692 fallback: Ostala oprema i domaćinstvo",
+        "note": "Washbasin wall mounting kit (hanger bolts + plugs + bushings) is a fastening kit (Ankeri, tiple i nitne or Vijčana roba)."
+      },
+      {
+        "productId": "zabica-sajla-a2",
+        "productName": "Zabica sajla A2",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-2578"
+        ],
+        "sampleRawNames": [
+          "Zabica sajla A2 3mm"
+        ],
+        "currentCategory": "sajle-lanci",
+        "currentSubcategory": "Sajle i lanci",
+        "recommendedCategory": "sajle-lanci",
+        "recommendedSubcategory": "Žabice, škopci i kuke",
+        "ruleCollisionOrCause": "classify_item() L627: \"sajla\" matched before \"zabica\" in Žabice, škopci i kuke (L633)",
+        "note": "Stainless A2 3mm wire rope clip belongs with zabica-za-sajlu and zabica-a2 in Žabice, škopci i kuke."
+      },
+      {
+        "productId": "zabica-za-oplatu",
+        "productName": "Žabica za oplatu",
+        "skuCount": 1,
+        "sampleSkus": [
+          "SAR-1031"
+        ],
+        "sampleRawNames": [
+          "Žabica za oplatu"
+        ],
+        "currentCategory": "sajle-lanci",
+        "currentSubcategory": "Žabice, škopci i kuke",
+        "recommendedCategory": "okov-galanterija",
+        "recommendedSubcategory": "Vezni limovi, uglovi i čepovi",
+        "ruleCollisionOrCause": "classify_item() L633: \"zabica\" matched concrete formwork tie clamp into wire-rope Žabice, škopci i kuke",
+        "note": "Formwork spring clamp (žabica za oplatu) is concrete construction hardware rather than wire-rope rigging hardware."
+      }
+    ]
+  },
+  "check2_namingParsingAndDuplicates": {
+    "namingAnomalies": {
+      "repeatedTokens": [
+        {
+          "productId": "pop-nitna-aluminij-aluminijum",
+          "currentName": "Pop nitna Aluminij Aluminijum",
+          "suggestedName": "Pop nitna aluminijum",
+          "cause": "clean_and_parse kept 'Aluminij.' (missed trailing dot) and build_parent_title appended 'Aluminijum'"
+        },
+        {
+          "productId": "pop-nitna-bakrena-bakar",
+          "currentName": "Pop nitna bakrena Bakar",
+          "suggestedName": "Pop nitna bakar",
+          "cause": "clean_and_parse kept 'bakrena' and build_parent_title appended 'Bakar'"
+        },
+        {
+          "productId": "pop-nitna-al-fe-al-celik",
+          "currentName": "Pop nitna al/fe Al/Čelik",
+          "suggestedName": "Pop nitna Al/Čelik",
+          "cause": "clean_and_parse kept 'al/fe' and build_parent_title appended 'Al/Čelik'"
+        },
+        {
+          "productId": "hangar-vijak-d-d6x70",
+          "currentName": "Hangar vijak d-d6x70",
+          "suggestedName": "Hangar vijak D (6x70)",
+          "cause": "Raw 'D-D6X70' unparsed"
+        },
+        {
+          "productId": "hangar-vijak-d-d8x80",
+          "currentName": "Hangar vijak d-d8x80",
+          "suggestedName": "Hangar vijak D (8x80)",
+          "cause": "Raw 'D-D8X80' unparsed"
+        },
+        {
+          "productId": "hangar-vijak-d-d8x100",
+          "currentName": "Hangar vijak d-d8x100",
+          "suggestedName": "Hangar vijak D (8x100)",
+          "cause": "Raw 'D-D8X100' unparsed"
+        }
+      ],
+      "missingSpacesAndGluedTokens": [
+        {
+          "productId": "navrtka-sa-podloskomdin6923",
+          "name": "Navrtka sa podloškomDIN6923",
+          "sampleRaw": "Navrtka sa podl.DIN6923 M10"
+        },
+        {
+          "productId": "imbus-vijakdin7991-12-9",
+          "name": "Imbus VijakDIN7991 12,9",
+          "sampleRaw": "Imbus vij.DIN7991 kv12,9 8x25"
+        },
+        {
+          "productId": "podloska125-a2",
+          "name": "Podloška125 A2",
+          "sampleRaw": "PODL.125 A2 M6"
+        },
+        {
+          "productId": "samobuseci-vijak-7504kbraon4",
+          "name": "Samobušeći vijak 7504kbraon4",
+          "sampleRaw": "Sam.vijak7504KBRAON4.8X32"
+        },
+        {
+          "productId": "vijak-za-lim7504n",
+          "name": "Vijak za lim7504N",
+          "sampleRaw": "Lim vij.7504N 3,9X25"
+        },
+        {
+          "productId": "matica-934a2",
+          "name": "Matica 934a2",
+          "sampleRaw": "MATICA 934A2 M10"
+        },
+        {
+          "productId": "samobuseci-vijakph",
+          "name": "Samobušeći vijakPH",
+          "sampleRaw": "SAMO.VIJ.PH 4.2X25"
+        },
+        {
+          "productId": "vijak-7991a2",
+          "name": "Vijak 7991a2",
+          "sampleRaw": "Vijak 7991A2 6x30"
+        },
+        {
+          "productId": "vijak-sam-p4",
+          "name": "Vijak sam.p4",
+          "sampleRaw": "VIJAK SAM.P4.2X16"
+        },
+        {
+          "productId": "vijak-za-iver-tx6x50",
+          "name": "Vijak za iver. tx6x50",
+          "sampleRaw": "VIJ ZA IVER. TX6X50"
+        },
+        {
+          "productId": "vijak-za-iver-tx30",
+          "name": "Vijak za iver.tx30",
+          "sampleRaw": "VIJAK ZA IVER.TX30 6X60"
+        },
+        {
+          "productId": "vijak-za-ivericu4x30",
+          "name": "Vijak za ivericu4x30",
+          "sampleRaw": "Vijak za ivericu4x30"
+        },
+        {
+          "productId": "vijakdin7985",
+          "name": "Vijakdin7985",
+          "sampleRaw": "VIJ.DIN7985 5X80"
+        },
+        {
+          "productId": "vijakdrvo-tx40",
+          "name": "Vijakdrvo TX40",
+          "sampleRaw": "VIJ.DRVO TX40 8X220"
+        },
+        {
+          "productId": "vijaksa-kosuljom",
+          "name": "Vijaksa kosuljom",
+          "sampleRaw": "VIJ.SA KOSULJOM 4X38"
+        },
+        {
+          "productId": "vijaksamou-siroka-glava",
+          "name": "Vijaksamou.široka glava",
+          "sampleRaw": "VIJ.SAMOU.Š.GL.4.2X40"
+        },
+        {
+          "productId": "ukucavajuci-vijaksa-tiplom",
+          "name": "Ukucavajuci Vijaksa tiplom",
+          "sampleRaw": "Ukucavajuci vij.sa tiplom 6x40"
+        },
+        {
+          "productId": "anker-sestougaoni10x120",
+          "name": "Anker sestougaoni10x120",
+          "sampleRaw": "ANKER SESTOUGAONI10X120"
+        },
+        {
+          "productId": "anker-sestougaoni10x90",
+          "name": "Anker sestougaoni10x90",
+          "sampleRaw": "ANKER SESTOUGAONI10X90"
+        },
+        {
+          "productId": "fischer-tipl-sx16x80",
+          "name": "FISCHER tipl SX16x80",
+          "sampleRaw": "Fischer tipl SX16x80"
+        },
+        {
+          "productId": "nitna-sa-navojem-al6x8",
+          "name": "Nitna sa navojem AL6x8",
+          "sampleRaw": "Nitna sa navojem AL6x8.9"
+        },
+        {
+          "productId": "pop-nitna-al-fe6x16",
+          "name": "Pop nitna al/fe6x16",
+          "sampleRaw": "POP NITNA AL/FE6X16"
+        },
+        {
+          "productId": "pop-nitna-celicna3",
+          "name": "Pop nitna čelična3",
+          "sampleRaw": "Popnitna čelična3,9x12"
+        },
+        {
+          "productId": "vijakanker-kuka",
+          "name": "Vijakanker kuka",
+          "sampleRaw": "VIJ.ANKER KUKA M5X75"
+        },
+        {
+          "productId": "gedora-1col",
+          "name": "Gedora 1col",
+          "sampleRaw": "GEDORA 1COL 36mm"
+        },
+        {
+          "productId": "burgija-cob-2st-hss-co",
+          "name": "Burgija cob.2st HSS-Co",
+          "sampleRaw": "BURGIJA COB.2ST 3,2mm"
+        },
+        {
+          "productId": "nasadni-imbus1-2-8",
+          "name": "Nasadni imbus1/2 8",
+          "sampleRaw": "NASADNI IMBUS1/2 8-55"
+        },
+        {
+          "productId": "burgija-za-metal-d340m10",
+          "name": "Burgija za metal d340m10",
+          "sampleRaw": "Borer za metal D340M10"
+        },
+        {
+          "productId": "burgija-za-metal-d340m5",
+          "name": "Burgija za metal d340m5",
+          "sampleRaw": "Borer za metal D340M5"
+        },
+        {
+          "productId": "burgija-za-metal-d340m712",
+          "name": "Burgija za metal d340m712",
+          "sampleRaw": "Borer za metal D340M712"
+        },
+        {
+          "productId": "burgija-za-metal-d340m8",
+          "name": "Burgija za metal d340m8",
+          "sampleRaw": "Borer za metal D340M8"
+        },
+        {
+          "productId": "cekicgumeni-320gr",
+          "name": "Cekicgumeni 320gr",
+          "sampleRaw": "CEKICGUMENI 320GR"
+        },
+        {
+          "productId": "cekicgumeni-680gr",
+          "name": "Cekicgumeni 680gr",
+          "sampleRaw": "CEKICGUMENI 680GR"
+        },
+        {
+          "productId": "cetka-celicnast-4reda",
+          "name": "Cetka čeličnaST.4REDA",
+          "sampleRaw": "CETKA CEL.ST.4REDA"
+        },
+        {
+          "productId": "dijamantska-ploca-za-asfaltfi350",
+          "name": "Dijamantska ploča za ASFALTfi350",
+          "sampleRaw": "Dijam.ploča za ASFALTfi350"
+        },
+        {
+          "productId": "dijamantska-ploca-za-asfaltfi450",
+          "name": "Dijamantska ploča za ASFALTfi450",
+          "sampleRaw": "Dijam.ploča za ASFALTfi450"
+        },
+        {
+          "productId": "dijamantska-ploca-za-betonfi350",
+          "name": "Dijamantska ploča za BETONfi350",
+          "sampleRaw": "Dijam.ploča za BETONfi350"
+        },
+        {
+          "productId": "dijamantska-ploca-za-betonfi400",
+          "name": "Dijamantska ploča za BETONfi400",
+          "sampleRaw": "Dijam.ploča za BETONfi400"
+        },
+        {
+          "productId": "futer-samostezujucib16",
+          "name": "Futer samostezujućiB16",
+          "sampleRaw": "Futer samostezujućiB16"
+        },
+        {
+          "productId": "futer-samostezujucib18",
+          "name": "Futer samostezujućiB18",
+          "sampleRaw": "Futer samostezujućiB18"
+        },
+        {
+          "productId": "gedora-kratka-12kt1-2",
+          "name": "Gedora kratka 12kt1/2",
+          "sampleRaw": "GEDORA KRATKA 12KT1/2 8"
+        },
+        {
+          "productId": "klijesta-za-vodu-quick250",
+          "name": "Kliješta za vodu quick250",
+          "sampleRaw": "Klijesta za vodu QUICK250"
+        },
+        {
+          "productId": "klijesta-za-vodu-quick300",
+          "name": "Kliješta za vodu quick300",
+          "sampleRaw": "Klijesta za vodu QUICK300"
+        },
+        {
+          "productId": "kroner-za-bet-sdsmax",
+          "name": "Kroner za bet.sdsMAX",
+          "sampleRaw": "Kroner za bet.sdsMAX fi45"
+        },
+        {
+          "productId": "nasadna-t-cvrs-veza3-4",
+          "name": "Nasadna T cvrs veza3/4",
+          "sampleRaw": "NASADNA T CVRS VEZA3/4"
+        },
+        {
+          "productId": "nasadni-imbus1-2-12",
+          "name": "Nasadni imbus1/2 12",
+          "sampleRaw": "NASADNI IMBUS1/2 12-55"
+        },
+        {
+          "productId": "popklij-pneumats-2-4",
+          "name": "Popklij. pneumats.2,4",
+          "sampleRaw": "POPKLIJ. PNEUMATS.2,4-6,4"
+        },
+        {
+          "productId": "popklijesta",
+          "name": "Popklijesta",
+          "sampleRaw": "Popklijesta"
+        },
+        {
+          "productId": "popklijesta-2-4",
+          "name": "Popklijesta 2,4",
+          "sampleRaw": "POPKLIJESTA 2,4/6,4"
+        },
+        {
+          "productId": "set-kljuceva-v-o-101k",
+          "name": "Set kljuceva v-o 101k",
+          "sampleRaw": "SET KLJUCEVA V-O 101K"
+        },
+        {
+          "productId": "t-odvijac-tx30",
+          "name": "T Odvijač TX30",
+          "sampleRaw": "T odvijac TX30"
+        },
+        {
+          "productId": "t-odvijac-imbus-6knt",
+          "name": "T Odvijač imbus 6knt",
+          "sampleRaw": "T ODVIJAC IMBUS 6KNT 5mm"
+        },
+        {
+          "productId": "test-za-met-ubod5",
+          "name": "Test za met. ubod5",
+          "sampleRaw": "TEST ZA MET. UBOD5/280"
+        },
+        {
+          "productId": "testera-freud-96zuba",
+          "name": "Testera FREUD 96zuba",
+          "sampleRaw": "Tes.FREUD96zuba fi300"
+        },
+        {
+          "productId": "testera-lu5dfi500",
+          "name": "Testera lu5dfi500",
+          "sampleRaw": "TESTERA LU5DFI500"
+        },
+        {
+          "productId": "testera-za-drvo-fi500x32",
+          "name": "Testera za Drvo fi500x32",
+          "sampleRaw": "Testera za Drvo fi500x32"
+        },
+        {
+          "productId": "tocak-ttransportni-z",
+          "name": "Točak ttransportni Z",
+          "sampleRaw": "TOCAK TTRANSPORTNI Z"
+        },
+        {
+          "productId": "crijevo-vazduh-pu6",
+          "name": "Crijevo vazduh pu6",
+          "sampleRaw": "CRIJEVO VAZDUH PU6,5X10"
+        },
+        {
+          "productId": "filter-za-vl-vazd-1dijelna",
+          "name": "Filter za vl.vazd.1dijelna",
+          "sampleRaw": "FILTER ZA VL.VAZD.1DIJELNA"
+        },
+        {
+          "productId": "filter-za-vl-vazd-2dijelna",
+          "name": "Filter za vl.vazd.2dijelna",
+          "sampleRaw": "FILTER ZA VL.VAZD.2DIJELNA"
+        },
+        {
+          "productId": "maska-za-var-senzor1503",
+          "name": "Maska za var.senzor1503",
+          "sampleRaw": "MASKA ZA VAR.SENZOR1503"
+        },
+        {
+          "productId": "maska-za-var-senzor3901",
+          "name": "Maska za var.senzor3901",
+          "sampleRaw": "MASKA ZA VAR.SENZOR3901"
+        },
+        {
+          "productId": "maska-za-vare-1501nagla",
+          "name": "Maska za vare.1501nagla",
+          "sampleRaw": "MASKA ZA VARE.1501NAGLA"
+        },
+        {
+          "productId": "pneumatsko-crijevo5-8",
+          "name": "Pneumatsko crijevo5/8",
+          "sampleRaw": "Pneumatsko crijevo5/8 10m"
+        },
+        {
+          "productId": "priklj-za-zrak-nipl1-2-1-2",
+          "name": "Priklj.za zrak nipl1/2-1/2",
+          "sampleRaw": "PRIKLJ.ZA ZRAK NIPL1/2-1/2"
+        },
+        {
+          "productId": "priklj-za-zrak-nipl1-2-3-8",
+          "name": "Priklj.za zrak nipl1/2-3/8",
+          "sampleRaw": "PRIKLJ.ZA ZRAK NIPL1/2-3/8"
+        },
+        {
+          "productId": "rukavica-antislim",
+          "name": "Rukavica antislim",
+          "sampleRaw": "RUKAVICA ANTISLIM 11"
+        }
+      ],
+      "crypticFragmentsTyposAndUnexpandedAbbrevs": [
+        {
+          "productId": "masinski-vijak-130",
+          "name": "Mašinski vijak 130",
+          "sampleRaw": "Maš.vijak JUS130 3x14"
+        },
+        {
+          "productId": "masinski-vijak-534",
+          "name": "Mašinski vijak 534",
+          "sampleRaw": "Maš.vijak534 4x20"
+        },
+        {
+          "productId": "klin-sa-poprecnim-nav",
+          "name": "Klin sa poprecnim nav",
+          "sampleRaw": "KLIN sa poprecnim nav.M6"
+        },
+        {
+          "productId": "lij-podloska",
+          "name": "Lij.podloška",
+          "sampleRaw": "LIJ.PODLOSKA 6.3X19"
+        },
+        {
+          "productId": "matica-lamel",
+          "name": "Matica lamel",
+          "sampleRaw": "MATICA LAMEL.14X1.5"
+        },
+        {
+          "productId": "masinski-vijak-cil-gl-imbus",
+          "name": "Mašinski vijak cil.gl.imbus",
+          "sampleRaw": "Mas.vijak cil.gl.imbus 6X40"
+        },
+        {
+          "productId": "masinski-vijak-cilin-gl-imbus",
+          "name": "Mašinski vijak cilin.gl.imbus",
+          "sampleRaw": "Maš.vijak cilin.gl.imbus 6x35"
+        },
+        {
+          "productId": "nav-sipka-2m",
+          "name": "Nav.šipka 2m",
+          "sampleRaw": "NAV.SIPKA 2M M12"
+        },
+        {
+          "productId": "navrtka-samoko",
+          "name": "Navrtka samoko",
+          "sampleRaw": "NAVRTKA SAMOKO.M20"
+        },
+        {
+          "productId": "podloska-gumica-a2",
+          "name": "Podloška. gumica A2",
+          "sampleRaw": "PODL. GUMICA A2 6.7X29"
+        },
+        {
+          "productId": "samour-vijak-din-7504-p",
+          "name": "Samour.vijak DIN 7504 P",
+          "sampleRaw": "Samour.vij.7504P 4,8x45"
+        },
+        {
+          "productId": "vijak-spid",
+          "name": "Vijak Spid",
+          "sampleRaw": "Vijak Spid 8x200"
+        },
+        {
+          "productId": "vijak-lamel",
+          "name": "Vijak lamel",
+          "sampleRaw": "VIJAK LAMEL.14X1.5X50"
+        },
+        {
+          "productId": "vijak-sam-p4",
+          "name": "Vijak sam.p4",
+          "sampleRaw": "VIJAK SAM.P4.2X16"
+        },
+        {
+          "productId": "vijak-za-iver-tx6x50",
+          "name": "Vijak za iver. tx6x50",
+          "sampleRaw": "VIJ ZA IVER. TX6X50"
+        },
+        {
+          "productId": "vijak-za-iver-tx30",
+          "name": "Vijak za iver.tx30",
+          "sampleRaw": "VIJAK ZA IVER.TX30 6X60"
+        },
+        {
+          "productId": "vijak-za-lim-upust-glava",
+          "name": "Vijak za lim upušt.glava",
+          "sampleRaw": "Lim vijak upušt.glava 4,2x16"
+        },
+        {
+          "productId": "vijaksamou-siroka-glava",
+          "name": "Vijaksamou.široka glava",
+          "sampleRaw": "VIJ.SAMOU.Š.GL.4.2X40"
+        },
+        {
+          "productId": "pop-nitna-aluminij-aluminijum",
+          "name": "Pop nitna Aluminij Aluminijum",
+          "sampleRaw": "Popnitna Aluminij.3.2X06"
+        },
+        {
+          "productId": "pop-nitna",
+          "name": "Pop nitna",
+          "sampleRaw": "Pop nitna 4x16"
+        },
+        {
+          "productId": "pop-nitna-bijela",
+          "name": "Pop nitna bijela",
+          "sampleRaw": "Popnitna bijela 3.2x06"
+        },
+        {
+          "productId": "pop-nitna-braon",
+          "name": "Pop nitna braon",
+          "sampleRaw": "Popnitna braon 3.2x06"
+        },
+        {
+          "productId": "pop-nitna-bakrena-bakar",
+          "name": "Pop nitna bakrena Bakar",
+          "sampleRaw": "Popnitna bakrena 3.2x06"
+        },
+        {
+          "productId": "pop-nitna-celicna",
+          "name": "Pop nitna čelična",
+          "sampleRaw": "Popnitna čelična 3.2x06"
+        },
+        {
+          "productId": "pop-nitna-silver",
+          "name": "Pop nitna silver",
+          "sampleRaw": "Pop nitna silver 3,2x10"
+        },
+        {
+          "productId": "pop-nitna-siroka-glava",
+          "name": "Pop nitna široka glava",
+          "sampleRaw": "Pop nitna s.g. 4,8x12"
+        },
+        {
+          "productId": "pop-nitna-7016",
+          "name": "Pop nitna 7016",
+          "sampleRaw": "POPNITNA 7016 3.9X10"
+        },
+        {
+          "productId": "pop-nitna-9006",
+          "name": "Pop nitna 9006",
+          "sampleRaw": "Pop nitna 9006 3,2x10"
+        },
+        {
+          "productId": "pop-nitna-a2",
+          "name": "Pop nitna A2",
+          "sampleRaw": "Pop nitna A2 4x10"
+        },
+        {
+          "productId": "pop-nitna-al",
+          "name": "Pop nitna AL",
+          "sampleRaw": "Pop nitna AL 3,9x16"
+        },
+        {
+          "productId": "pop-nitna-al-fe-al-celik",
+          "name": "Pop nitna al/fe Al/Čelik",
+          "sampleRaw": "Popnitna AL/FE 4,8X22"
+        },
+        {
+          "productId": "pop-nitna-al-fe6x16",
+          "name": "Pop nitna al/fe6x16",
+          "sampleRaw": "POP NITNA AL/FE6X16"
+        },
+        {
+          "productId": "pop-nitna-antracit",
+          "name": "Pop nitna antracit",
+          "sampleRaw": "Pop nitna antracit 3,2x8"
+        },
+        {
+          "productId": "pop-nitna-crna",
+          "name": "Pop nitna crna",
+          "sampleRaw": "Pop-nitna crna 4x10"
+        },
+        {
+          "productId": "pop-nitna-sir-gl",
+          "name": "Pop nitna sir.gl",
+          "sampleRaw": "Popnitna sir.gl.4,8x12"
+        },
+        {
+          "productId": "pop-nitna-siroka-gl",
+          "name": "Pop nitna siroka gl",
+          "sampleRaw": "Popnitna siroka gl,4,8x20"
+        },
+        {
+          "productId": "pop-nitna-celicna3",
+          "name": "Pop nitna čelična3",
+          "sampleRaw": "Popnitna čelična3,9x12"
+        },
+        {
+          "productId": "pop-nitna-siroka",
+          "name": "Pop nitna široka",
+          "sampleRaw": "Popnitna široka 4,8x16"
+        },
+        {
+          "productId": "vijak-anker-za-gips",
+          "name": "Vijak. anker za gips",
+          "sampleRaw": "Vij. anker za gips 4x75"
+        },
+        {
+          "productId": "burgija-za-beton-obic",
+          "name": "Burgija za beton obič",
+          "sampleRaw": "Borer za beton obič.fi6mm"
+        },
+        {
+          "productId": "burgija-sds-pus-256",
+          "name": "Burgija SDS pus /256",
+          "sampleRaw": "BORER SDS PUS 10X200/256"
+        },
+        {
+          "productId": "burgija-cob-2st-hss-co",
+          "name": "Burgija cob.2st HSS-Co",
+          "sampleRaw": "BURGIJA COB.2ST 3,2mm"
+        },
+        {
+          "productId": "klijesta-komb-3k",
+          "name": "Kliješta komb.3K",
+          "sampleRaw": "KLIJESTA komb.3K 180mm"
+        },
+        {
+          "productId": "klijesta-za-skid-lezaja",
+          "name": "Kliješta za skid.LEZAJA",
+          "sampleRaw": "Klijesta za skid.LEZAJA 150"
+        },
+        {
+          "productId": "kroner-za-bet-sdsplus",
+          "name": "Kroner za bet.sdsplus",
+          "sampleRaw": "Kroner za bet.sdsplus fi65"
+        },
+        {
+          "productId": "kruna-busenj-hss",
+          "name": "Kruna busenj. HSS",
+          "sampleRaw": "KRUNA BUSENJ. HSS 30"
+        },
+        {
+          "productId": "stepen-burgija",
+          "name": "Stepen.burgija",
+          "sampleRaw": "STEPEN.BURGIJA 20"
+        },
+        {
+          "productId": "testera-lu1c",
+          "name": "Testera lu1c",
+          "sampleRaw": "TESTERA LU1C FI250"
+        },
+        {
+          "productId": "trn-bus-mk3-b",
+          "name": "Trn bus.mk3-b",
+          "sampleRaw": "TRN BUS.MK3-B-16"
+        },
+        {
+          "productId": "burgija-za-met-kompl-mali",
+          "name": "Burgija za met.kompl.mali",
+          "sampleRaw": "Borer za met.kompl.mali"
+        },
+        {
+          "productId": "burgija-za-met-kompl-veliki",
+          "name": "Burgija za met.kompl.veliki",
+          "sampleRaw": "Borer za met.kompl.veliki"
+        },
+        {
+          "productId": "cetka-celicnast-4reda",
+          "name": "Cetka čeličnaST.4REDA",
+          "sampleRaw": "CETKA CEL.ST.4REDA"
+        },
+        {
+          "productId": "dij-rezn-ploca",
+          "name": "Dij.rezn.ploča",
+          "sampleRaw": "DIJ.REZN.PLOCA 350X25,4"
+        },
+        {
+          "productId": "dij-rezna-ploca",
+          "name": "Dij.rezna ploča",
+          "sampleRaw": "Dij.rezna ploca 230x22,2"
+        },
+        {
+          "productId": "dijam-kruna-za-buse",
+          "name": "Dijam. Kruna za buse",
+          "sampleRaw": "Dijam. Kruna za buse.fi54"
+        },
+        {
+          "productId": "dijam-kruna-ker",
+          "name": "Dijam. kruna ker",
+          "sampleRaw": "Dijam. kruna ker. 82mm"
+        },
+        {
+          "productId": "dijam-rezna",
+          "name": "Dijam. rezna",
+          "sampleRaw": "DIJAM. REZNA 400X25.4"
+        },
+        {
+          "productId": "dijamant-ploca-za-beton-f",
+          "name": "Dijamant.ploča za beton f",
+          "sampleRaw": "Dijamant.ploča za beton f-M5"
+        },
+        {
+          "productId": "dijamantska-testera-za-asf-geko",
+          "name": "Dijamantska testera za asf.geko",
+          "sampleRaw": "Dijam.tes.za ASF.GEKOFI350"
+        },
+        {
+          "productId": "dijamantski-brus-tur",
+          "name": "Dijamantski brus tur",
+          "sampleRaw": "DIJAMANTSKI BRUS M14 TUR"
+        },
+        {
+          "productId": "klijesta-popnitn-premiju",
+          "name": "Kliješta popnitn.premiju",
+          "sampleRaw": "KLIJESTA POPNITN.PREMIJU."
+        },
+        {
+          "productId": "klijesta-skid-izolac",
+          "name": "Kliješta skid.izolac",
+          "sampleRaw": "KLIJESTA SKID.IZOLAC.160"
+        },
+        {
+          "productId": "klijesta-unijerz-cvikcan",
+          "name": "Kliješta unijerz.cvikcan",
+          "sampleRaw": "KLIJESTA UNIJERZ.CVIKCAN."
+        },
+        {
+          "productId": "klijesta-za-pop-nitna",
+          "name": "Kliješta za Pop nitna",
+          "sampleRaw": "Kliješta za popnitne"
+        },
+        {
+          "productId": "klijesta-za-nitnu-prem4",
+          "name": "Kliješta za nitnu prem4",
+          "sampleRaw": "KLIJESTA ZA NITNU PREM4.8"
+        },
+        {
+          "productId": "klijesta-za-popmaticu",
+          "name": "Kliješta za popmaticu",
+          "sampleRaw": "KLIJESTA ZA POPMATICU"
+        },
+        {
+          "productId": "klijesta-za-skid-brisaca",
+          "name": "Kliješta za skid.brisaca",
+          "sampleRaw": "KLIJ.ZA SKID.BRISACA"
+        },
+        {
+          "productId": "klijesta-za-skid-izolacije",
+          "name": "Kliješta za skid.izolacije",
+          "sampleRaw": "KLIJ.ZA SKID.IZOLACIJE 8"
+        },
+        {
+          "productId": "komb-kljucevi-o-v-6",
+          "name": "Komb. kljucevi o-v 6",
+          "sampleRaw": "Komb. KLJUCEVI O-V 6-22"
+        },
+        {
+          "productId": "komb-univer-klijest",
+          "name": "Komb.univer.klijest",
+          "sampleRaw": "KOMB.UNIVER.KLIJEST.180"
+        },
+        {
+          "productId": "kompl-kljuceva-1-2-8",
+          "name": "Kompl.kljuceva 1/2 8",
+          "sampleRaw": "KOMPL.KLJUCEVA 1/2 8-32"
+        },
+        {
+          "productId": "kompl-kljuceva-8",
+          "name": "Kompl.kljuceva 8",
+          "sampleRaw": "KOMPL.KLJUCEVA 8-19mm"
+        },
+        {
+          "productId": "kroner-dij-za-bet-sdsplus",
+          "name": "Kroner dij.za bet.sdsplus",
+          "sampleRaw": "Kroner dij.za bet.sdsplus fi68"
+        },
+        {
+          "productId": "kroner-za-bet-sdsmax",
+          "name": "Kroner za bet.sdsMAX",
+          "sampleRaw": "Kroner za bet.sdsMAX fi45"
+        },
+        {
+          "productId": "mag-nastavak",
+          "name": "Mag.nastavak",
+          "sampleRaw": "MAG.NASTAVAK 150mm"
+        },
+        {
+          "productId": "manometar-pritiska-vazd",
+          "name": "Manometar pritiska vazd",
+          "sampleRaw": "MANOMETAR PRITISKA VAZD"
+        },
+        {
+          "productId": "mesingana-cetka-ruc",
+          "name": "Mesingana cetka ruc",
+          "sampleRaw": "MESINGANA CETKA RUC."
+        },
+        {
+          "productId": "mjesaci-za-maasu",
+          "name": "Mjesaci za maasu",
+          "sampleRaw": "MJESACI ZA MAASU"
+        },
+        {
+          "productId": "nasadni-zv-1-2-14",
+          "name": "Nasadni zv.1/2 14",
+          "sampleRaw": "NASADNI ZV.1/2 14-110"
+        },
+        {
+          "productId": "nasadni-zv-1-2-16",
+          "name": "Nasadni zv.1/2 16",
+          "sampleRaw": "NASADNI ZV.1/2 16-55"
+        },
+        {
+          "productId": "nasadni-zvezd-1-2-14",
+          "name": "Nasadni zvezd.1/2 14",
+          "sampleRaw": "NASADNI ZVEZD.1/2 14-55"
+        },
+        {
+          "productId": "nasadni-zvezd-1-2-8",
+          "name": "Nasadni zvezd.1/2 8",
+          "sampleRaw": "NASADNI ZVEZD.1/2 8-100"
+        },
+        {
+          "productId": "nastavak-za-kut-bus-1-4",
+          "name": "Nastavak za kut.bus.1/4",
+          "sampleRaw": "NASTAVAK ZA KUT.BUS.1/4"
+        },
+        {
+          "productId": "popklij-pneumats-2-4",
+          "name": "Popklij. pneumats.2,4",
+          "sampleRaw": "POPKLIJ. PNEUMATS.2,4-6,4"
+        },
+        {
+          "productId": "set-elektro-odvijaca",
+          "name": "Set elektro.odvijaca",
+          "sampleRaw": "SET ELEKTRO.ODVIJACA"
+        },
+        {
+          "productId": "set-odvijaca-vdelsphu",
+          "name": "Set odvijaca vdelsphu",
+          "sampleRaw": "SET ODVIJACA VDELSPHU"
+        },
+        {
+          "productId": "slag-smirgl-cirkon",
+          "name": "Slag.šmirgl cirkon",
+          "sampleRaw": "Slag.SMIRGL CIRKON FI115"
+        },
+        {
+          "productId": "t-odvijac-imbus-6knt",
+          "name": "T Odvijač imbus 6knt",
+          "sampleRaw": "T ODVIJAC IMBUS 6KNT 5mm"
+        },
+        {
+          "productId": "test-za-met-ubod5",
+          "name": "Test za met. ubod5",
+          "sampleRaw": "TEST ZA MET. UBOD5/280"
+        },
+        {
+          "productId": "test-lm040500",
+          "name": "Test.lm040500",
+          "sampleRaw": "Test.LM040500 FI300"
+        },
+        {
+          "productId": "testera-dijam-crna",
+          "name": "Testera Dijam. crna",
+          "sampleRaw": "Testera Dijam. Fi230 CRNA"
+        },
+        {
+          "productId": "testera-dij-115-pelm",
+          "name": "Testera dij.115 pelm",
+          "sampleRaw": "TESTERA DIJ.115 PELM."
+        },
+        {
+          "productId": "testera-dij-115-segm",
+          "name": "Testera dij.115 segm",
+          "sampleRaw": "TESTERA DIJ.115 SEGM."
+        },
+        {
+          "productId": "testera-dij-115-turb",
+          "name": "Testera dij.115 turb",
+          "sampleRaw": "TESTERA DIJ.115 TURB."
+        },
+        {
+          "productId": "testera-lu2b",
+          "name": "Testera lu2b",
+          "sampleRaw": "TESTERA LU2B FI300"
+        },
+        {
+          "productId": "testera-lu5d",
+          "name": "Testera lu5d",
+          "sampleRaw": "TESTERA LU5D FI210"
+        },
+        {
+          "productId": "testera-vid-trimer",
+          "name": "Testera vid.trimer",
+          "sampleRaw": "TESTERA VID.TRIMER"
+        },
+        {
+          "productId": "brava-za-met-vrata",
+          "name": "Brava za met.vrata",
+          "sampleRaw": "BRAVA ZA MET.VRATA 25"
+        },
+        {
+          "productId": "klizac-tandem-d-izvlacenje500mm",
+          "name": "Klizac tandem D.izvlacenje500mm",
+          "sampleRaw": "Klizac tandem D.izvlacenje500mm"
+        },
+        {
+          "productId": "caure-za-strug-komlet",
+          "name": "Čaure za strug komlet",
+          "sampleRaw": "Čaure za strug komlet"
+        },
+        {
+          "productId": "aut-maska-var-orzel",
+          "name": "Aut. maska var.orzel",
+          "sampleRaw": "AUT. MASKA VAR.ORZEL"
+        },
+        {
+          "productId": "aut-maska-var-profi-gr",
+          "name": "Aut. maska var.profi gr",
+          "sampleRaw": "AUT. MASKA VAR.PROFI GR"
+        },
+        {
+          "productId": "aut-maska-varenje",
+          "name": "Aut.maska varenje",
+          "sampleRaw": "AUT.MASKA VARENJE"
+        },
+        {
+          "productId": "autom-maska-flame",
+          "name": "Autom.maska flame",
+          "sampleRaw": "AUTOM.MASKA FLAME"
+        },
+        {
+          "productId": "baterija-led-dzep-laser",
+          "name": "Baterija LED dzep.laser",
+          "sampleRaw": "BATERIJA LED DZEP.LASER"
+        },
+        {
+          "productId": "baterija-delux-premijum",
+          "name": "Baterija delux.premijum",
+          "sampleRaw": "BATERIJA DELUX.PREMIJUM"
+        },
+        {
+          "productId": "dvokomp-masa-brick",
+          "name": "Dvokomp.masa brick",
+          "sampleRaw": "Dvokomp.MASA BRICK 400ml"
+        },
+        {
+          "productId": "dvokompon-masa",
+          "name": "Dvokompon.masa",
+          "sampleRaw": "DVOKOMPON.MASA 300ml"
+        },
+        {
+          "productId": "filter-za-vl-vazd-1dijelna",
+          "name": "Filter za vl.vazd.1dijelna",
+          "sampleRaw": "FILTER ZA VL.VAZD.1DIJELNA"
+        },
+        {
+          "productId": "filter-za-vl-vazd-2dijelna",
+          "name": "Filter za vl.vazd.2dijelna",
+          "sampleRaw": "FILTER ZA VL.VAZD.2DIJELNA"
+        },
+        {
+          "productId": "filter-zatam-maske-varenje",
+          "name": "Filter zatam.MASKE varenje",
+          "sampleRaw": "Filter zatam.MASKE VARENJE"
+        },
+        {
+          "productId": "grafitna-t-mast",
+          "name": "Grafitna t.mast",
+          "sampleRaw": "GRAFITNA T.MAST"
+        },
+        {
+          "productId": "komplet-za-pop-dizni",
+          "name": "Komplet za pop dizni",
+          "sampleRaw": "Komplet za pop dizni 1,4"
+        },
+        {
+          "productId": "lemilica-drv-drska-6el",
+          "name": "Lemilica drv.drska 6el",
+          "sampleRaw": "LEMILICA DRV.DRSKA 6EL."
+        },
+        {
+          "productId": "lepak-srednj-cvrs",
+          "name": "Lepak srednj.cvrs",
+          "sampleRaw": "LJEPILO SREDNJ.CVRS.60G"
+        },
+        {
+          "productId": "lepak-za-diht-nar",
+          "name": "Lepak za diht.nar",
+          "sampleRaw": "LJEP.ZA DIHT.NAR.50mm"
+        },
+        {
+          "productId": "maska-za-var-kartonska",
+          "name": "Maska za var.kartonska",
+          "sampleRaw": "Maska za var.kartonska"
+        },
+        {
+          "productId": "maska-za-var-senzor1503",
+          "name": "Maska za var.senzor1503",
+          "sampleRaw": "MASKA ZA VAR.SENZOR1503"
+        },
+        {
+          "productId": "maska-za-var-senzor3901",
+          "name": "Maska za var.senzor3901",
+          "sampleRaw": "MASKA ZA VAR.SENZOR3901"
+        },
+        {
+          "productId": "maska-za-vare-1501nagla",
+          "name": "Maska za vare.1501nagla",
+          "sampleRaw": "MASKA ZA VARE.1501NAGLA"
+        },
+        {
+          "productId": "maska-za-vare-rucna",
+          "name": "Maska za vare.rucna",
+          "sampleRaw": "MASKA ZA VARE.RUCNA"
+        },
+        {
+          "productId": "pistolj-za-far-1-4-hvlp",
+          "name": "Pištolj za far.1,4 HVLP",
+          "sampleRaw": "PISTOLJ ZA FAR.1.4 HVLP"
+        },
+        {
+          "productId": "pistolj-za-lak-1-5mm",
+          "name": "Pištolj za lak. -1,5mm",
+          "sampleRaw": "PISTOLJ ZA LAK.0,5L-1,5mm"
+        },
+        {
+          "productId": "plasticna-casa-pist-lak-mat",
+          "name": "Plasticna casa pist.LAK.MAT",
+          "sampleRaw": "Plasticna casa pist.LAK.MAT."
+        },
+        {
+          "productId": "plasticna-casa-pist-lak-nav",
+          "name": "Plasticna casa pist.LAK.NAV",
+          "sampleRaw": "Plasticna casa pist.LAK.NAV."
+        },
+        {
+          "productId": "prik-za-zrak-crijevo",
+          "name": "Prik.za zrak crijevo",
+          "sampleRaw": "PRIK.ZA ZRAK CRIJEVO 6mm"
+        },
+        {
+          "productId": "priklj-za-zrak-nipl1-2-1-2",
+          "name": "Priklj.za zrak nipl1/2-1/2",
+          "sampleRaw": "PRIKLJ.ZA ZRAK NIPL1/2-1/2"
+        },
+        {
+          "productId": "priklj-za-zrak-nipl1-2-3-8",
+          "name": "Priklj.za zrak nipl1/2-3/8",
+          "sampleRaw": "PRIKLJ.ZA ZRAK NIPL1/2-3/8"
+        },
+        {
+          "productId": "rukavica-led-mehanicars",
+          "name": "Rukavica LED mehanicars",
+          "sampleRaw": "RUKAVICA LED MEHANICARS"
+        },
+        {
+          "productId": "rukavica-gradj-koza-platno",
+          "name": "Rukavica gradj. Koža-platno",
+          "sampleRaw": "Rukavica gradj. Koža-platno"
+        },
+        {
+          "productId": "rukavica-plet-siva",
+          "name": "Rukavica plet.siva",
+          "sampleRaw": "RUKAVICA PLET.SIVA"
+        },
+        {
+          "productId": "silikon-moler-akril",
+          "name": "Silikon moler.akril",
+          "sampleRaw": "SILIKON MOLER.AKRIL"
+        },
+        {
+          "productId": "silikon-transp-neutral",
+          "name": "Silikon transp.neutral",
+          "sampleRaw": "SILIKON TRANSP.NEUTRAL"
+        },
+        {
+          "productId": "sklopka-za-komp-regul",
+          "name": "Sklopka za komp.regul",
+          "sampleRaw": "SKLOPKA ZA KOMP.REGUL."
+        },
+        {
+          "productId": "sprej-za-cis-inoxa",
+          "name": "Sprej za cis.inoxa",
+          "sampleRaw": "SPREJ ZA CIS.INOXA"
+        },
+        {
+          "productId": "vijak-kuka-sa-tiplom",
+          "name": "Vijak. kuka sa tiplom",
+          "sampleRaw": "Vij. kuka sa tiplom 6x30"
+        }
+      ],
+      "erroneousDuplicateMerges": [
+        {
+          "keptSku": "SAR-1322",
+          "keptRawName": "Burgija HSS Co 1,5mm",
+          "droppedSku": "SAR-1337",
+          "droppedRawName": "Burgija HSS Co 15mm",
+          "bugLocation": "build_catalog.py L767-770",
+          "explanation": "dedup_key stripped commas/periods via re.sub(r'[^a-z0-9]', '', dim_label), turning both '1,5mm' and '15mm' into '15mm' and deleting 15mm HSS-Co drill bit!"
+        }
+      ],
+      "dimensionAndTagParsingCorruptions": [
+        {
+          "type": "truncated_decimal",
+          "productId": "samobuseci-vijak-7504kbraon4",
+          "skus": [
+            "SAR-0595",
+            "SAR-0596"
+          ],
+          "rawNames": [
+            "Sam.vijak7504KBRAON4.8X32",
+            "Sam.vijak7504KBRAON4.8X38"
+          ],
+          "parsedBad": [
+            "8x32",
+            "8x38"
+          ],
+          "expected": [
+            "4,8x32",
+            "4,8x38"
+          ],
+          "cause": "No space before 4.8 so \\b failed and m_2d matched 8X32 / 8X38"
+        },
+        {
+          "type": "truncated_decimal",
+          "productId": "vijak-sam-p4",
+          "skus": [
+            "SAR-2132"
+          ],
+          "rawNames": [
+            "VIJAK SAM.P4.2X16"
+          ],
+          "parsedBad": [
+            "2x16"
+          ],
+          "expected": [
+            "4,2x16"
+          ],
+          "cause": "P4.2X16 glued -> m_2d matched 2X16"
+        },
+        {
+          "type": "truncated_decimal",
+          "productId": "pop-nitna-celicna3",
+          "skus": [
+            "SAR-1219"
+          ],
+          "rawNames": [
+            "Popnitna čelična3,9x12"
+          ],
+          "parsedBad": [
+            "9x12"
+          ],
+          "expected": [
+            "3,9x12"
+          ],
+          "cause": "čelična3,9x12 glued -> m_2d matched 9x12"
+        },
+        {
+          "type": "truncated_decimal",
+          "productId": "nitna-sa-navojem-al6x8",
+          "skus": [
+            "SAR-1972"
+          ],
+          "rawNames": [
+            "Nitna sa navojem AL6x8.9"
+          ],
+          "parsedBad": [
+            "9"
+          ],
+          "expected": [
+            "M6 / 6x8,9mm"
+          ],
+          "cause": "AL6x8.9 glued -> m_trail matched .9 as '9'"
+        },
+        {
+          "type": "truncated_decimal",
+          "productId": "crijevo-vazduh-pu6",
+          "skus": [
+            "SAR-1911"
+          ],
+          "rawNames": [
+            "CRIJEVO VAZDUH PU6,5X10"
+          ],
+          "parsedBad": [
+            "5x10"
+          ],
+          "expected": [
+            "6,5x10"
+          ],
+          "cause": "PU6,5X10 glued -> m_2d matched 5X10"
+        },
+        {
+          "type": "truncated_decimal",
+          "productId": "subler-150mmx0",
+          "skus": [
+            "SAR-1883"
+          ],
+          "rawNames": [
+            "SUBLER 150mmx0,02"
+          ],
+          "parsedBad": [
+            "2"
+          ],
+          "expected": [
+            "150mm (0,02mm)"
+          ],
+          "cause": "m_trail matched 02 after decimal dot -> '2'"
+        },
+        {
+          "type": "truncated_decimal",
+          "productId": "klijesta-za-nitnu-prem4",
+          "skus": [
+            "SAR-2136"
+          ],
+          "rawNames": [
+            "KLIJESTA ZA NITNU PREM4.8"
+          ],
+          "parsedBad": [
+            "8"
+          ],
+          "expected": [
+            "do 4,8mm"
+          ],
+          "cause": "PREM4.8 glued -> m_trail matched 8"
+        },
+        {
+          "type": "truncated_decimal",
+          "productId": "granicnik-za-borer-6-8",
+          "skus": [
+            "SAR-2376"
+          ],
+          "rawNames": [
+            "Granicnik za borer 6,8,10"
+          ],
+          "parsedBad": [
+            "10"
+          ],
+          "expected": [
+            "6 / 8 / 10mm"
+          ],
+          "cause": "m_trail ripped off 10"
+        },
+        {
+          "type": "lost_M_prefix",
+          "productId": "okasta-matica-din-582",
+          "skus": [
+            "SAR-1464",
+            "SAR-1465",
+            "SAR-1466",
+            "SAR-1467",
+            "SAR-1468",
+            "SAR-1469",
+            "SAR-1470"
+          ],
+          "rawNames": [
+            "Matica DIN582 M-6",
+            "Matica DIN582 M-8",
+            "Matica DIN582 M-20"
+          ],
+          "parsedBad": [
+            "6",
+            "8",
+            "10",
+            "12",
+            "14",
+            "16",
+            "20"
+          ],
+          "expected": [
+            "M6..M20"
+          ],
+          "cause": "din_patterns L368 (\\s*([a-z])?\\b) consumed the 'M' of 'M-6' as a DIN suffix letter"
+        },
+        {
+          "type": "lost_M_prefix",
+          "productId": "okasti-vijak-din-580",
+          "skus": [
+            "SAR-1459",
+            "SAR-1460",
+            "SAR-1461",
+            "SAR-1462",
+            "SAR-1463"
+          ],
+          "rawNames": [
+            "Vijak DIN580 M-10",
+            "Vijak DIN580 M-16"
+          ],
+          "parsedBad": [
+            "10",
+            "12",
+            "14",
+            "16",
+            "20"
+          ],
+          "expected": [
+            "M10..M20"
+          ],
+          "cause": "din_patterns L368 consumed 'M' of 'M-10'"
+        },
+        {
+          "type": "fraction_misparsed",
+          "productId": "colovna-matica-2",
+          "skus": [
+            "SAR-1351"
+          ],
+          "rawNames": [
+            "Colovna matica M1/2"
+          ],
+          "parsedBad": [
+            "M1"
+          ],
+          "expected": [
+            "1/2\""
+          ],
+          "cause": "m_metric matched M1 inside M1/2, leaving '/2' in title"
+        },
+        {
+          "type": "fraction_misparsed",
+          "productId": "pneumatski-prikljucak-za-vazduh",
+          "skus": [
+            "SAR-1991"
+          ],
+          "rawNames": [
+            "PRIK.ZA VAZ.KUMP.M-1/2"
+          ],
+          "parsedBad": [
+            "M1"
+          ],
+          "expected": [
+            "M 1/2\""
+          ],
+          "cause": "m_metric matched M-1 inside M-1/2"
+        },
+        {
+          "type": "fraction_misparsed",
+          "productId": "pneumatski-prikljucak-za-vazduh-2",
+          "skus": [
+            "SAR-1480"
+          ],
+          "rawNames": [
+            "Prikljucak zraka M-1/2"
+          ],
+          "parsedBad": [
+            "M1"
+          ],
+          "expected": [
+            "M 1/2\""
+          ],
+          "cause": "m_metric matched M-1 inside M-1/2"
+        },
+        {
+          "type": "fraction_misparsed",
+          "productId": "pvc-cep-za-cijev-4",
+          "skus": [
+            "SAR-0769",
+            "SAR-0770",
+            "SAR-0771"
+          ],
+          "rawNames": [
+            "PVC čep za cijev FI3/4",
+            "PVC čep za cijev FI5/4",
+            "PVC čep za cijev FI6/4"
+          ],
+          "parsedBad": [
+            "Ø3mm",
+            "Ø5mm",
+            "Ø6mm"
+          ],
+          "expected": [
+            "3/4\"",
+            "5/4\"",
+            "6/4\""
+          ],
+          "cause": "m_fi matched FI3/FI5/FI6 as mm, leaving '/4' in title"
+        },
+        {
+          "type": "fraction_misparsed",
+          "productId": "kljuc-4u1-17-19",
+          "skus": [
+            "SAR-2505"
+          ],
+          "rawNames": [
+            "Kljuc 4u1 10/13/17/19"
+          ],
+          "parsedBad": [
+            "Ø10x13mm"
+          ],
+          "expected": [
+            "10/13/17/19mm"
+          ],
+          "cause": "m_slash matched 10/13 as Ø10x13mm, leaving '/17/19' in title"
+        },
+        {
+          "type": "fraction_misparsed",
+          "productId": "centralni-borer-5",
+          "skus": [
+            "SAR-1457"
+          ],
+          "rawNames": [
+            "Centralni borer 5/8"
+          ],
+          "parsedBad": [
+            "8"
+          ],
+          "expected": [
+            "5/8\""
+          ],
+          "cause": "m_trail ripped 8 off 5/8"
+        },
+        {
+          "type": "fraction_misparsed",
+          "productId": "futer-16-5",
+          "skus": [
+            "SAR-2257"
+          ],
+          "rawNames": [
+            "Futer 16-5/8"
+          ],
+          "parsedBad": [
+            "8"
+          ],
+          "expected": [
+            "16 mm (5/8\")"
+          ],
+          "cause": "m_trail ripped 8 off 5/8"
+        },
+        {
+          "type": "range_misparsed_trail",
+          "productId": "kljuc-banana-10",
+          "skus": [
+            "SAR-2508"
+          ],
+          "rawNames": [
+            "Kljuc banana 10-13"
+          ],
+          "parsedBad": [
+            "13"
+          ],
+          "expected": [
+            "10-13mm"
+          ],
+          "cause": "m_trail ripped 13 off 10-13"
+        },
+        {
+          "type": "range_misparsed_trail",
+          "productId": "kljuc-banana-11",
+          "skus": [
+            "SAR-2509"
+          ],
+          "rawNames": [
+            "Kljuc banana 11-13"
+          ],
+          "parsedBad": [
+            "13"
+          ],
+          "expected": [
+            "11-13mm"
+          ],
+          "cause": "m_trail ripped 13 off 11-13"
+        },
+        {
+          "type": "range_misparsed_trail",
+          "productId": "seger-klijesta-ravna-19",
+          "skus": [
+            "SAR-2469"
+          ],
+          "rawNames": [
+            "Seger klijesta ravna 19-60"
+          ],
+          "parsedBad": [
+            "60"
+          ],
+          "expected": [
+            "19-60mm"
+          ],
+          "cause": "m_trail ripped 60 off 19-60"
+        },
+        {
+          "type": "range_misparsed_trail",
+          "productId": "selna-16",
+          "skus": [
+            "SAR-2501"
+          ],
+          "rawNames": [
+            "Selna 16-25"
+          ],
+          "parsedBad": [
+            "25"
+          ],
+          "expected": [
+            "16-25mm"
+          ],
+          "cause": "m_trail ripped 25 off 16-25"
+        },
+        {
+          "type": "range_misparsed_trail",
+          "productId": "selna-40",
+          "skus": [
+            "SAR-1106"
+          ],
+          "rawNames": [
+            "Šelna 40-60"
+          ],
+          "parsedBad": [
+            "60"
+          ],
+          "expected": [
+            "40-60mm"
+          ],
+          "cause": "m_trail ripped 60 off 40-60"
+        },
+        {
+          "type": "range_misparsed_trail",
+          "productId": "piksna-za-testeru-22-2",
+          "skus": [
+            "SAR-2314"
+          ],
+          "rawNames": [
+            "Piksna za testeru 22,2-16"
+          ],
+          "parsedBad": [
+            "16"
+          ],
+          "expected": [
+            "22,2/16mm"
+          ],
+          "cause": "m_trail ripped 16 off 22,2-16"
+        },
+        {
+          "type": "raw_typo_dimension",
+          "productId": "vijak-za-lim-upust-gl-din-7982",
+          "skus": [
+            "SAR-1273"
+          ],
+          "rawNames": [
+            "Lim vij,upust,gl,din7982 48x50"
+          ],
+          "parsedBad": [
+            "48x50"
+          ],
+          "expected": [
+            "4,8x50"
+          ],
+          "cause": "Raw Excel typo '48x50' missing comma"
+        },
+        {
+          "type": "false_din_assignment",
+          "productId": "dijamant-brus-din-125",
+          "skus": [
+            "SAR-1922"
+          ],
+          "rawNames": [
+            "DIJAMANT BRUS 125 M14"
+          ],
+          "parsedBad": [
+            "DIN 125"
+          ],
+          "expected": [
+            "None (Ø125mm M14)"
+          ],
+          "cause": "is_dim_false_pos L389 checked 'brusn' instead of 'brus', assigning flat-washer DIN 125 + dinDraw to a 125mm diamond grinding cup"
+        },
+        {
+          "type": "false_strength_assignment",
+          "productId": "lijepljena-podloska-4-8",
+          "skus": [
+            "SAR-1209"
+          ],
+          "rawNames": [
+            "Lijepljena podloška 4,8"
+          ],
+          "parsedBad": [
+            "strength=4,8"
+          ],
+          "expected": [
+            "strength=None, dim=Ø4,8mm"
+          ],
+          "cause": "m_st L403 matched '4,8' screw diameter as strength class 4.8 on a bonded EPDM washer"
+        },
+        {
+          "type": "false_material_assignment",
+          "productId": "nosac-krune-a4",
+          "skus": [
+            "SAR-2435"
+          ],
+          "rawNames": [
+            "Nosac krune A4"
+          ],
+          "parsedBad": [
+            "material=A4 (Prohrom)"
+          ],
+          "expected": [
+            "material=None (A4 hole-saw arbor type)"
+          ],
+          "cause": "mat_rules L419 matched Bosch hole-saw arbor size code A4 as stainless steel A4"
+        },
+        {
+          "type": "wrong_din_fine_pitch",
+          "productId": "masinski-vijak-sa-delimicnim-navojem-din-931-10-9",
+          "skus": [
+            "SAR-2183"
+          ],
+          "rawNames": [
+            "VIJ.931 10*9 20X1.5X120"
+          ],
+          "parsedBad": [
+            "DIN 931"
+          ],
+          "expected": [
+            "DIN 960 (or noted fine pitch)"
+          ],
+          "cause": "Raw Excel wrote 931 for fine pitch M20x1.5x120 (fine pitch partial thread is DIN 960)"
+        }
+      ]
+    },
+    "unmergedSemanticDuplicateFamilies": [
+      {
+        "family": "Navojna šipka 2m",
+        "productIds": [
+          "nav-sipka-2m",
+          "navojna-sipka-2m",
+          "sipka-2m"
+        ],
+        "recommendedTitle": "Navojna šipka (2 m)",
+        "note": "Identical 2m threaded rods split by abbreviation 'Nav.šipka' vs 'Navojna šipka' vs 'Šipka'; also could merge or cross-link with standard 1m navojna-sipka."
+      },
+      {
+        "family": "Torban vijak (DIN 603)",
+        "productIds": [
+          "torban-vijak",
+          "torban"
+        ],
+        "recommendedTitle": "Torban vijak (DIN 603)",
+        "note": "Identical carriage bolts; also torban-vijak-8-8 vs torban-vijak-din-603-8-8 split by explicit vs omitted DIN 603."
+      },
+      {
+        "family": "Torban vijak 8,8 (DIN 603)",
+        "productIds": [
+          "torban-vijak-8-8",
+          "torban-vijak-din-603-8-8"
+        ],
+        "recommendedTitle": "Torban vijak DIN 603 8,8"
+      },
+      {
+        "family": "Hangar vijak D",
+        "productIds": [
+          "hangar-vijak-d",
+          "hangar-d",
+          "hangar-vijak-d-d6x70",
+          "hangar-vijak-d-d8x80",
+          "hangar-vijak-d-d8x100"
+        ],
+        "recommendedTitle": "Hangar vijak D"
+      },
+      {
+        "family": "Mašinski vijak DIN 933 8,8",
+        "productIds": [
+          "masinski-vijak-sa-punim-navojem-din-933-8-8",
+          "masinski-vijak-din-933-8-8"
+        ],
+        "recommendedTitle": "Mašinski vijak sa punim navojem DIN 933 8,8",
+        "note": "Split because din_nouns only fires when s_clean is bare 'vijak', not 'mas.vijak'."
+      },
+      {
+        "family": "Mašinski vijak DIN 931 8,8",
+        "productIds": [
+          "masinski-vijak-sa-delimicnim-navojem-din-931-8-8",
+          "masinski-vijak-din-931-8-8"
+        ],
+        "recommendedTitle": "Mašinski vijak sa delimičnim navojem DIN 931 8,8",
+        "note": "Also 'Masinski' missing diacritic 'š'."
+      },
+      {
+        "family": "Mašinski vijak DIN 965",
+        "productIds": [
+          "masinski-vijak-sa-upustenom-glavom-din-965",
+          "masinski-vijak-din-965"
+        ],
+        "recommendedTitle": "Mašinski vijak sa upuštenom glavom DIN 965"
+      },
+      {
+        "family": "Mašinski vijak DIN 84",
+        "productIds": [
+          "masinski-vijak-cilindricni-din-84",
+          "masinski-vijak-din-84",
+          "masinski-vijak-a5x8-din-84"
+        ],
+        "recommendedTitle": "Mašinski vijak cilindrični DIN 84"
+      },
+      {
+        "family": "Mašinski vijak DIN 7985",
+        "productIds": [
+          "masinski-vijak-din-7985",
+          "vijakdin7985"
+        ],
+        "recommendedTitle": "Mašinski vijak DIN 7985",
+        "note": "Currently split across Vijci za lim and Specijalni vijci."
+      },
+      {
+        "family": "Imbus vijak DIN 912",
+        "productIds": [
+          "imbus-vijak-sa-cilindricnom-glavom-din-912",
+          "imbus-vijak-din-912",
+          "masinski-vijak-cil-gl-imbus",
+          "masinski-vijak-cilin-gl-imbus"
+        ],
+        "recommendedTitle": "Imbus vijak sa cilindričnom glavom DIN 912",
+        "note": "Also consider whether generic 'imbus-vijak' (63 SKUs) is DIN 912."
+      },
+      {
+        "family": "Imbus vijak DIN 912 12,9",
+        "productIds": [
+          "imbus-vijak-din-912-12-9",
+          "imbus-vijak-sa-cilindricnom-glavom-din-912-12-9"
+        ],
+        "recommendedTitle": "Imbus vijak sa cilindričnom glavom DIN 912 12,9"
+      },
+      {
+        "family": "Imbus vijak DIN 7991 12,9",
+        "productIds": [
+          "imbus-vijak-sa-upustenom-glavom-din-7991-12-9",
+          "imbus-vijakdin7991-12-9"
+        ],
+        "recommendedTitle": "Imbus vijak sa upuštenom glavom DIN 7991 12,9"
+      },
+      {
+        "family": "Imbus vijak DIN 7991 A2",
+        "productIds": [
+          "imbus-vijak-sa-upustenom-glavom-din-7991-a2",
+          "vijak-7991a2"
+        ],
+        "recommendedTitle": "Imbus vijak sa upuštenom glavom DIN 7991 A2"
+      },
+      {
+        "family": "Imbus vijak DIN 914",
+        "productIds": [
+          "imbus-vijak-din-914",
+          "masinski-vijak-din-914"
+        ],
+        "recommendedTitle": "Imbus vijak bez glave DIN 914"
+      },
+      {
+        "family": "Samobušeći vijak DIN 7504 K",
+        "productIds": [
+          "samobuseci-vijak-din-7504-k",
+          "samobuseci-vijak-za-lim-sestougaona-glava-din-7504-k"
+        ],
+        "recommendedTitle": "Samobušeći vijak za lim DIN 7504 K",
+        "note": "Split across Vijci za lim and Okov!"
+      },
+      {
+        "family": "Samobušeći vijak DIN 7504 N",
+        "productIds": [
+          "vijak-za-lim-din-7504-n",
+          "samobuseci-vijak-din-7504-n",
+          "samobuseci-vijak-za-lim-socivasta-glava-din-7504-n",
+          "vijak-za-lim7504n"
+        ],
+        "recommendedTitle": "Samobušeći vijak za lim sočivasta glava DIN 7504 N"
+      },
+      {
+        "family": "Samobušeći vijak DIN 7504 P",
+        "productIds": [
+          "vijak-za-lim-din-7504-p",
+          "samobuseci-vijak-din-7504-p",
+          "samobuseci-vijak-za-lim-upustena-glava-din-7504-p",
+          "samour-vijak-din-7504-p"
+        ],
+        "recommendedTitle": "Samobušeći vijak za lim upuštena glava DIN 7504 P"
+      },
+      {
+        "family": "Vijak za lim DIN 7982",
+        "productIds": [
+          "vijak-za-lim-din-7982",
+          "vijak-za-lim-upustena-glava-din-7982",
+          "vijak-za-lim-upust-gl-din-7982"
+        ],
+        "recommendedTitle": "Vijak za lim upuštena glava DIN 7982"
+      },
+      {
+        "family": "Vijak za drvo DIN 571",
+        "productIds": [
+          "vijak-za-drvo-din-571",
+          "vijak-za-drvo-sestougaoni-din-571"
+        ],
+        "recommendedTitle": "Vijak za drvo šestougaoni DIN 571",
+        "note": "Split across Vijci za drvo and Okov!"
+      },
+      {
+        "family": "Vijak za drvo DIN 571 A2",
+        "productIds": [
+          "vijak-za-drvo-din-571-a2",
+          "vijak-za-drvo-sestougaoni-din-571-a2"
+        ],
+        "recommendedTitle": "Vijak za drvo šestougaoni DIN 571 A2",
+        "note": "Split across Vijci za drvo and Okov!"
+      },
+      {
+        "family": "Vijak za drvo DIN 7995 A2",
+        "productIds": [
+          "vijak-za-drvo-din-7995-a2",
+          "vijak-tx20-din-7995-a2"
+        ],
+        "recommendedTitle": "Vijak za drvo (TX20) DIN 7995 A2"
+      },
+      {
+        "family": "Vijak za ivericu",
+        "productIds": [
+          "vijak-za-ivericu",
+          "vijak-za-ivericu4x30"
+        ],
+        "recommendedTitle": "Vijak za ivericu"
+      },
+      {
+        "family": "Matica šestostrana (DIN 934)",
+        "productIds": [
+          "navrtka-obicna",
+          "matica-sestostrana",
+          "matica-sestostrana-din-934"
+        ],
+        "recommendedTitle": "Matica šestostrana (DIN 934)",
+        "note": "Navrtka vs Matica synonym split; also matica-934a2 vs matica-inox vs navrtka-a2."
+      },
+      {
+        "family": "Matica šestostrana prohrom (A2/Inox)",
+        "productIds": [
+          "matica-934a2",
+          "matica-inox",
+          "navrtka-a2"
+        ],
+        "recommendedTitle": "Matica šestostrana A2 (Inox)"
+      },
+      {
+        "family": "Samokočiva matica (DIN 985)",
+        "productIds": [
+          "navrtka-samokociva",
+          "samokociva-matica",
+          "samokociva-matica-din-985",
+          "navrtka-samoko"
+        ],
+        "recommendedTitle": "Samokočiva matica (DIN 985)"
+      },
+      {
+        "family": "Matica sa prirubnicom DIN 6923",
+        "productIds": [
+          "navrtka-sa-podloskomdin6923",
+          "matica-sa-prirubnicom-din-6923"
+        ],
+        "recommendedTitle": "Matica sa prirubnicom DIN 6923"
+      },
+      {
+        "family": "Slijepa matica",
+        "productIds": [
+          "navrtka-slijepa",
+          "slijepa-matica",
+          "slijepa-navrtka"
+        ],
+        "recommendedTitle": "Slijepa matica"
+      },
+      {
+        "family": "Produžena navrtka",
+        "productIds": [
+          "navrtka-produzena",
+          "produzena-navrtka"
+        ],
+        "recommendedTitle": "Produžena navrtka / matica"
+      },
+      {
+        "family": "Podloška ravna (DIN 125)",
+        "productIds": [
+          "podloska-ravna-din-125-a2",
+          "podloska125-a2",
+          "ravna-podloska-a2"
+        ],
+        "recommendedTitle": "Podloška ravna DIN 125 A2",
+        "note": "Plus podloska-ravna (15 SKUs, Zn/steel)."
+      },
+      {
+        "family": "Podloška široka (DIN 9021)",
+        "productIds": [
+          "podloska-siroka",
+          "siroka-podloska"
+        ],
+        "recommendedTitle": "Podloška široka (DIN 9021)"
+      },
+      {
+        "family": "Opružna (feder) podloška (DIN 127)",
+        "productIds": [
+          "podloska-elasticna",
+          "opruzna-feder-podloska",
+          "opruzna-feder-podloska-din-127"
+        ],
+        "recommendedTitle": "Opružna (feder) podloška (DIN 127)"
+      },
+      {
+        "family": "Lijepljena podloška",
+        "productIds": [
+          "lijepljena-podloska",
+          "lij-podloska",
+          "lijepljena-podloska-4-8"
+        ],
+        "recommendedTitle": "Lijepljena (zaptivna) podloška"
+      },
+      {
+        "family": "Vijak za skelu",
+        "productIds": [
+          "vijak-za-skelu",
+          "vijak-skela"
+        ],
+        "recommendedTitle": "Vijak za skelu"
+      },
+      {
+        "family": "Pop nitna aluminijum",
+        "productIds": [
+          "pop-nitna-aluminij-aluminijum",
+          "pop-nitna-al"
+        ],
+        "recommendedTitle": "Pop nitna aluminijum"
+      },
+      {
+        "family": "Pop nitna Al/Čelik",
+        "productIds": [
+          "pop-nitna-al-fe-al-celik",
+          "pop-nitna-al-fe6x16"
+        ],
+        "recommendedTitle": "Pop nitna Al/Čelik"
+      },
+      {
+        "family": "Pop nitna široka glava",
+        "productIds": [
+          "pop-nitna-siroka-glava",
+          "pop-nitna-sir-gl",
+          "pop-nitna-siroka-gl",
+          "pop-nitna-siroka"
+        ],
+        "recommendedTitle": "Pop nitna široka glava"
+      },
+      {
+        "family": "Tipl univerzalni",
+        "productIds": [
+          "tipl-univerzal",
+          "tipl-univerzalni"
+        ],
+        "recommendedTitle": "Tipl univerzalni"
+      },
+      {
+        "family": "Tipl za gips/rigips",
+        "productIds": [
+          "tipl-za-gips",
+          "tipl-za-regips",
+          "tipl-rigips-metal",
+          "tipl-puz-metalni"
+        ],
+        "recommendedTitle": "Tipl za gips (regips) / Metalni puž tipl"
+      },
+      {
+        "family": "Burgija za drvo",
+        "productIds": [
+          "burgija-za-drvo",
+          "burgija-drvo"
+        ],
+        "recommendedTitle": "Burgija za drvo"
+      },
+      {
+        "family": "Burgija HSS-Co (Kobalt)",
+        "productIds": [
+          "burgija-hss-co",
+          "burgija-cobalt-hss-co",
+          "hss-co",
+          "hss-cobalt-hss-co"
+        ],
+        "recommendedTitle": "Burgija HSS-Co (Kobalt)"
+      },
+      {
+        "family": "Burgija SDS PLUS",
+        "productIds": [
+          "burgija-sds-plus",
+          "burgija-sds-pus-256"
+        ],
+        "recommendedTitle": "Burgija SDS PLUS"
+      },
+      {
+        "family": "Kruna za bušenje HSS",
+        "productIds": [
+          "kruna-busenj-hss",
+          "kruna-busenje-hss"
+        ],
+        "recommendedTitle": "Kruna za bušenje HSS"
+      },
+      {
+        "family": "Kruna za beton (Kroner)",
+        "productIds": [
+          "kruna-za-beton-sds",
+          "kroner-za-bet-sdsplus"
+        ],
+        "recommendedTitle": "Kruna za beton SDS Plus (Kroner)"
+      },
+      {
+        "family": "Kruna za keramiku",
+        "productIds": [
+          "kruna-keramika",
+          "kruna-keramika-10mm",
+          "kruna-za-keramiku-6-ber",
+          "kruna-za-keramiku-8-ber",
+          "kruna-za-keramiku-10-ber"
+        ],
+        "recommendedTitle": "Kruna za keramiku (dijamant/Berner)"
+      },
+      {
+        "family": "Nasadni ključ zvjezdasti 1/2",
+        "productIds": [
+          "nasadni-zv-1-2-14",
+          "nasadni-zvezd-1-2-14"
+        ],
+        "recommendedTitle": "Nasadni ključ zvjezdasti 1/2\""
+      },
+      {
+        "family": "Nasadni ključ zvjezdasti 1/2 (8)",
+        "productIds": [
+          "nasadni-zvezd-1-2-8",
+          "nasadni-zvjezdasti-1-2-8"
+        ],
+        "recommendedTitle": "Nasadni ključ zvjezdasti 1/2\""
+      },
+      {
+        "family": "Kliješta za pop nitne",
+        "productIds": [
+          "klijesta-za-pop-nitna",
+          "popklijesta",
+          "klijesta-za-nitovanje"
+        ],
+        "recommendedTitle": "Kliješta za pop nitne"
+      },
+      {
+        "family": "Kliješta za skidanje izolacije",
+        "productIds": [
+          "klijesta-za-skid-izolacije",
+          "klijesta-skid-izolac"
+        ],
+        "recommendedTitle": "Kliješta za skidanje izolacije"
+      },
+      {
+        "family": "Makaze/Škare za lim",
+        "productIds": [
+          "makaze-za-lim-desne",
+          "skare-za-lim-desne",
+          "makaze-za-lim-lijeve",
+          "skare-za-lim-lijeve"
+        ],
+        "recommendedTitle": "Makaze (škare) za lim desne / lijeve"
+      },
+      {
+        "family": "Biax (bijaks) za metal",
+        "productIds": [
+          "biax-metal",
+          "bijaks-za-metal"
+        ],
+        "recommendedTitle": "Bijaks (rotaciona turpija) za metal"
+      },
+      {
+        "family": "Šubler",
+        "productIds": [
+          "subler",
+          "subler-150mmx0"
+        ],
+        "recommendedTitle": "Šubler (kljunasto mjerilo)"
+      },
+      {
+        "family": "Skalper",
+        "productIds": [
+          "skalper",
+          "skalper-18"
+        ],
+        "recommendedTitle": "Skalper"
+      },
+      {
+        "family": "Šelne (12, 20)",
+        "productIds": [
+          "selna-12",
+          "selna-20",
+          "selna-16",
+          "selna",
+          "selne-25",
+          "selne-60"
+        ],
+        "recommendedTitle": "Šelna (obujmica)"
+      },
+      {
+        "family": "Vezice",
+        "productIds": [
+          "vezica",
+          "vezice-bijele",
+          "vezice-crne"
+        ],
+        "recommendedTitle": "Kabl vezice"
+      },
+      {
+        "family": "Krep traka",
+        "productIds": [
+          "krep-traka-25mmx50m",
+          "krep-traka-50mmx25m",
+          "krep-traka-50mmx50m",
+          "papirna-traka"
+        ],
+        "recommendedTitle": "Krep (papirna) traka"
+      },
+      {
+        "family": "Pneumatski priključak M 1/2",
+        "productIds": [
+          "pneumatski-prikljucak-za-vazduh",
+          "pneumatski-prikljucak-za-vazduh-2"
+        ],
+        "recommendedTitle": "Pneumatski priključak za vazduh M 1/2\""
+      },
+      {
+        "family": "Rukavice Golf",
+        "productIds": [
+          "rukavica-golf",
+          "rukavice-golf"
+        ],
+        "recommendedTitle": "Rukavice Golf"
+      },
+      {
+        "family": "Žica CO2",
+        "productIds": [
+          "zica-co2",
+          "zica-co2-0-6",
+          "zica-co2-0-8",
+          "zica-co2vac60-0-8",
+          "zica-co2vac60-15kg"
+        ],
+        "recommendedTitle": "Žica za CO2 zavarivanje"
+      },
+      {
+        "family": "Luster kuka",
+        "productIds": [
+          "luster-kuka",
+          "kuka-za-luster"
+        ],
+        "recommendedTitle": "Luster kuka"
+      },
+      {
+        "family": "L-kuka",
+        "productIds": [
+          "l-kuka-za-zid",
+          "kuka-l"
+        ],
+        "recommendedTitle": "L-kuka za zid"
+      },
+      {
+        "family": "Čeona baterijska lampa",
+        "productIds": [
+          "baterija-za-glavu",
+          "baterija-ceona-7-1led"
+        ],
+        "recommendedTitle": "Čeona LED lampa"
+      },
+      {
+        "family": "Šmirgl kružni",
+        "productIds": [
+          "smirgl-kruzni",
+          "smirgl-obicni-kruzni"
+        ],
+        "recommendedTitle": "Šmirgl papir kružni"
+      },
+      {
+        "family": "Dijamantska rezna ploča",
+        "productIds": [
+          "dij-rezn-ploca",
+          "dij-rezna-ploca",
+          "dijamantska-ploca",
+          "rezna-dijamantska-ploca"
+        ],
+        "recommendedTitle": "Dijamantska rezna ploča"
+      },
+      {
+        "family": "Komplet za popravku navoja",
+        "productIds": [
+          "komplet-za-popravku",
+          "komplet-za-popravak-nav"
+        ],
+        "recommendedTitle": "Komplet za popravku navoja"
+      }
+    ]
+  },
+  "check3_dinVerificationAndCompetitorBenchmarks": {
+    "verificationSources": [
+      "https://www.schrauben-lexikon.de/norm/DIN_933.asp",
+      "https://www.schrauben-lexikon.de/norm/ISO_4017.asp",
+      "https://www.schrauben-lexikon.de/norm/DIN_931.asp",
+      "https://www.schrauben-lexikon.de/norm/ISO_4014.asp",
+      "https://www.schrauben-lexikon.de/norm/DIN_912.asp",
+      "https://www.schrauben-lexikon.de/norm/ISO_4762.asp",
+      "https://www.schrauben-lexikon.de/norm/DIN_7991.asp",
+      "https://www.schrauben-lexikon.de/norm/ISO_10642.asp",
+      "https://www.schrauben-lexikon.de/norm/DIN_965.asp",
+      "https://www.schrauben-lexikon.de/norm/ISO_7046.asp",
+      "https://www.schrauben-lexikon.de/norm/DIN_934.asp",
+      "https://www.schrauben-lexikon.de/norm/ISO_4032.asp",
+      "https://www.schrauben-lexikon.de/norm/DIN_985.asp",
+      "https://www.schrauben-lexikon.de/norm/ISO_10511.asp",
+      "https://www.schrauben-lexikon.de/norm/ISO_7089.asp",
+      "https://www.schrauben-lexikon.de/norm/DIN_9021.asp",
+      "https://www.schrauben-lexikon.de/norm/DIN_976.asp",
+      "https://www.schrauben-lexikon.de/norm/DIN_7985.asp"
+    ],
+    "competitorReferences": [
+      "https://eshop.wurth.ba/",
+      "https://www.srafko.rs/",
+      "https://www.okov.me/"
+    ],
+    "lookupTablesAudit": {
+      "DIN_WRENCH_HEX": {
+        "status": "VALUES_MATCH_DIN_STRICTLY_MISSING_M3_M7",
+        "tableInAppJs": {
+          "4": 7,
+          "5": 8,
+          "6": 10,
+          "8": 13,
+          "10": 17,
+          "12": 19,
+          "14": 22,
+          "16": 24,
+          "18": 27,
+          "20": 30,
+          "22": 32,
+          "24": 36,
+          "30": 46
+        },
+        "dinVsIsoCriticalDifferences": {
+          "M10": {
+            "DIN_933_931_934_985": 17,
+            "ISO_4017_4014_4032_10511": 16
+          },
+          "M12": {
+            "DIN_933_931_934_985": 19,
+            "ISO_4017_4014_4032_10511": 18
+          },
+          "M14": {
+            "DIN_933_931_934_985": 22,
+            "ISO_4017_4014_4032_10511": 21
+          },
+          "M22": {
+            "DIN_933_931_934": 32,
+            "ISO_4017_4014_4032": 34
+          }
+        },
+        "missingCatalogSizes": {
+          "3": 5.5,
+          "7": 11,
+          "27": 41
+        },
+        "recommendation": "All 13 existing entries match DIN 933/931/934/985 (NOT ISO). Add M3=5.5, M7=11 (present in SAR-1931 DIN 931 7x60 & Matica M7), M27=41. Explicitly label table 'DIN (ne ISO)' so M10=17, M12=19, M14=22, M22=32 are never confused with ISO 4017/4032."
+      },
+      "DIN_ALLEN_912": {
+        "status": "ALL_12_ENTRIES_VERIFIED_EXACT_MISSING_K_AND_M22_M30",
+        "tableInAppJs": {
+          "3": {
+            "s": 2.5,
+            "dk": 5.5
+          },
+          "4": {
+            "s": 3,
+            "dk": 7
+          },
+          "5": {
+            "s": 4,
+            "dk": 8.5
+          },
+          "6": {
+            "s": 5,
+            "dk": 10
+          },
+          "8": {
+            "s": 6,
+            "dk": 13
+          },
+          "10": {
+            "s": 8,
+            "dk": 16
+          },
+          "12": {
+            "s": 10,
+            "dk": 18
+          },
+          "14": {
+            "s": 12,
+            "dk": 21
+          },
+          "16": {
+            "s": 14,
+            "dk": 24
+          },
+          "18": {
+            "s": 14,
+            "dk": 27
+          },
+          "20": {
+            "s": 17,
+            "dk": 30
+          },
+          "24": {
+            "s": 19,
+            "dk": 36
+          }
+        },
+        "verifiedNote": "Matches DIN 912 / ISO 4762 identically (including M18 s=14, dk=27). Head height k equals d for all sizes (3..24). Missing optional M22 (s=17, dk=33, k=22), M27 (s=19, dk=40, k=27), M30 (s=22, dk=45, k=30).",
+        "recommendation": "Include head height k (= d) in DIN_ALLEN_912 and display it in the schematic table."
+      },
+      "DIN_WASHER_125": {
+        "status": "ALL_9_ENTRIES_VERIFIED_EXACT_MISSING_SIZES_AND_DIN9021_TABLE",
+        "tableInAppJs": {
+          "4": {
+            "d1": 4.3,
+            "d2": 9,
+            "h": 0.8
+          },
+          "5": {
+            "d1": 5.3,
+            "d2": 10,
+            "h": 1.0
+          },
+          "6": {
+            "d1": 6.4,
+            "d2": 12,
+            "h": 1.6
+          },
+          "8": {
+            "d1": 8.4,
+            "d2": 16,
+            "h": 1.6
+          },
+          "10": {
+            "d1": 10.5,
+            "d2": 20,
+            "h": 2.0
+          },
+          "12": {
+            "d1": 13,
+            "d2": 24,
+            "h": 2.5
+          },
+          "14": {
+            "d1": 15,
+            "d2": 28,
+            "h": 2.5
+          },
+          "16": {
+            "d1": 17,
+            "d2": 30,
+            "h": 3.0
+          },
+          "20": {
+            "d1": 21,
+            "d2": 37,
+            "h": 3.0
+          }
+        },
+        "missingCatalogSizes": {
+          "3": {
+            "d1": 3.2,
+            "d2": 7,
+            "h": 0.5
+          },
+          "18": {
+            "d1": 19,
+            "d2": 34,
+            "h": 3.0
+          },
+          "22": {
+            "d1": 23,
+            "d2": 39,
+            "h": 3.0
+          },
+          "24": {
+            "d1": 25,
+            "d2": 44,
+            "h": 4.0
+          },
+          "27": {
+            "d1": 28,
+            "d2": 50,
+            "h": 4.0
+          },
+          "30": {
+            "d1": 31,
+            "d2": 56,
+            "h": 4.0
+          }
+        },
+        "missingDIN9021Table": {
+          "3": {
+            "d1": 3.2,
+            "d2": 9,
+            "h": 0.8
+          },
+          "4": {
+            "d1": 4.3,
+            "d2": 12,
+            "h": 1.0
+          },
+          "5": {
+            "d1": 5.3,
+            "d2": 15,
+            "h": 1.2
+          },
+          "6": {
+            "d1": 6.4,
+            "d2": 18,
+            "h": 1.6
+          },
+          "8": {
+            "d1": 8.4,
+            "d2": 24,
+            "h": 2.0
+          },
+          "10": {
+            "d1": 10.5,
+            "d2": 30,
+            "h": 2.5
+          },
+          "12": {
+            "d1": 13,
+            "d2": 37,
+            "h": 3.0
+          },
+          "14": {
+            "d1": 15,
+            "d2": 44,
+            "h": 3.0
+          },
+          "16": {
+            "d1": 17,
+            "d2": 50,
+            "h": 3.0
+          },
+          "18": {
+            "d1": 20,
+            "d2": 56,
+            "h": 4.0
+          },
+          "20": {
+            "d1": 22,
+            "d2": 60,
+            "h": 4.0
+          },
+          "24": {
+            "d1": 26,
+            "d2": 72,
+            "h": 5.0
+          }
+        },
+        "recommendation": "All 9 entries match DIN 125 (1990) / ISO 7089. Add M3, M18, M22, M24, M27, M30 (all present in Podloške) and add DIN_WASHER_9021 table (d2 ~ 3*d)."
+      }
+    },
+    "schematicsAudit": [
+      {
+        "standard": "DIN 933",
+        "catalogProductCount": 4,
+        "verifiedDimensionSpec": "Hex head bolt, full thread up to head. Wrench width s per DIN 933 (M10=17, M12=19, M14=22, M22=32). Head height k: M4=2.8, M5=3.5, M6=4, M8=5.3, M10=6.4, M12=7.5, M16=10, M20=12.5, M24=15.",
+        "issues": [
+          "Table lacks head height k and across-corners e (e = 1.1547*s).",
+          "SVG hex head lacks 30-deg chamfer arcs / washer-face relief and k dimension callout.",
+          "Explicitly label 'DIN 933 (≠ ISO 4017)' near s value so M10/12/14/22 ISO discrepancy is clear."
+        ]
+      },
+      {
+        "standard": "DIN 931",
+        "catalogProductCount": 3,
+        "verifiedDimensionSpec": "Hex head bolt with partial unthreaded shank. Thread length b: b1=2d+6 (L<=125; note DIN 931 M10 exception b1=30mm vs ISO 4014 26mm!), b2=2d+12 (125<L<=200), b3=2d+25 (L>200).",
+        "issues": [
+          "SVG uses fixed static split (threadStartX=176 out of 103..268) regardless of actual L and d; acceptable only if labeled schematic, or calculate dynamic b ratio when d and L are known.",
+          "Table lacks head height k and nominal thread length b.",
+          "SAR-1931 (7x60, M7) has no wrench width in DIN_WRENCH_HEX (missing 7: 11).",
+          "SAR-2183 (20x1,5x120) is fine-pitch and belongs under DIN 960 rather than DIN 931."
+        ]
+      },
+      {
+        "standard": "DIN 912",
+        "catalogProductCount": 4,
+        "verifiedDimensionSpec": "Cylindrical socket head cap screw. k = d; dk ≈ 1.5*d..1.83*d; s matches DIN_ALLEN_912.",
+        "issues": [
+          "SVG geometry distorts head proportions: head width k=44px vs d=32px (1.375d instead of 1.0d) and head height dk=72px vs d=32px (2.25d instead of ~1.6d).",
+          "Dimensions table omits head height k (= d)."
+        ]
+      },
+      {
+        "standard": "DIN 7991",
+        "catalogProductCount": 4,
+        "verifiedDimensionSpec": "90-deg countersunk head hex socket screw. Total length L includes head. s: M3=2, M4=2.5, M5=3, M6=4, M8=5, M10=6, M12=8, M16=10, M20=12. dk = 2*d up to M12 (M16=30, M20=36). k max ≈ (dk - d)/2 up to M12 (M3=1.7, M4=2.3, M5=2.8, M6=3.3, M8=4.4, M10=5.5, M12=6.5, M16=7.5, M20=8.5).",
+        "issues": [
+          "CRITICAL GEOMETRY ERROR: SVG polygon (72,38 -> 112,64) uses k=40px for dk-d=52px, drawing a ~66-degree cone instead of the standardized 90-degree (45-deg/side) countersunk head (k should equal (dk-d)/2 = 26px, or 16px for dk=2*d=64px).",
+          "No lookup table for DIN 7991 hex socket s, dk, or k — modal only displays d and L."
+        ]
+      },
+      {
+        "standard": "DIN 965",
+        "catalogProductCount": 3,
+        "verifiedDimensionSpec": "90-deg countersunk cross-recess (PH) machine screw. L includes head. DIN 965 vs ISO 7046 differ: DIN 965 dk/k/PH = M3(5.6/1.65/PH1), M4(7.5/2.2/PH2), M5(9.2/2.5/PH2), M6(11/3.0/PH3), M8(14.5/4.0/PH4), M10(18/5.0/PH4).",
+        "issues": [
+          "CRITICAL GEOMETRY ERROR: Same ~66-degree countersink angle bug as DIN 7991 (k=40px vs dk-d=52px instead of 90-degree 45-deg/side).",
+          "No lookup table for PH recess size, dk, or k; should explicitly note DIN 965 (vs ISO 7046 larger head on M4/M6/M8)."
+        ]
+      },
+      {
+        "standard": "DIN 934",
+        "catalogProductCount": 1,
+        "verifiedDimensionSpec": "Standard hex nut. Wrench width s: M10=17, M12=19, M14=22, M22=32 (ISO 4032 uses 16, 18, 21, 34!). Height m ≈ 0.8*d (M4=3.2, M5=4, M6=5, M8=6.5, M10=8, M12=10, M14=11, M16=13, M18=15, M20=16, M22=18, M24=19, M30=24).",
+        "issues": [
+          "CRITICAL GEOMETRY ERROR: Front-view hexagon polygon (115,36 151,36 169,80 151,124 115,124 97,80) has across-flats s = 88px and across-corners e = 72px (e < s!). A true regular hexagon requires e = s / cos(30°) = 101.6px.",
+          "Side view rect height (76px) is smaller than front view across-flats (88px) instead of matching across-corners e.",
+          "Table lacks nut height m (which also differs from taller ISO 4032 nuts!)."
+        ]
+      },
+      {
+        "standard": "DIN 985",
+        "catalogProductCount": 1,
+        "verifiedDimensionSpec": "Prevailing torque hex locknut with polyamide insert, low form. Wrench width s matches DIN 934 (M10=17, M12=19, M14=22; ISO 10511 uses 16, 18, 21). Overall height h max vs hex wrenchable height m: M6(h=6,m=4.5), M8(8,6), M10(10,7), M12(12,9), M14(14,10), M16(16,11), M18(18.5,14), M20(20,15), M24(24,16).",
+        "issues": [
+          "Inherits broken squished hexagon geometry (e=72 < s=88) from DIN 934.",
+          "Collar geometry: bulbous path (width 20, height 64) poorly depicts the crimped cylindrical/domed metal collar housing the nylon ring (real h ≈ 1.35..1.45 * m, with collar OD <= s).",
+          "Table lacks overall height h and wrenchable hex height m."
+        ]
+      },
+      {
+        "standard": "DIN 125",
+        "catalogProductCount": 2,
+        "verifiedDimensionSpec": "Flat washer (Form A/ISO 7089, Form B/ISO 7090 chamfered). d2 ≈ 2*d; verified M4..M20 match DIN_WASHER_125.",
+        "issues": [
+          "FALSE ASSIGNMENT IN CATALOG: 1 of the 2 DIN 125 products is 'dijamant-brus-din-125' (DIJAMANT BRUS 125 M14 — a 125mm diamond grinding wheel!), causing it to render a washer schematic with M14 values!",
+          "DIN_WASHER_125 lacks M3, M18, M22, M24, M27, M30 despite those sizes existing in catalog washers."
+        ]
+      },
+      {
+        "standard": "DIN 9021",
+        "catalogProductCount": 1,
+        "verifiedDimensionSpec": "Large OD fender washer, d2 ≈ 3*d (M4 d2=12, M5=15, M6=18, M8=24, M10=30, M12=37, M14=44, M16=50, M18=56, M20=60, M24=72).",
+        "issues": [
+          "Missing DIN_WASHER_9021 lookup table completely (js/app.js L805 sets wSpec=null for isWide=true), so d1, d2, h never appear in table.",
+          "SVG uses rOut/rIn = 54/15 = 3.6x instead of exact 3x outer-to-nominal ratio."
+        ]
+      },
+      {
+        "standard": "DIN 975",
+        "catalogProductCount": 0,
+        "verifiedDimensionSpec": "Metric threaded rod (historically 1m under DIN 975; superseded by DIN 976-1 covering 1m/2m/3m lengths).",
+        "issues": [
+          "DEAD CODE FOR CURRENT DATA: 0 products in catalog.json have dinDraw='DIN 975' because raw Excel rows omit '975'.",
+          "Note standard evolution: DIN 975 (withdrawn) -> DIN 976-1 (though DIN 975 remains common regional trade label; note 2m rods exist in catalog)."
+        ]
+      }
+    ]
+  },
+  "competitorTaxonomyComparison": {
+    "wurthBosnia": {
+      "url": "https://eshop.wurth.ba/",
+      "observations": [
+        "Separates 'Elementi za spajanje' (metric/DIN screws, wood screws, nuts, washers, rods, rivets) cleanly from 'Tehnika tiplovanja' (anchors + chemical injection systems like 2K concrete mortar).",
+        "Places welding consumables, torches, nozzles, electrode holders, ground clamps, and welding helmets together under 'Lemljenje, zavarivanje'.",
+        "Keeps 'Zaštita na radu' strictly for general PPE (gloves, safety glasses, helmets, ear protection), while keeping chemical sprays ('Hemijsko-tehnički proizvodi') separate from tools.",
+        "Places plastic cover caps & tube plugs under 'Pokrivne kape, Završne kape, Čepovi'."
+      ]
+    },
+    "srafkoSerbia": {
+      "url": "https://www.srafko.rs/",
+      "observations": [
+        "Confirms Yugoslav JUS-to-DIN fastener equivalents still used in regional trade: JUS 053/103 = DIN 933, JUS 051 = DIN 931, JUS 130/136 = DIN 963/965 (countersunk), JUS 120 = DIN 912, JUS 171 = DIN 603 (torban), JUS 500 = DIN 571, JUS 601 = DIN 934, JUS 622 = DIN 985, JUS 680 = DIN 315.",
+        "Confirms 'Vijak JUS 130' in TR. Šaraf inventory ('Mašinski vijak 130', 22 SKUs) corresponds to JUS M.B1.130 countersunk machine screw."
+      ]
+    },
+    "okovMontenegro": {
+      "url": "https://www.okov.me/",
+      "observations": [
+        "Separates 'Električni alat i pribor' (power tools like grinders/drills vs consumable bits/discs) and keeps 'Pneumatski alat' + 'Pribor za kompresore' distinct from hand tools ('Ručni alat').",
+        "Keeps L-hooks / screw eyes under fasteners ('Šrafovska roba -> L vijci i kuke') rather than heavy cargo/wire-rope rigging ('Sajle, lanci i konopci')."
+      ]
+    }
+  }
+}

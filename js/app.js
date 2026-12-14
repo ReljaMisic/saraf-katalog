@@ -8,19 +8,52 @@
     "DIN 934", "DIN 985", "DIN 125", "DIN 9021", "DIN 975",
   ]);
 
-  // Verified Official DIN Lookup Tables (strictly verified nominal values in mm)
+  // Verified Official DIN Lookup Tables (strictly DIN, not ISO on M10/M12/M14/M22; mm)
   const DIN_WRENCH_HEX = {
-    4: 7, 5: 8, 6: 10, 8: 13, 10: 17, 12: 19, 14: 22, 16: 24, 18: 27, 20: 30, 22: 32, 24: 36, 30: 46,
+    3: 5.5, 4: 7, 5: 8, 6: 10, 7: 11, 8: 13, 10: 17, 12: 19,
+    14: 22, 16: 24, 18: 27, 20: 30, 22: 32, 24: 36, 27: 41, 30: 46,
+  };
+  const DIN_HEX_HEAD_K = {
+    3: 2, 4: 2.8, 5: 3.5, 6: 4, 7: 4.8, 8: 5.3, 10: 6.4, 12: 7.5,
+    14: 8.8, 16: 10, 18: 11.5, 20: 12.5, 22: 14, 24: 15, 27: 17, 30: 18.7,
   };
   const DIN_ALLEN_912 = {
-    3: { s: 2.5, dk: 5.5 }, 4: { s: 3, dk: 7 }, 5: { s: 4, dk: 8.5 }, 6: { s: 5, dk: 10 },
-    8: { s: 6, dk: 13 }, 10: { s: 8, dk: 16 }, 12: { s: 10, dk: 18 }, 14: { s: 12, dk: 21 },
-    16: { s: 14, dk: 24 }, 18: { s: 14, dk: 27 }, 20: { s: 17, dk: 30 }, 24: { s: 19, dk: 36 },
+    3: { s: 2.5, dk: 5.5, k: 3 }, 4: { s: 3, dk: 7, k: 4 }, 5: { s: 4, dk: 8.5, k: 5 }, 6: { s: 5, dk: 10, k: 6 },
+    8: { s: 6, dk: 13, k: 8 }, 10: { s: 8, dk: 16, k: 10 }, 12: { s: 10, dk: 18, k: 12 }, 14: { s: 12, dk: 21, k: 14 },
+    16: { s: 14, dk: 24, k: 16 }, 18: { s: 14, dk: 27, k: 18 }, 20: { s: 17, dk: 30, k: 20 }, 22: { s: 17, dk: 33, k: 22 },
+    24: { s: 19, dk: 36, k: 24 }, 27: { s: 19, dk: 40, k: 27 }, 30: { s: 22, dk: 45, k: 30 },
+  };
+  const DIN_ALLEN_7991 = {
+    3: { s: 2, dk: 6, k: 1.7 }, 4: { s: 2.5, dk: 8, k: 2.3 }, 5: { s: 3, dk: 10, k: 2.8 },
+    6: { s: 4, dk: 12, k: 3.3 }, 8: { s: 5, dk: 16, k: 4.4 }, 10: { s: 6, dk: 20, k: 5.5 },
+    12: { s: 8, dk: 24, k: 6.5 }, 16: { s: 10, dk: 30, k: 7.5 }, 20: { s: 12, dk: 36, k: 8.5 },
+  };
+  const DIN_PH_965 = {
+    3: { ph: "PH1", dk: 5.6, k: 1.65 }, 4: { ph: "PH2", dk: 7.5, k: 2.2 }, 5: { ph: "PH2", dk: 9.2, k: 2.5 },
+    6: { ph: "PH3", dk: 11, k: 3.0 }, 8: { ph: "PH4", dk: 14.5, k: 4.0 }, 10: { ph: "PH4", dk: 18, k: 5.0 },
+  };
+  const DIN_NUT_934 = {
+    3: 2.4, 4: 3.2, 5: 4, 6: 5, 7: 5.5, 8: 6.5, 10: 8, 12: 10,
+    14: 11, 16: 13, 18: 15, 20: 16, 22: 18, 24: 19, 27: 22, 30: 24,
+  };
+  const DIN_NUT_985 = {
+    3: { h: 4, m: 2.4 }, 4: { h: 5, m: 2.9 }, 5: { h: 5, m: 3.2 }, 6: { h: 6, m: 4.5 },
+    8: { h: 8, m: 6 }, 10: { h: 10, m: 7 }, 12: { h: 12, m: 9 }, 14: { h: 14, m: 10 },
+    16: { h: 16, m: 11 }, 18: { h: 18.5, m: 14 }, 20: { h: 20, m: 15 }, 22: { h: 22, m: 15 },
+    24: { h: 24, m: 16 },
   };
   const DIN_WASHER_125 = {
-    4: { d1: 4.3, d2: 9, h: 0.8 }, 5: { d1: 5.3, d2: 10, h: 1.0 }, 6: { d1: 6.4, d2: 12, h: 1.6 },
-    8: { d1: 8.4, d2: 16, h: 1.6 }, 10: { d1: 10.5, d2: 20, h: 2.0 }, 12: { d1: 13, d2: 24, h: 2.5 },
-    14: { d1: 15, d2: 28, h: 2.5 }, 16: { d1: 17, d2: 30, h: 3.0 }, 20: { d1: 21, d2: 37, h: 3.0 },
+    3: { d1: 3.2, d2: 7, h: 0.5 }, 4: { d1: 4.3, d2: 9, h: 0.8 }, 5: { d1: 5.3, d2: 10, h: 1.0 },
+    6: { d1: 6.4, d2: 12, h: 1.6 }, 8: { d1: 8.4, d2: 16, h: 1.6 }, 10: { d1: 10.5, d2: 20, h: 2.0 },
+    12: { d1: 13, d2: 24, h: 2.5 }, 14: { d1: 15, d2: 28, h: 2.5 }, 16: { d1: 17, d2: 30, h: 3.0 },
+    18: { d1: 19, d2: 34, h: 3.0 }, 20: { d1: 21, d2: 37, h: 3.0 }, 22: { d1: 23, d2: 39, h: 3.0 },
+    24: { d1: 25, d2: 44, h: 4.0 }, 27: { d1: 28, d2: 50, h: 4.0 }, 30: { d1: 31, d2: 56, h: 4.0 },
+  };
+  const DIN_WASHER_9021 = {
+    3: { d1: 3.2, d2: 9, h: 0.8 }, 4: { d1: 4.3, d2: 12, h: 1.0 }, 5: { d1: 5.3, d2: 15, h: 1.2 },
+    6: { d1: 6.4, d2: 18, h: 1.6 }, 8: { d1: 8.4, d2: 24, h: 2.0 }, 10: { d1: 10.5, d2: 30, h: 2.5 },
+    12: { d1: 13, d2: 37, h: 3.0 }, 14: { d1: 15, d2: 44, h: 3.0 }, 16: { d1: 17, d2: 50, h: 3.0 },
+    18: { d1: 20, d2: 56, h: 4.0 }, 20: { d1: 22, d2: 60, h: 4.0 }, 24: { d1: 26, d2: 72, h: 5.0 },
   };
 
   let catalog = null;
@@ -146,7 +179,7 @@
 
       const statsEl = $("#footer-catalog-stats");
       if (statsEl && catalog.stats) {
-        statsEl.textContent = `${catalog.stats.totalProducts.toLocaleString("sr-RS")} grupisanih artikala · ${catalog.stats.totalSkus.toLocaleString("sr-RS")} dimenzija`;
+        statsEl.textContent = `Online katalog: ${catalog.stats.totalProducts.toLocaleString("sr-RS")} grupisanih artikala · ${catalog.stats.totalSkus.toLocaleString("sr-RS")} dimenzija`;
       }
 
       buildNavigationAndFooter();
@@ -689,15 +722,26 @@
       // Hex bolt: DIN 933 full thread vs DIN 931 partial thread
       const isFull = std === "DIN 933";
       const sVal = dVal && DIN_WRENCH_HEX[dVal] ? `${DIN_WRENCH_HEX[dVal]} mm` : null;
+      const kVal = dVal && DIN_HEX_HEAD_K[dVal] ? `${DIN_HEX_HEAD_K[dVal]} mm` : null;
+      const bNum = !isFull && dVal && lVal
+        ? (lVal <= 125 ? 2 * dVal + 6 : (lVal <= 200 ? 2 * dVal + 12 : 2 * dVal + 25))
+        : null;
+      const hasValidB = Boolean(bNum && lVal && bNum < lVal);
+
       if (dVal) rows.push(["Nominalni prečnik (d)", dTxt]);
       if (lVal) rows.push(["Dužina vijka (L)", lTxt]);
-      if (sVal) rows.push(["Širina ključa (s)", sVal]);
+      if (sVal) rows.push(["Širina ključa (s, DIN)", sVal]);
+      if (kVal) rows.push(["Visina glave (k)", kVal]);
+      if (hasValidB) rows.push(["Nominalna dužina navoja (b)", `${bNum} mm`]);
 
-      const threadStartX = isFull ? 108 : 176;
+      const threadStartX = isFull
+        ? 108
+        : (hasValidB ? Math.round(268 - 165 * Math.min(0.75, Math.max(0.28, bNum / lVal))) : 176);
       const ticks = [];
       for (let tx = threadStartX; tx <= 262; tx += 12) {
         ticks.push(`M${tx},64 L${tx},96`);
       }
+      const isoNote = dVal && [10, 12, 14, 22].includes(dVal) ? " (DIN ≠ ISO na M10/12/14/22)" : "";
 
       svgShape = `
         <svg viewBox="0 0 360 165" width="320" height="145" aria-label="Tehnički prikaz ${esc(std)}">
@@ -715,94 +759,119 @@
             <text x="185" y="20" stroke="none" text-anchor="middle" font-weight="600">L = ${esc(lTxt)}</text>
             <line x1="286" y1="64" x2="286" y2="96" />
             <text x="294" y="84" stroke="none" font-weight="600">${esc(dTxt)}</text>
-            <text x="185" y="138" stroke="none" text-anchor="middle" font-size="10">${isFull ? "Puni navoj (DIN 933)" : "Delimični navoj (DIN 931)"}${sVal ? ` · s=${esc(sVal)}` : ""}</text>
+            <text x="180" y="138" stroke="none" text-anchor="middle" font-size="10">${isFull ? "Puni navoj (DIN 933)" : "Delimični navoj (DIN 931)"}${sVal ? ` · s=${esc(sVal)}${isoNote}` : ""}</text>
           </g>
         </svg>`;
     } else if (std === "DIN 912") {
-      // Socket cap screw with hex recess
+      // Socket cap screw with hex recess (k = d = 32px, dk ≈ 1.625*d = 52px)
       const spec = dVal && DIN_ALLEN_912[dVal] ? DIN_ALLEN_912[dVal] : null;
       if (dVal) rows.push(["Nominalni prečnik (d)", dTxt]);
       if (lVal) rows.push(["Dužina vijka (L)", lTxt]);
       if (spec) {
         rows.push(["Imbus ključ (s)", `${spec.s} mm`]);
         rows.push(["Prečnik glave (dk)", `${spec.dk} mm`]);
+        rows.push(["Visina glave (k)", `${spec.k} mm`]);
       }
 
       svgShape = `
         <svg viewBox="0 0 360 165" width="320" height="145" aria-label="Tehnički prikaz DIN 912">
           <g fill="none" stroke="#0a2e47" stroke-width="2" stroke-linejoin="round">
-            <rect x="64" y="44" width="44" height="72" rx="2" fill="#eef4fa" />
-            <line x1="64" y1="68" x2="90" y2="68" stroke-dasharray="3 3" />
-            <line x1="64" y1="92" x2="90" y2="92" stroke-dasharray="3 3" />
-            <line x1="90" y1="68" x2="90" y2="92" stroke-dasharray="3 3" />
+            <rect x="76" y="54" width="32" height="52" rx="2" fill="#eef4fa" />
+            <line x1="76" y1="70" x2="96" y2="70" stroke="#125488" stroke-dasharray="3 3" />
+            <line x1="76" y1="90" x2="96" y2="90" stroke="#125488" stroke-dasharray="3 3" />
+            <line x1="96" y1="70" x2="96" y2="90" stroke="#125488" stroke-dasharray="3 3" />
             <rect x="108" y="64" width="160" height="32" fill="#f8fafc" />
             <path d="M150,64 L150,96 M164,64 L164,96 M178,64 L178,96 M192,64 L192,96 M206,64 L206,96 M220,64 L220,96 M234,64 L234,96 M248,64 L248,96 M262,64 L262,96" stroke="#125488" stroke-width="1.2" />
           </g>
           <g stroke="#c97a16" stroke-width="1.2" font-family="IBM Plex Mono, monospace" font-size="11" fill="#0a2e47">
             <line x1="108" y1="26" x2="268" y2="26" />
+            <line x1="108" y1="20" x2="108" y2="52" />
+            <line x1="268" y1="20" x2="268" y2="62" />
             <text x="188" y="20" stroke="none" text-anchor="middle" font-weight="600">L = ${esc(lTxt)}</text>
             <text x="282" y="84" stroke="none" font-weight="600">${esc(dTxt)}</text>
-            ${spec ? `<text x="160" y="138" stroke="none" text-anchor="middle" font-weight="600">s=${spec.s} mm · dk=${spec.dk} mm</text>` : ""}
+            ${spec ? `<text x="180" y="138" stroke="none" text-anchor="middle" font-weight="600">s=${spec.s} mm · dk=${spec.dk} mm · k=${spec.k} mm</text>` : ""}
           </g>
         </svg>`;
     } else if (std === "DIN 7991" || std === "DIN 965") {
-      // Countersunk: DIN 7991 hex socket vs DIN 965 cross recess + full thread
+      // Exact 90-deg (45-deg/side) countersunk head: d=32 (y=64..96), dk=64 (y=48..112), k=16 (x=96..112)
       const isHexSocket = std === "DIN 7991";
+      const spec = dVal ? (isHexSocket ? DIN_ALLEN_7991[dVal] : DIN_PH_965[dVal]) : null;
       if (dVal) rows.push(["Nominalni prečnik (d)", dTxt]);
       if (lVal) rows.push(["Ukupna dužina (L)", lTxt]);
+      if (spec) {
+        if (isHexSocket) {
+          rows.push(["Imbus ključ (s)", `${spec.s} mm`]);
+          rows.push(["Prečnik glave (dk)", `${spec.dk} mm`]);
+        } else {
+          rows.push(["Odvijač / Krst (DIN 965)", spec.ph]);
+          rows.push(["Prečnik glave (dk, DIN 965)", `${spec.dk} mm`]);
+        }
+        rows.push(["Visina glave (k)", `${spec.k} mm (ugao 90°)`]);
+      }
 
       const driveMarks = isHexSocket
-        ? `<line x1="72" y1="68" x2="96" y2="68" stroke="#125488" stroke-dasharray="3 3" /><line x1="72" y1="92" x2="96" y2="92" stroke="#125488" stroke-dasharray="3 3" /><line x1="96" y1="68" x2="96" y2="92" stroke="#125488" stroke-dasharray="3 3" />`
-        : `<line x1="72" y1="73" x2="92" y2="80" stroke="#125488" stroke-dasharray="3 2" /><line x1="72" y1="87" x2="92" y2="80" stroke="#125488" stroke-dasharray="3 2" />`;
+        ? `<line x1="96" y1="71" x2="108" y2="71" stroke="#125488" stroke-dasharray="3 2" /><line x1="96" y1="89" x2="108" y2="89" stroke="#125488" stroke-dasharray="3 2" /><line x1="108" y1="71" x2="108" y2="89" stroke="#125488" stroke-dasharray="3 2" />`
+        : `<line x1="96" y1="72" x2="108" y2="80" stroke="#125488" stroke-dasharray="3 2" /><line x1="96" y1="88" x2="108" y2="80" stroke="#125488" stroke-dasharray="3 2" />`;
       const threadPath = isHexSocket
         ? "M138,64 L138,96 M152,64 L152,96 M166,64 L166,96 M180,64 L180,96 M194,64 L194,96 M208,64 L208,96 M222,64 L222,96 M236,64 L236,96 M250,64 L250,96 M262,64 L262,96"
-        : "M118,64 L118,96 M132,64 L132,96 M146,64 L146,96 M160,64 L160,96 M174,64 L174,96 M188,64 L188,96 M202,64 L202,96 M216,64 L216,96 M230,64 L230,96 M244,64 L244,96 M258,64 L258,96";
+        : "M122,64 L122,96 M136,64 L136,96 M150,64 L150,96 M164,64 L164,96 M178,64 L178,96 M192,64 L192,96 M206,64 L206,96 M220,64 L220,96 M234,64 L234,96 M248,64 L248,96 M262,64 L262,96";
 
       svgShape = `
         <svg viewBox="0 0 360 165" width="320" height="145" aria-label="Tehnički prikaz ${esc(std)}">
           <g fill="none" stroke="#0a2e47" stroke-width="2" stroke-linejoin="round">
-            <polygon points="72,38 112,64 112,96 72,122" fill="#eef4fa" />
+            <polygon points="96,48 112,64 112,96 96,112" fill="#eef4fa" />
             ${driveMarks}
             <rect x="112" y="64" width="156" height="32" fill="#f8fafc" />
             <path d="${threadPath}" stroke="#125488" stroke-width="1.2" />
           </g>
           <g stroke="#c97a16" stroke-width="1.2" font-family="IBM Plex Mono, monospace" font-size="11" fill="#0a2e47">
-            <line x1="72" y1="24" x2="268" y2="24" />
-            <text x="170" y="18" stroke="none" text-anchor="middle" font-weight="600">L = ${esc(lTxt)}</text>
+            <line x1="96" y1="24" x2="268" y2="24" />
+            <line x1="96" y1="18" x2="96" y2="46" />
+            <line x1="268" y1="18" x2="268" y2="62" />
+            <text x="182" y="18" stroke="none" text-anchor="middle" font-weight="600">L = ${esc(lTxt)}</text>
             <text x="280" y="84" stroke="none" font-weight="600">${esc(dTxt)}</text>
-            <text x="180" y="142" stroke="none" text-anchor="middle" font-size="10">${isHexSocket ? "Upuštena glava + imbus (DIN 7991)" : "Upuštena glava + krstasti (DIN 965)"}</text>
+            <text x="180" y="142" stroke="none" text-anchor="middle" font-size="10">${isHexSocket ? "Upuštena glava 90° + imbus (DIN 7991)" : "Upuštena glava 90° + krstasti (DIN 965)"}${spec ? (isHexSocket ? ` · s=${spec.s}` : ` · ${spec.ph}`) : ""}</text>
           </g>
         </svg>`;
     } else if (std === "DIN 934" || std === "DIN 985") {
-      // Hex nut DIN 934 vs Nylon-insert self-locking nut DIN 985
+      // True regular hexagon front view (R=46, e=92, s≈80) + matching side view e=92 + crimped DIN 985 collar
       const isLock = std === "DIN 985";
       const sVal = dVal && DIN_WRENCH_HEX[dVal] ? `${DIN_WRENCH_HEX[dVal]} mm` : null;
+      const m934 = !isLock && dVal && DIN_NUT_934[dVal] ? DIN_NUT_934[dVal] : null;
+      const lockSpec = isLock && dVal && DIN_NUT_985[dVal] ? DIN_NUT_985[dVal] : null;
+      const isoNote = dVal && [10, 12, 14, 22].includes(dVal) ? " (DIN ≠ ISO)" : "";
+
       if (dVal) rows.push(["Navoj (d)", dTxt]);
-      if (sVal) rows.push(["Širina ključa (s)", sVal]);
+      if (sVal) rows.push(["Širina ključa (s, DIN)", sVal]);
+      if (m934) rows.push(["Visina matice (m, DIN 934)", `${m934} mm`]);
+      if (lockSpec) {
+        rows.push(["Visina šestougaonog dijela (m)", `${lockSpec.m} mm`]);
+        rows.push(["Ukupna visina sa prstenom (h)", `${lockSpec.h} mm`]);
+      }
 
       const lockCollar = isLock
-        ? `<path d="M262,48 Q282,48 282,66 L282,94 Q282,112 262,112 Z" fill="#dbe9f7" stroke="#0a2e47" stroke-width="2" /><ellipse cx="272" cy="80" rx="5" ry="18" fill="#125488" opacity="0.28" />`
+        ? `<path d="M256,42 L265,42 Q272,42 272,50 L272,106 Q272,114 265,114 L256,114 Z" fill="#dbe9f7" stroke="#0a2e47" stroke-width="2" /><rect x="258" y="54" width="11" height="48" rx="3" fill="#125488" opacity="0.3" />`
         : "";
 
       svgShape = `
         <svg viewBox="0 0 360 165" width="320" height="145" aria-label="Tehnički prikaz ${esc(std)}">
           <g fill="none" stroke="#0a2e47" stroke-width="2" stroke-linejoin="round">
-            <polygon points="115,36 151,36 169,80 151,124 115,124 97,80" fill="#eef4fa" />
-            <circle cx="133" cy="80" r="21" fill="#ffffff" />
-            <circle cx="133" cy="80" r="25" stroke="#125488" stroke-width="1.2" stroke-dasharray="4 3" />
-            <rect x="220" y="42" width="42" height="76" fill="#eef4fa" />
-            <line x1="220" y1="62" x2="262" y2="62" />
-            <line x1="220" y1="98" x2="262" y2="98" />
+            <polygon points="105,38 151,38 174,78 151,118 105,118 82,78" fill="#eef4fa" />
+            <circle cx="128" cy="78" r="20" fill="#ffffff" />
+            <circle cx="128" cy="78" r="24" stroke="#125488" stroke-width="1.2" stroke-dasharray="4 3" />
+            <rect x="218" y="32" width="38" height="92" fill="#eef4fa" />
+            <line x1="218" y1="55" x2="256" y2="55" />
+            <line x1="218" y1="101" x2="256" y2="101" />
             ${lockCollar}
           </g>
           <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#0a2e47">
-            <text x="180" y="148" text-anchor="middle" font-weight="600">${esc(dTxt)}${sVal ? ` · ključ ${esc(sVal)}` : ""}${isLock ? " · poliamidni prsten" : ""}</text>
+            <text x="180" y="148" text-anchor="middle" font-weight="600">${esc(dTxt)}${sVal ? ` · ključ ${esc(sVal)}${isoNote}` : ""}${isLock ? " · poliamidni prsten" : ""}</text>
           </g>
         </svg>`;
     } else if (std === "DIN 125" || std === "DIN 9021") {
-      // Standard washer DIN 125 vs wide fender washer DIN 9021
+      // Standard washer DIN 125 (d2 ≈ 2d) vs wide fender washer DIN 9021 (d2 ≈ 3d)
       const isWide = std === "DIN 9021";
-      const wSpec = !isWide && dVal && DIN_WASHER_125[dVal] ? DIN_WASHER_125[dVal] : null;
+      const wSpec = dVal ? (isWide ? DIN_WASHER_9021[dVal] : DIN_WASHER_125[dVal]) : null;
       if (dVal) rows.push(["Za vijak", dTxt]);
       if (wSpec) {
         rows.push(["Unutrašnji prečnik (d1)", `${wSpec.d1} mm`]);
@@ -810,10 +879,10 @@
         rows.push(["Debljina (h)", `${wSpec.h} mm`]);
       }
 
-      const rOut = isWide ? 54 : 44;
-      const rIn = isWide ? 15 : 20;
-      const sideH = isWide ? 108 : 88;
-      const sideTop = 82 - sideH / 2;
+      const rOut = isWide ? 48 : 40;
+      const rIn = isWide ? 16 : 20;
+      const sideH = rOut * 2;
+      const sideTop = 82 - rOut;
 
       svgShape = `
         <svg viewBox="0 0 360 165" width="320" height="145" aria-label="Tehnički prikaz ${esc(std)}">
@@ -825,7 +894,7 @@
             <line x1="235" y1="${82 + rIn}" x2="247" y2="${82 + rIn}" stroke="#125488" />
           </g>
           <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#0a2e47">
-            <text x="140" y="152" text-anchor="middle" font-weight="600">${wSpec ? `d1=${wSpec.d1} / d2=${wSpec.d2}` : esc(dTxt)}${isWide ? " (široka)" : ""}</text>
+            <text x="140" y="152" text-anchor="middle" font-weight="600">${wSpec ? `d1=${wSpec.d1} / d2=${wSpec.d2}` : esc(dTxt)}${isWide ? " (široka 3d)" : ""}</text>
             <text x="241" y="152" text-anchor="middle" font-weight="600">${wSpec ? `h=${wSpec.h}` : "h"}</text>
           </g>
         </svg>`;
@@ -931,10 +1000,14 @@
       )
       .join("");
 
-    const mediaMainHtml =
-      modalState.mediaTab === "din" && hasDin
-        ? renderDinSchematic(p, v)
-        : `<img src="${esc(getImgSrc(p.imgKey))}" alt="${esc(p.name)}" />`;
+    const isDinTab = modalState.mediaTab === "din" && hasDin;
+    const mediaMainHtml = isDinTab
+      ? renderDinSchematic(p, v)
+      : `<img src="${esc(getImgSrc(p.imgKey))}" alt="${esc(p.name)}" />`;
+
+    const photoDisclaimerHtml = !isDinTab
+      ? `<p class="photo-disclaimer">Napomena: Slika proizvoda je informativnog karaktera i može se neznatno razlikovati u detaljima ili pakovanju u odnosu na izabranu dimenziju.</p>`
+      : "";
 
     const mediaTabsHtml = hasDin
       ? `<div class="media-tabs">
@@ -966,6 +1039,7 @@
       <div class="modal-grid">
         <div>
           <div class="modal-media-box">${mediaMainHtml}</div>
+          ${photoDisclaimerHtml}
           ${mediaTabsHtml}
         </div>
         <div>

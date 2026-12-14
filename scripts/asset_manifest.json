@@ -1,0 +1,452 @@
+{
+  "prod-masinski-vijak": {
+    "path": "assets/prod-masinski-vijak.webp",
+    "label": "Mašinski vijak (puni navoj DIN 933)",
+    "source_url": "local://scripts/build_assets.py#prod_masinski_vijak",
+    "license": "Project Studio Asset"
+  },
+  "prod-imbus-upusteni": {
+    "path": "assets/prod-imbus-upusteni.webp",
+    "label": "Imbus vijak sa upuštenom glavom (DIN 7991)",
+    "source_url": "local://scripts/build_assets.py#prod_imbus_upusteni",
+    "license": "Project Studio Asset"
+  },
+  "prod-vijak-lim": {
+    "path": "assets/prod-vijak-lim.webp",
+    "label": "Samobušeći vijak za lim šestougaona glava (DIN 7504 K)",
+    "source_url": "local://scripts/build_assets.py#prod_vijak_lim",
+    "license": "Project Studio Asset"
+  },
+  "prod-vijak-drvo": {
+    "path": "assets/prod-vijak-drvo.webp",
+    "label": "Vijak za drvo i ivericu (upuštena glava PZ)",
+    "source_url": "local://scripts/build_assets.py#prod_vijak_drvo",
+    "license": "Project Studio Asset"
+  },
+  "prod-matica": {
+    "path": "assets/prod-matica.webp",
+    "label": "Matica šestostrana (DIN 934)",
+    "source_url": "local://scripts/build_assets.py#prod_matica",
+    "license": "Project Studio Asset"
+  },
+  "prod-podloska": {
+    "path": "assets/prod-podloska.webp",
+    "label": "Podloška ravna (DIN 125 / DIN 9021)",
+    "source_url": "local://scripts/build_assets.py#prod-podloska",
+    "license": "Project Studio Asset"
+  },
+  "prod-anker": {
+    "path": "assets/prod-anker.webp",
+    "label": "Ekspanzioni anker vijak za beton",
+    "source_url": "local://scripts/build_assets.py#prod-anker",
+    "license": "Project Studio Asset"
+  },
+  "prod-tipl": {
+    "path": "assets/prod-tipl.webp",
+    "label": "Najlonski i udarni tipl",
+    "source_url": "local://scripts/build_assets.py#prod-tipl",
+    "license": "Project Studio Asset"
+  },
+  "prod-pop-nitna": {
+    "path": "assets/prod-pop-nitna.webp",
+    "label": "Pop nitna (zakovica DIN 7337)",
+    "source_url": "local://scripts/build_assets.py#prod-pop-nitna",
+    "license": "Project Studio Asset"
+  },
+  "prod-burgija-metal": {
+    "path": "assets/prod-burgija-metal.webp",
+    "label": "Burgija za metal HSS / HSS-Co",
+    "source_url": "local://scripts/build_assets.py#prod-burgija-metal",
+    "license": "Project Studio Asset"
+  },
+  "prod-burgija-beton": {
+    "path": "assets/prod-burgija-beton.webp",
+    "label": "Burgija za beton SDS Plus / SDS Max",
+    "source_url": "local://scripts/build_assets.py#prod-burgija-beton",
+    "license": "Project Studio Asset"
+  },
+  "prod-rezna-ploca": {
+    "path": "assets/prod-rezna-ploca.webp",
+    "label": "Rezna i brusna ploča za metal i kamen",
+    "source_url": "local://scripts/build_assets.py#prod-rezna-ploca",
+    "license": "Project Studio Asset"
+  },
+  "prod-kljuc-gedora": {
+    "path": "assets/prod-kljuc-gedora.webp",
+    "label": "Kombinovani viljuškasto-okasti ključ",
+    "source_url": "local://scripts/build_assets.py#prod-kljuc-gedora",
+    "license": "Project Studio Asset"
+  },
+  "prod-brava-katanac": {
+    "path": "assets/prod-brava-katanac.webp",
+    "label": "Katanac sigurnosni",
+    "source_url": "local://scripts/build_assets.py#prod-brava-katanac",
+    "license": "Project Studio Asset"
+  },
+  "prod-sarka-vezni": {
+    "path": "assets/prod-sarka-vezni.webp",
+    "label": "Šarka i baglama za vrata",
+    "source_url": "local://scripts/build_assets.py#prod-sarka-vezni",
+    "license": "Project Studio Asset"
+  },
+  "prod-tockic": {
+    "path": "assets/prod-tockic.webp",
+    "label": "Montažni i transportni točkić",
+    "source_url": "local://scripts/build_assets.py#prod-tockic",
+    "license": "Project Studio Asset"
+  },
+  "prod-elektroda": {
+    "path": "assets/prod-elektroda.webp",
+    "label": "Elektroda za zavarivanje",
+    "source_url": "local://scripts/build_assets.py#prod-elektroda",
+    "license": "Project Studio Asset"
+  },
+  "prod-htz-rukavice": {
+    "path": "assets/prod-htz-rukavice.webp",
+    "label": "Zaštitne radne HTZ rukavice",
+    "source_url": "local://scripts/build_assets.py#prod-htz-rukavice",
+    "license": "Project Studio Asset"
+  },
+  "prod-trake-vezice": {
+    "path": "assets/prod-trake-vezice.webp",
+    "label": "PVC vezice (stezne trake)",
+    "source_url": "local://scripts/build_assets.py#prod-trake-vezice",
+    "license": "Project Studio Asset"
+  },
+  "prod-vijak-din931": {
+    "path": "assets/prod-vijak-din931.webp",
+    "label": "Mašinski vijak sa delimičnim navojem (DIN 931)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Din_931_Inoxidable.jpg",
+    "license": "CC BY-SA 3.0"
+  },
+  "prod-imbus-vijak": {
+    "path": "assets/prod-imbus-vijak.webp",
+    "label": "Imbus vijak sa cilindričnom glavom (DIN 912)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Din_912.jpg",
+    "license": "CC BY-SA 3.0"
+  },
+  "prod-vijak-upusteni": {
+    "path": "assets/prod-vijak-upusteni.webp",
+    "label": "Mašinski vijak sa upuštenom glavom krstasti (DIN 965)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Countersunk_Head_Phillips_Screw.jpg",
+    "license": "CC0"
+  },
+  "prod-imbus-crv": {
+    "path": "assets/prod-imbus-crv.webp",
+    "label": "Imbus vijak bez glave / crv (DIN 914)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Din_914.jpg",
+    "license": "CC BY-SA 3.0"
+  },
+  "prod-vijak-lim-krstasti": {
+    "path": "assets/prod-vijak-lim-krstasti.webp",
+    "label": "Vijak za lim i samobušeći krstasti (DIN 7504 N/P / DIN 7981)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Phillips_screw.jpg",
+    "license": "CC BY-SA 3.0"
+  },
+  "prod-vijak-drvo-571": {
+    "path": "assets/prod-vijak-drvo-571.webp",
+    "label": "Vijak za drvo šestougaoni / tirfon (DIN 571)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lag_bolt_screw_-_Din_571_(edited).png",
+    "license": "CC BY 3.0"
+  },
+  "prod-vijak-gips": {
+    "path": "assets/prod-vijak-gips.webp",
+    "label": "Vijak za gips / regips crni",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Drywall_screw.png",
+    "license": "CC BY-SA 3.0"
+  },
+  "prod-torban": {
+    "path": "assets/prod-torban.webp",
+    "label": "Torban vijak sa oblim vrhom i kvadratnim vratom (DIN 603)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Din_603_8.8.jpg",
+    "license": "CC BY-SA 3.0"
+  },
+  "prod-hangar": {
+    "path": "assets/prod-hangar.webp",
+    "label": "Hangar vijak sa dvostrukim navojem",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hanger_bolt.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  "prod-matica-samokociva": {
+    "path": "assets/prod-matica-samokociva.webp",
+    "label": "Samokočiva matica sa najlonskim prstenom (DIN 985)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nylon_Lock_Nut.png",
+    "license": "CC BY-SA 3.0"
+  },
+  "prod-matica-slepa": {
+    "path": "assets/prod-matica-slepa.webp",
+    "label": "Slijepa (kapa) matica i produžena navrtka",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Domed_cap_nut.jpg",
+    "license": "Public domain"
+  },
+  "prod-podloska-feder": {
+    "path": "assets/prod-podloska-feder.webp",
+    "label": "Opružna (feder) podloška (DIN 127)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D0%93%D1%80%D0%BE%D0%B2%D0%B5%D1%802.png",
+    "license": "CC0"
+  },
+  "prod-navojna-sipka": {
+    "path": "assets/prod-navojna-sipka.webp",
+    "label": "Navojna šipka (DIN 975)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Threaded_rods_of_different_sizes.png",
+    "license": "CC BY-SA 4.0"
+  },
+  "prod-rascjepka-ekser": {
+    "path": "assets/prod-rascjepka-ekser.webp",
+    "label": "Rascjepka, elastični zatik i ekser",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Clous_Carvelle_Rivierre.JPG",
+    "license": "CC BY-SA 3.0"
+  },
+  "prod-zica-co2": {
+    "path": "assets/prod-zica-co2.webp",
+    "label": "Bakrena CO2 žica za zavarivanje (MIG/MAG)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Alambre_de_cobre.JPG",
+    "license": "CC BY-SA 4.0"
+  },
+  "prod-maska-varenje": {
+    "path": "assets/prod-maska-varenje.webp",
+    "label": "Maska i naočare za zavarivanje",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Speedglas.jpg",
+    "license": "CC BY-SA 3.0"
+  },
+  "prod-lemilica": {
+    "path": "assets/prod-lemilica.webp",
+    "label": "Električna lemilica i pribor",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Soldering_iron_(UK_Plug).jpg",
+    "license": "CC BY-SA 2.0"
+  },
+  "prod-plinska-boca": {
+    "path": "assets/prod-plinska-boca.webp",
+    "label": "Plinski brener i reduktor pritiska",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Propane_torch_with_handle_and_hose_in_Tuntorp_1.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  "prod-silikon-lepak": {
+    "path": "assets/prod-silikon-lepak.webp",
+    "label": "Silikon i diht masa u kartuši",
+    "source_url": "https://www.flickr.com/photos/66958833@N05/11225966856",
+    "license": "CC BY 2.0"
+  },
+  "prod-pistolj-silikon": {
+    "path": "assets/prod-pistolj-silikon.webp",
+    "label": "Pištolj za silikon",
+    "source_url": "https://www.flickr.com/photos/66958833@N05/17306987816",
+    "license": "CC BY 2.0"
+  },
+  "prod-pistolj-pjena": {
+    "path": "assets/prod-pistolj-pjena.webp",
+    "label": "Pištolj za pur pjenu",
+    "source_url": "https://www.flickr.com/photos/26344495@N05/49424718517",
+    "license": "CC BY 2.0"
+  },
+  "prod-pur-pjena": {
+    "path": "assets/prod-pur-pjena.webp",
+    "label": "Pur (montažna) pjena",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Edge-Sealer,_in_a_14_oz_aerosol_can_(15331832695).jpg",
+    "license": "CC BY 2.0"
+  },
+  "prod-sprej-hemija": {
+    "path": "assets/prod-sprej-hemija.webp",
+    "label": "Tehnički sprej (mazivo, cink, čistač)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2023_WD-40.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  "prod-lepak-tuba": {
+    "path": "assets/prod-lepak-tuba.webp",
+    "label": "Lepak u tubi i dvokomponentni epoksid",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2g_ACE_All-Purpose_Super_Glue_tube.png",
+    "license": "CC BY-SA 4.0"
+  },
+  "prod-pistolj-lakiranje": {
+    "path": "assets/prod-pistolj-lakiranje.webp",
+    "label": "Pištolj za lakiranje HVLP sa gornjom posudom",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D9%BE%DB%8C%D8%B3%D8%AA%D9%88%D9%84%D9%87_%D8%B1%D9%86%DA%AF_%D8%AD%D8%B1%D9%81%D9%87_%D8%A7%DB%8C_%D8%B3%D9%87_%D8%AA%D9%86%D8%B8%DB%8C%D9%85_%D8%A7%DB%8C%D8%AA%D8%A7%D9%84%DA%A9%D9%88_%D9%85%D8%AF%D9%84_ITALCO_TTS.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  "prod-pneumatika-spojnica": {
+    "path": "assets/prod-pneumatika-spojnica.webp",
+    "label": "Pneumatska spojnica (brzi kuplung)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rtc-serie-171.08-gruppe.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  "prod-crijevo-vazduh": {
+    "path": "assets/prod-crijevo-vazduh.webp",
+    "label": "Spiralno pneumatsko crijevo za vazduh",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Air_line_hose_types.png",
+    "license": "CC BY-SA 4.0"
+  },
+  "prod-manometar-gume": {
+    "path": "assets/prod-manometar-gume.webp",
+    "label": "Pištolj za duvanje guma sa manometrom",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Porsche_Tire_Pressure_Gauge_(9207945919).jpg",
+    "license": "CC BY 2.0"
+  },
+  "prod-htz-naocare": {
+    "path": "assets/prod-htz-naocare.webp",
+    "label": "Zaštitne HTZ naočare",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2023_Okulary_ochronne_(1).jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  "prod-selna": {
+    "path": "assets/prod-selna.webp",
+    "label": "Šelna (obujmica) za crijevo",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Abrazadera_Asfa_%E2%80%9CS%E2%80%9D_Titanio.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  "prod-traka-izolir": {
+    "path": "assets/prod-traka-izolir.webp",
+    "label": "Izolir i krep (molerska) traka",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Electrical-tape_black.jpg",
+    "license": "Public domain"
+  },
+  "prod-lampa-led": {
+    "path": "assets/prod-lampa-led.webp",
+    "label": "Ručna i naglavna LED baterijska lampa",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Flashlight.jpg",
+    "license": "CC BY-SA 3.0"
+  },
+  "prod-reflektor-led": {
+    "path": "assets/prod-reflektor-led.webp",
+    "label": "Prenosni LED reflektor",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bauleuchte_Akku_2020_by-RaBoe001_DxO.jpg",
+    "license": "CC BY-SA 3.0 de"
+  },
+  "prod-domacinstvo": {
+    "path": "assets/prod-domacinstvo.webp",
+    "label": "Vodovodni ventil, fiting i oprema za domaćinstvo",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Brass-Ball-Valve_MF_Butterfly_12592-360x480_(4999932531).jpg",
+    "license": "CC BY 2.0"
+  },
+  "prod-burgija-drvo": {
+    "path": "assets/prod-burgija-drvo.webp",
+    "label": "Burgija / svrdlo za drvo",
+    "source_url": "https://commons.wikimedia.org/wiki/File:4_drill_bit.png",
+    "license": "CC BY-SA 3.0"
+  },
+  "prod-kruna-testera": {
+    "path": "assets/prod-kruna-testera.webp",
+    "label": "Kruna za bušenje / krunska testera",
+    "source_url": "https://www.flickr.com/photos/75793838@N08/6954960863",
+    "license": "CC BY-SA 2.0"
+  },
+  "prod-dijamantska-ploca": {
+    "path": "assets/prod-dijamantska-ploca.webp",
+    "label": "Dijamantska rezna ploča za beton i keramiku",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Disco_Diamante.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  "prod-kruzna-pila": {
+    "path": "assets/prod-kruzna-pila.webp",
+    "label": "Kružna testera za drvo i metal",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Einteiliges_Kreiss%C3%A4ge_Blatt.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  "prod-smirgl": {
+    "path": "assets/prod-smirgl.webp",
+    "label": "Brusni disk / lamelasti šmirgl",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Klingspor_SMT324_flap_disc_1.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  "prod-gedora-racna": {
+    "path": "assets/prod-gedora-racna.webp",
+    "label": "Račna i set nasadnih ključeva (gedore)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Socket_wrench_and_sockets.JPG",
+    "license": "CC BY-SA 3.0"
+  },
+  "prod-kljuc-imbus": {
+    "path": "assets/prod-kljuc-imbus.webp",
+    "label": "Set imbus / torx L-ključeva",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%BC%D0%B1%D1%83%D1%81%D0%BE%D0%B2%D1%8B%D0%B5_%D0%93-%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BD%D1%8B%D0%B5_%D0%BA%D0%BB%D1%8E%D1%87%D0%B8.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  "prod-klijesta": {
+    "path": "assets/prod-klijesta.webp",
+    "label": "Kombinovana i sjekača kliješta",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2023_Kombinerki_(1).jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  "prod-odvijac": {
+    "path": "assets/prod-odvijac.webp",
+    "label": "Odvijači i ispitivač napona",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Black_screwdriver.png",
+    "license": "CC BY 4.0"
+  },
+  "prod-cekic": {
+    "path": "assets/prod-cekic.webp",
+    "label": "Bravarski čekić i dlijeto",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Claw-hammer.jpg",
+    "license": "Public domain"
+  },
+  "prod-metar-libela": {
+    "path": "assets/prod-metar-libela.webp",
+    "label": "Metar, libela (vaservaga) i šubler",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Measuring-tape.jpg",
+    "license": "Public domain"
+  },
+  "prod-bitovi-ureznica": {
+    "path": "assets/prod-bitovi-ureznica.webp",
+    "label": "Set bitova, ureznice i nareznice",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Screwdriver_set_with_great_variety_of_bits_and_ratchet_screwdriver.jpg",
+    "license": "CC BY 4.0"
+  },
+  "prod-cetka-celicna": {
+    "path": "assets/prod-cetka-celicna.webp",
+    "label": "Čelična lončasta i ručna četka",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Staalbostels_Roterend.JPG",
+    "license": "Public domain"
+  },
+  "prod-brava-cilindar": {
+    "path": "assets/prod-brava-cilindar.webp",
+    "label": "Cilindar uložak i brava za vrata",
+    "source_url": "https://commons.wikimedia.org/wiki/File:DOM_Security_Lock_and_Key.JPG",
+    "license": "CC BY-SA 3.0"
+  },
+  "prod-kvaka-reza": {
+    "path": "assets/prod-kvaka-reza.webp",
+    "label": "Kvaka, reza i zasun za vrata",
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_detailed_view_highlights_a_brass_door_handle_attached_to_a_white_wooden_door.jpg",
+    "license": "CC BY 2.0"
+  },
+  "prod-klizac-vodjica": {
+    "path": "assets/prod-klizac-vodjica.webp",
+    "label": "Klizač za ladice i vođica za kliznu kapiju",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Telescopic_Rail.jpg",
+    "license": "CC BY-SA 3.0"
+  },
+  "prod-ugaonik-lim": {
+    "path": "assets/prod-ugaonik-lim.webp",
+    "label": "Pocinkovani ugaonik i vezni lim",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gray_angle_bracket_-_12.5_cm_-_A.jpg",
+    "license": "CC0"
+  },
+  "prod-hemijski-anker": {
+    "path": "assets/prod-hemijski-anker.webp",
+    "label": "Hemijski anker (injekcioni malter)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:FIS300.JPG",
+    "license": "Public domain"
+  },
+  "prod-sajla-lanac": {
+    "path": "assets/prod-sajla-lanac.webp",
+    "label": "Čelična / INOX sajla i lanac",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Steel_wire_rope.png",
+    "license": "CC BY-SA 3.0"
+  },
+  "prod-spaner-karabinjer": {
+    "path": "assets/prod-spaner-karabinjer.webp",
+    "label": "Španer (DIN 1480) i karabinjer",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cheap_carabiners.JPG",
+    "license": "Public domain"
+  },
+  "prod-skopac-kuka": {
+    "path": "assets/prod-skopac-kuka.webp",
+    "label": "Škopac, žabica za sajlu i okasti vijak",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Stainless_steel_shackle.jpg",
+    "license": "CC BY-SA 3.0"
+  },
+  "prod-gurtna": {
+    "path": "assets/prod-gurtna.webp",
+    "label": "Španer traka (gurtna) za teret",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Custom_made_tie_down_strap.jpg",
+    "license": "CC BY-SA 4.0"
+  }
+}

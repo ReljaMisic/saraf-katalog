@@ -569,6 +569,15 @@ button {
   align-items: center;
   gap: 32px;
 }
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #f6c478;
+  margin-bottom: 10px;
+}
 .hero-title {
   margin: 0 0 12px;
   font-size: clamp(1.7rem, 2.9vw, 2.35rem);
@@ -877,19 +886,19 @@ button {
 }
 .subcat-tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 16px;
 }
 .subcat-tile {
   background: #ffffff;
   border: 1.5px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 10px;
+  padding: 14px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   transition: transform 0.18s var(--ease-spring), border-color 0.18s, box-shadow 0.18s;
 }
 .subcat-tile:hover {
@@ -904,10 +913,10 @@ button {
 }
 .subcat-tile-img {
   width: 100%;
-  height: 76px;
+  height: 118px;
   background: #ffffff;
   border-radius: 6px;
-  padding: 4px;
+  padding: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -918,13 +927,13 @@ button {
   object-fit: contain;
 }
 .subcat-tile-name {
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
   color: var(--navy);
   line-height: 1.25;
 }
 .subcat-tile-count {
-  font-size: 11px;
+  font-size: 12px;
   font-family: var(--font-mono);
   color: var(--text-subtle);
 }
@@ -1368,6 +1377,17 @@ button {
   max-height: 250px;
   width: auto;
   object-fit: contain;
+}
+.photo-disclaimer {
+  margin: 8px 0 0;
+  padding: 7px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  text-align: center;
 }
 .media-tabs {
   display: flex;
@@ -1895,5 +1915,12 @@ button {
   }
   .subcat-tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .subcat-tile {
+    padding: 10px;
+  }
+  .subcat-tile-img {
+    height: 92px;
   }
 }
