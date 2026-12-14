@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330">
+  <defs>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0b3d5c" stop-opacity="0.18"/><stop offset="100%" stop-color="#0b3d5c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wireG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#dbe4ec"/><stop offset="50%" stop-color="#8c9fae"/><stop offset="100%" stop-color="#536677"/></linearGradient>
+  </defs>
+  <rect width="440" height="330" fill="#ffffff"/>
+  <ellipse cx="220" cy="272" rx="135" ry="20" fill="url(#sh)"/>
+  <g fill="none">
+    <ellipse cx="220" cy="162" rx="112" ry="96" stroke="#617486" stroke-width="28"/>
+    <ellipse cx="220" cy="162" rx="112" ry="96" stroke="url(#wireG)" stroke-width="22"/>
+    <ellipse cx="220" cy="162" rx="95" ry="80" stroke="#475b6d" stroke-width="10"/>
+    <ellipse cx="220" cy="162" rx="95" ry="80" stroke="#c8d5e2" stroke-width="5" stroke-dasharray="10 6"/>
+    <ellipse cx="220" cy="162" rx="112" ry="96" stroke="#eff4f8" stroke-width="4" stroke-dasharray="14 8"/>
+    <ellipse cx="220" cy="162" rx="126" ry="109" stroke="#8599ab" stroke-width="4" stroke-dasharray="8 8"/>
+  </g>
+  <!-- Steel binding ties -->
+  <rect x="215" y="48" width="10" height="34" rx="3" fill="#125488"/>
+  <rect x="215" y="242" width="10" height="34" rx="3" fill="#125488"/>
+</svg>

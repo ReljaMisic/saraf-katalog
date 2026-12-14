@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330">
+  <defs>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0b3d5c" stop-opacity="0.16"/><stop offset="100%" stop-color="#0b3d5c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rodG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eef4f9"/><stop offset="45%" stop-color="#b4c6d8"/><stop offset="100%" stop-color="#6b8197"/></linearGradient>
+  </defs>
+  <rect width="440" height="330" fill="#ffffff"/>
+  <ellipse cx="225" cy="245" rx="150" ry="18" fill="url(#sh)"/>
+  <g transform="translate(220,165) rotate(-22)">
+    <rect x="-158" y="-17" width="316" height="34" rx="4" fill="url(#rodG)" stroke="#4c6278" stroke-width="2"/>
+    <g stroke="#4b6279" stroke-width="2">
+      <line x1="-148" y1="-17" x2="-155" y2="17"/><line x1="-136" y1="-17" x2="-143" y2="17"/><line x1="-124" y1="-17" x2="-131" y2="17"/>
+      <line x1="-112" y1="-17" x2="-119" y2="17"/><line x1="-100" y1="-17" x2="-107" y2="17"/><line x1="-88" y1="-17" x2="-95" y2="17"/>
+      <line x1="-76" y1="-17" x2="-83" y2="17"/><line x1="-64" y1="-17" x2="-71" y2="17"/><line x1="-52" y1="-17" x2="-59" y2="17"/>
+      <line x1="-40" y1="-17" x2="-47" y2="17"/><line x1="-28" y1="-17" x2="-35" y2="17"/><line x1="-16" y1="-17" x2="-23" y2="17"/>
+      <line x1="-4" y1="-17" x2="-11" y2="17"/><line x1="8" y1="-17" x2="1" y2="17"/><line x1="20" y1="-17" x2="13" y2="17"/>
+      <line x1="32" y1="-17" x2="25" y2="17"/><line x1="44" y1="-17" x2="37" y2="17"/><line x1="56" y1="-17" x2="49" y2="17"/>
+      <line x1="68" y1="-17" x2="61" y2="17"/><line x1="80" y1="-17" x2="73" y2="17"/><line x1="92" y1="-17" x2="85" y2="17"/>
+      <line x1="104" y1="-17" x2="97" y2="17"/><line x1="116" y1="-17" x2="109" y2="17"/><line x1="128" y1="-17" x2="121" y2="17"/>
+      <line x1="140" y1="-17" x2="133" y2="17"/><line x1="152" y1="-17" x2="145" y2="17"/>
+    </g>
+    <ellipse cx="158" cy="0" rx="6" ry="17" fill="#c6d5e3" stroke="#4c6278" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330">
+  <defs>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0b3d5c" stop-opacity="0.18"/><stop offset="100%" stop-color="#0b3d5c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="shk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eef4fa"/><stop offset="50%" stop-color="#aec0d2"/><stop offset="100%" stop-color="#697f94"/></linearGradient>
+  </defs>
+  <rect width="440" height="330" fill="#ffffff"/>
+  <ellipse cx="220" cy="272" rx="115" ry="18" fill="url(#sh)"/>
+  <g transform="translate(220,162)">
+    <!-- Bow shackle body -->
+    <path d="M -44 58 L -44 8 C -44 -2 -62 -20 -62 -46 C -62 -86 -34 -110 0 -110 C 34 -110 62 -86 62 -46 C 62 -20 44 -2 44 8 L 44 58" fill="none" stroke="#4c6278" stroke-width="32" stroke-linecap="round"/>
+    <path d="M -44 58 L -44 8 C -44 -2 -62 -20 -62 -46 C -62 -86 -34 -110 0 -110 C 34 -110 62 -86 62 -46 C 62 -20 44 -2 44 8 L 44 58" fill="none" stroke="url(#shk)" stroke-width="26" stroke-linecap="round"/>
+    <!-- Ears -->
+    <circle cx="-44" cy="58" r="24" fill="url(#shk)" stroke="#4c6278" stroke-width="2.2"/>
+    <circle cx="44" cy="58" r="24" fill="url(#shk)" stroke="#4c6278" stroke-width="2.2"/>
+    <!-- Screw pin -->
+    <rect x="-86" y="45" width="174" height="26" rx="4" fill="url(#shk)" stroke="#4c6278" stroke-width="2.2"/>
+    <rect x="74" y="34" width="24" height="48" rx="6" fill="#d9e4ee" stroke="#4c6278" stroke-width="2.2"/>
+    <circle cx="86" cy="58" r="6" fill="#4c6278"/>
+  </g>
+</svg>

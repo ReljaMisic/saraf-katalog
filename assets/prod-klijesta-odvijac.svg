@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330">
+  <defs>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0b3d5c" stop-opacity="0.16"/><stop offset="100%" stop-color="#0b3d5c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eef3f8"/><stop offset="100%" stop-color="#8799ab"/></linearGradient>
+    <linearGradient id="grip" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1969a8"/><stop offset="100%" stop-color="#0b3d5c"/></linearGradient>
+  </defs>
+  <rect width="440" height="330" fill="#ffffff"/>
+  <ellipse cx="220" cy="264" rx="135" ry="18" fill="url(#sh)"/>
+  <g transform="translate(220,164) rotate(-32)">
+    <path d="M -36 -18 L -112 -11 L -112 -2 L -40 -2 Z" fill="url(#steel)" stroke="#3e5163" stroke-width="2"/>
+    <path d="M -36 18 L -112 11 L -112 2 L -40 2 Z" fill="url(#steel)" stroke="#3e5163" stroke-width="2"/>
+    <circle cx="-36" cy="0" r="22" fill="url(#steel)" stroke="#3e5163" stroke-width="2.2"/>
+    <circle cx="-36" cy="0" r="7" fill="#5e7285"/>
+    <path d="M -18 -14 C 30 -32 95 -36 135 -24 C 145 -20 144 -6 130 -6 C 85 -12 34 -12 -14 -4 Z" fill="url(#grip)" stroke="#082a42" stroke-width="2"/>
+    <path d="M -18 14 C 30 32 95 36 135 24 C 145 20 144 6 130 6 C 85 12 34 12 -14 4 Z" fill="url(#grip)" stroke="#082a42" stroke-width="2"/>
+    <rect x="-18" y="-18" width="12" height="36" rx="4" fill="#d97706"/>
+  </g>
+</svg>

@@ -1,0 +1,4 @@
+scripts/_qa_assets_sheet.png
+*.bak
+.DS_Store
+__pycache__/
