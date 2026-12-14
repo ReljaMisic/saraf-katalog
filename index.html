@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>TR. Šaraf Bijeljina — Online katalog vijčane robe, alata i okova</title>
   <meta name="description" content="Pregledan online katalog prodavnice TR. Šaraf Bijeljina: vijčana roba po DIN i ISO standardima, ankeri, tiple, ručni i elektro alati, okov, sajle i potrošni materijal." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 56,18 56,46 32,60 8,46 8,18' fill='%23125488' stroke='%230a2e47' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffffff'/%3E%3C/svg%3E" />
@@ -42,42 +44,7 @@
       </button>
 
       <a href="#pocetna" class="brand-logo" id="brand-home-link" data-nav="pocetna" aria-label="TR. Šaraf Bijeljina — Početna">
-        <!-- Modernized 3D Beveled Machined Hex Nut Emblem -->
-        <svg class="brand-emblem" width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
-          <defs>
-            <linearGradient id="nutFace" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#2a79b8" />
-              <stop offset="55%" stop-color="#125488" />
-              <stop offset="100%" stop-color="#0a2e47" />
-            </linearGradient>
-            <linearGradient id="nutChamfer" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#e59a38" />
-              <stop offset="100%" stop-color="#b86b0e" />
-            </linearGradient>
-            <linearGradient id="nutThread" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#8da1b5" />
-              <stop offset="50%" stop-color="#eef3f8" />
-              <stop offset="100%" stop-color="#5d7287" />
-            </linearGradient>
-          </defs>
-          <!-- Outer chamfered hex -->
-          <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="url(#nutFace)" stroke="#082438" stroke-width="2" stroke-linejoin="round" />
-          <!-- Machined brass rim bevel -->
-          <polygon points="32,8 52.5,20 52.5,44 32,56 11.5,44 11.5,20" fill="none" stroke="url(#nutChamfer)" stroke-width="2.2" stroke-linejoin="round" />
-          <!-- Top highlight bevel -->
-          <polyline points="11.5,20 32,8 52.5,20" fill="none" stroke="#85bdf0" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.7" />
-          <!-- Inner metallic thread collar -->
-          <circle cx="32" cy="32" r="15.5" fill="url(#nutThread)" stroke="#0a2e47" stroke-width="1.8" />
-          <circle cx="32" cy="32" r="10.2" fill="#ffffff" stroke="#53687c" stroke-width="1.5" />
-          <!-- Subtle concentric thread ring -->
-          <circle cx="32" cy="32" r="12.6" fill="none" stroke="#64798e" stroke-width="1" stroke-dasharray="4 3" />
-        </svg>
-
-        <!-- Original Wordmark Slot: Replace content below with <img src="assets/original-logo.png" alt="ШАРАФ" /> when ready -->
-        <div class="brand-text" id="brand-wordmark-slot">
-          <span class="brand-wordmark">ШАРАФ</span>
-          <span class="brand-subtitle">BIJELJINA · VIJČANA ROBA I ALAT</span>
-        </div>
+        <img src="assets/logo-saraf.webp" alt="ШАРАФ — Vijčana roba, alati i okov" class="brand-logo-img" width="205" height="55" decoding="async" />
       </a>
 
       <!-- Global Catalog Search -->
@@ -90,6 +57,7 @@
             class="search-input"
             placeholder="Pretraži naziv, DIN (npr. 933), dimenziju (8x50) ili šifru…"
             autocomplete="off"
+            maxlength="120"
             aria-label="Pretraga kataloga proizvoda"
           />
           <button type="button" class="search-clear" id="search-clear" aria-label="Obriši pretragu" hidden>
@@ -147,11 +115,16 @@
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <span class="hero-eyebrow">Porodična radnja · Preko 15 godina u Bijeljini</span>
-            <h1 class="hero-title">Više od 15 godina pouzdan izbor za vijčanu robu, alate i okov</h1>
+            <span class="hero-eyebrow">Porodična radnja u Bijeljini · Preko 15 godina sa vama</span>
+            <h1 class="hero-title">Vijčana roba, alati i okov — za radionicu, gradilište i dom</h1>
             <p class="hero-sub">
-              Porodični posao sa preko <strong>5.000 artikala</strong> u ponudi. Ponosimo se time što za svakog kupca pronalazimo i nabavljamo i specijalne dimenzije, rijetke standarde i specifične zahtjeve po narudžbi.
+              Preko 15 godina poslujemo u Bijeljini i negujemo ličan odnos sa majstorima, firmama i stalnim kupcima. Dobro znamo ko se čime bavi i šta vam tačno treba na terenu — a ako tražite specifičnu dimenziju ili standard, brzo ga pronalazimo za vas.
             </p>
+            <div class="hero-stats" aria-label="Istaknuti podaci o asortimanu">
+              <span class="hero-stat-badge"><strong>5.000+</strong> artikala u ponudi</span>
+              <span class="hero-stat-badge"><strong>6</strong> glavnih kategorija</span>
+              <span class="hero-stat-badge"><strong>DIN &amp; INOX</strong> standardi</span>
+            </div>
             <div class="hero-actions">
               <button type="button" class="btn btn-primary btn-lg" id="hero-open-catalog">
                 Pregledaj kompletan katalog
@@ -163,7 +136,7 @@
             </div>
           </div>
           <div class="hero-media">
-            <img src="assets/hero-fasteners.webp" alt="Izbor vijčane robe, navrtki, podloški i alata TR. Šaraf Bijeljina" width="600" height="450" />
+            <img src="assets/hero-fasteners.webp" alt="Izbor vijčane robe, navrtki, podloški i alata TR. Šaraf Bijeljina" width="600" height="450" fetchpriority="high" decoding="async" />
           </div>
         </div>
       </section>
@@ -236,7 +209,7 @@
               <dl class="location-dl">
                 <div>
                   <dt>Naziv firme</dt>
-                  <dd>TR. Šaraf (ŠARAF Slaviša Krkeljaš s.p.)</dd>
+                  <dd>TR. Šaraf Bijeljina</dd>
                 </div>
                 <div>
                   <dt>Adresa</dt>
@@ -260,6 +233,7 @@
                 title="Mapa lokacije TR. Šaraf Bijeljina — ATC Hala A br. 58"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
+                sandbox="allow-scripts allow-same-origin allow-popups"
                 src="https://maps.google.com/maps?q=ATC%20Bijeljina%20Stefana%20Decanskog&t=&z=15&ie=UTF8&iwloc=&output=embed"
               ></iframe>
             </div>
@@ -287,6 +261,9 @@
       </div>
 
       <div class="container catalog-body">
+        <!-- Interactive DIN & INOX Navigator (Vijčana roba) -->
+        <section class="din-navigator" id="din-navigator" aria-label="DIN i INOX navigator vijčane robe" hidden></section>
+
         <!-- Visual Subcategory Strip -->
         <div class="subcat-tiles-wrap" id="subcat-tiles-wrap" hidden>
           <div class="subcat-tiles" id="subcat-tiles"></div>
@@ -314,6 +291,19 @@
             <div class="filter-block" id="filter-subcat-block">
               <div class="filter-head"><span>Podkategorija</span></div>
               <div class="filter-cat-list" id="filter-subcategories"></div>
+            </div>
+
+            <div class="filter-block" id="filter-diam-block" hidden>
+              <div class="filter-head">
+                <span>Prečnik / Navoj</span>
+                <span class="filter-head-hint" id="filter-diam-hint"></span>
+              </div>
+              <div class="filter-pill-grid" id="filter-diams"></div>
+            </div>
+
+            <div class="filter-block" id="filter-len-block" hidden>
+              <div class="filter-head"><span>Dužina</span></div>
+              <div class="filter-pill-grid filter-len-grid" id="filter-lengths"></div>
             </div>
 
             <div class="filter-block" id="filter-std-block">
@@ -384,8 +374,8 @@
             <h2 class="section-title">Podaci o prodavnici</h2>
             <dl class="location-dl">
               <div>
-                <dt>Pun naziv</dt>
-                <dd>TR. Šaraf (ŠARAF Slaviša Krkeljaš s.p.)</dd>
+                <dt>Naziv prodavnice</dt>
+                <dd>TR. Šaraf Bijeljina</dd>
               </div>
               <div>
                 <dt>Adresa radnje</dt>
@@ -414,6 +404,7 @@
               title="Mapa lokacije TR. Šaraf Bijeljina — Kontakt stranica"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
+              sandbox="allow-scripts allow-same-origin allow-popups"
               src="https://maps.google.com/maps?q=ATC%20Bijeljina%20Stefana%20Decanskog&t=&z=15&ie=UTF8&iwloc=&output=embed"
             ></iframe>
           </div>
@@ -427,8 +418,7 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <div class="footer-logo-row">
-          <span class="footer-cyr">ШАРАФ</span>
-          <span class="footer-lat">TR. Šaraf Bijeljina</span>
+          <img src="assets/logo-saraf-light.webp" alt="ШАРАФ Bijeljina" class="footer-logo-img" width="160" height="43" loading="lazy" decoding="async" />
         </div>
         <p class="footer-desc">Specijalizovani online katalog vijčane robe, ankera, ručnog i električnog alata, okova i teretnog pribora.</p>
         <p class="footer-addr">ATC Hala „A“ br. 58, Stefana Dečanskog, 76300 Bijeljina</p>
@@ -445,7 +435,7 @@
     </div>
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
-        <span>© 2026 TR. Šaraf Bijeljina (ŠARAF Slaviša Krkeljaš s.p.)</span>
+        <span>© 2026 TR. Šaraf Bijeljina · Sva prava zadržana</span>
         <span id="footer-catalog-stats">Katalog proizvoda</span>
       </div>
     </div>
@@ -458,6 +448,31 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
       <div class="modal-content" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Modal Photo Lightbox -->
+  <div class="lightbox-backdrop" id="lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-head">
+        <div class="lightbox-title-wrap">
+          <strong class="lightbox-title" id="lightbox-title">Fotografija proizvoda</strong>
+          <span class="lightbox-hint" id="lightbox-hint">Kliknite na sliku za 2× uvećanje i pomeranje</span>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-zoom-btn" id="lightbox-zoom-btn" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            <span id="lightbox-zoom-label">2× Zum</span>
+          </button>
+          <button type="button" class="icon-close-btn lightbox-close-btn" id="lightbox-close-btn" aria-label="Zatvori uvećanu sliku">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="lightbox-img" id="lightbox-img" width="440" height="330" decoding="async" draggable="false" />
+      </div>
+      <p class="lightbox-caption">Fotografija je informativnog karaktera — stvarni izgled proizvoda može se neznatno razlikovati po završnici ili pakovanju.</p>
     </div>
   </div>
 
@@ -478,6 +493,11 @@
       <button type="button" class="btn btn-primary btn-block" id="inquiry-copy-btn">
         Kopiraj spisak za upit
       </button>
+      <div class="inquiry-share-row" aria-label="Podijeli spisak za upit">
+        <button type="button" class="btn btn-outline btn-sm" id="inquiry-wa-btn">WhatsApp</button>
+        <button type="button" class="btn btn-outline btn-sm" id="inquiry-viber-btn">Viber</button>
+        <button type="button" class="btn btn-outline btn-sm" id="inquiry-email-btn">E-mail</button>
+      </div>
       <button type="button" class="btn btn-ghost btn-sm btn-block" id="inquiry-clear-btn">
         Isprazni listu
       </button>

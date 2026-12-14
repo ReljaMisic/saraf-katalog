@@ -1,0 +1,3116 @@
+{
+  "meta": {
+    "storeName": "TR. Šaraf Bijeljina",
+    "version": "2.0.0",
+    "createdBy": "Warehouse Manager & Catalog Architect (Agent 1)",
+    "sourceCatalog": "data/catalog.json",
+    "sourceEtl": "scripts/build_catalog.py",
+    "sourceExcel": "/home/antigravity/upload/Popis robe 2026 novi.xlsx",
+    "scope": "Complete overhaul specification for Vijčana roba consolidation, deduplication, commercial dimension completion (SAR-STD-*), non-tautological short descriptions, precision diameter/material cross-sell matrix, and removal of personal owner names."
+  },
+  "parsingAndNormalizationFixes": {
+    "criticalRegexBugsToFixInBuildCatalog": [
+      {
+        "id": "fix-jus103-not-din933",
+        "currentLine": 385,
+        "issue": "build_catalog.py maps JUS 103 to DIN 933 alongside JUS 053. In JUS M.B1, JUS M.B1.053 = DIN 933 (hex head), whereas JUS M.B1.103 (codes 692..711, sizes M4x10..M6x50) = DIN 84 / ISO 1207 slotted cylindrical cheese head machine screw. Mapping JUS103 to DIN 933 caused 9 dimension collisions with KV 5.8.",
+        "fix": "Map JUS 053 -> DIN 933; map JUS 103 -> DIN 84; map JUS 130 -> DIN 963; map JUS 571 -> DIN 571; map JUS 051 -> DIN 931; map JUS 601 -> DIN 934."
+      },
+      {
+        "id": "fix-din84-a5x8-mangling",
+        "currentLine": "389, 1139",
+        "issue": "SAR-1121 ('Mas.vijak DIN84 A5X8') lost dimension because Form A ('A' before '5X8') prevented 2D regex match, producing name='Mašinski vijak a5x8 DIN 84' and label='Standard'.",
+        "fix": "Strip DIN form letter 'A' in 'DIN 84 A5X8' / 'DIN84A 5X28' before dimension parsing so 'A5X8' parses cleanly as d=5.0, l=8.0, label='M5x8' and merges into DIN 84."
+      },
+      {
+        "id": "fix-sam-p4-2x16-mangling",
+        "currentLine": 298,
+        "issue": "SAR-2132 ('VIJAK SAM.P4.2X16') matched regex '\\bsam\\.?\\s*vij\\.?\\s*p(?=\\d)' which swallowed '4.' of '4.2X16', mangling the screw into d=2.0, l=16.0 ('2x16').",
+        "fix": "Match 'SAM.P' as DIN 7504 P only without consuming the leading digit of '4.2x16', yielding standard='DIN 7504 P', d=4.2, l=16.0, label='4,2x16'."
+      },
+      {
+        "id": "fix-colovna-matica-half-inch",
+        "currentLine": "476, 505, 519",
+        "issue": "SAR-1351 ('Colovna matica M1/2') had 'M1' matched by m_metric before fraction parsing, truncating name to 'Colovna matica /2' and label to 'M1' (d=1.0).",
+        "fix": "Detect 'M?\\s*([1357]/[248])' on 'colovna|unc|whitworth' items before metric regex, setting name='Colovna šestostrana matica', label='1/2\"', d=null, l=0.0."
+      },
+      {
+        "id": "fix-klobna-30mmx10mm",
+        "currentLine": 477,
+        "issue": "SAR-2549 ('Klobna 30mmx10mm') failed m_2d due to 'mm' between 30 and x10mm, falling back to 'Standard'.",
+        "fix": "Allow optional unit ('mm') before 'x' in 2D dimension parser -> label='30x10 mm', d=30.0, l=10.0."
+      },
+      {
+        "id": "fix-ekser-f40",
+        "currentLine": 481,
+        "issue": "SAR-2554 ('Ekser F40') matched m_fi ('f' before 2 digits) -> label='Ø40mm' (d=40.0). For nails, F40/40 indicates length 40 mm.",
+        "fix": "On 'ekser' items, treat F40 as l=40.0 mm, d=null, label='40 mm'."
+      },
+      {
+        "id": "fix-hangar-dd-vs-dm",
+        "currentLine": 302,
+        "issue": "line 302 turned 'D-D6X70' into 'D 6X70', conflating Drvo-Drvo (wood-to-wood dowel screw) with Drvo-Metal (hanger bolt D-M).",
+        "fix": "Separate D-D SKUs (SAR-0655, SAR-0656, SAR-0657) into 'Hangar vijak (drvo–drvo)' and D-M SKUs into 'Hangar vijak (drvo–metal)'."
+      },
+      {
+        "id": "fix-ral-and-pt-and-2m-dedup-keys",
+        "currentLine": 1013,
+        "issue": "Deduplicating solely by (parent_title, d, l) would erase distinct RAL colors (4,8x35 in 8 RAL codes), PT heavy-duty variants (6,3x60 PT vs 6,3x60), and 2m vs 1m threaded rods (M8/M10/M12/M16).",
+        "fix": "Include normalized variant_tag in variation deduplication key: (target_id, d_norm, l_norm, pitch_norm, variant_tag). Preserve RAL color in label ('4,8x35 RAL 3009'), PT suffix ('6,3x60 (PT)'), and rod length ('M8 (1 m)' vs 'M8 (2 m)')."
+      },
+      {
+        "id": "fix-sar-1303-vs-2207-duplicate",
+        "currentLine": "1013, 1028",
+        "issue": "SAR-1303 ('Navojna sipka M12X2m') and SAR-2207 ('NAV.SIPKA 2M M12') are exact duplicates of M12 x 2m.",
+        "fix": "Normalize all 2m threaded rods to d=d_mm, l=2000.0, variant_tag='2m', label='M{d} (2 m)' so SAR-2207 merges cleanly into SAR-1303."
+      },
+      {
+        "id": "fix-din965-a2-and-965n",
+        "currentLine": 388,
+        "issue": "SAR-1973 ('Vijak 965N 6X30 A2') was missed by DIN regex because '965N' had trailing 'N' glued.",
+        "fix": "Allow optional trailing 'N' on 965 ('\\b965n?\\b') -> DIN 965, merging SAR-1973 into DIN 965 A2 as M6x30."
+      },
+      {
+        "id": "fix-din963-jus130",
+        "currentLine": 384,
+        "issue": "JUS130 was not mapped to DIN 963 (JUS M.B1.130 = DIN 963 countersunk slotted).",
+        "fix": "Add JUS 130 -> DIN 963 in din_patterns and din_nouns: 'Mašinski vijak sa upuštenom ravnom glavom'."
+      }
+    ],
+    "labelFormattingRules": {
+      "metricScrewsAndBolts": {
+        "appliesTo": [
+          "DIN 933", "DIN 931", "DIN 912", "DIN 7991", "DIN 965", "DIN 963",
+          "DIN 84", "DIN 7985", "DIN 914", "DIN 960", "DIN 961", "DIN 603",
+          "Mašinski vijak M4 (tip 534)", "Hangar vijak (drvo–metal)", "Lemeš vijak 8,8", "Raonik vijak", "Vijak lamel"
+        ],
+        "format": "M{d}x{l} for coarse pitch (e.g. M6x70, M16x60); M{d}x{pitch}x{l} for fine pitch (e.g. M14x1,5x50). Decimal separator always comma ','. Eliminates 6x70 vs M6x70 and 16x60 vs M16x60 mismatches."
+      },
+      "metricNutsAndWashers": {
+        "appliesTo": [
+          "DIN 934", "DIN 985", "DIN 1587", "DIN 315", "DIN 6923", "DIN 6334",
+          "DIN 1624", "DIN 439", "DIN 125", "DIN 127", "DIN 9021", "DIN 6798",
+          "Matica lamel", "Matica lijeva"
+        ],
+        "format": "M{d} for coarse pitch (e.g. M8, M12); M{d}x{pitch} for fine pitch (e.g. M10x1, M14x1,5, M24x2)."
+      },
+      "threadedRods": {
+        "appliesTo": ["DIN 975"],
+        "format": "M{d} (1 m) for standard 1000 mm rods (l=1000.0); M{d} (2 m) for 2000 mm rods (l=2000.0)."
+      },
+      "woodSheetAndSelfDrilling": {
+        "appliesTo": [
+          "Vijak za ivericu", "Vijak za ivericu INOX A2",
+          "Konstrukcijski vijak za drvo TX (upuštena glava)", "Konstrukcijski vijak za drvo TX (tanjirasta glava)",
+          "DIN 571", "Salonit vijak", "Konfirmat vijak", "Turbo vijak", "Ekofix vijak",
+          "Vijak za gips (regips)", "Vijak za gips (regips) samobušeći",
+          "DIN 7504 K", "DIN 7504 M", "DIN 7504 N", "DIN 7504 O", "DIN 7504 P",
+          "DIN 7981", "DIN 7982", "Samobušeći vijak za lim sa širokom glavom", "Vijak za lim sa širokom glavom (oštri vrh)"
+        ],
+        "format": "{d}x{l} without 'M' prefix, decimal comma ',' (e.g. 3,5x16, 4,8x38, 6,3x50). RAL roofing uses '{d}x{l} {COLOR_LABEL}' (e.g. '4,8x35 RAL 7024', '4,8x32 Braon')."
+      }
+    }
+  },
+  "consolidationRules": {
+    "description": "Every single one of the 169 existing vijcana-roba product IDs is explicitly mapped below into clean, non-redundant target products.",
+    "dedupPrecedence": [
+      "1. Preserve existing Excel SAR-xxxx SKUs over any SAR-STD-* completion SKU.",
+      "2. When merging two Excel SKUs with identical (target_id, d, l, pitch, variant_tag), keep the lower numeric SAR-xxxx SKU as primary (unless the higher SKU has more complete unit/metadata, in which case normalize unit='1/100' if standard box and record merged SKU in QA_REPORT.md).",
+      "3. Never overwrite or drop distinct physical variants (different RAL codes, PT tips, fine pitches, left-hand thread, 2m rods, D-D vs D-M hangar)."
+    ],
+    "families": [
+      {
+        "targetId": "masinski-vijak-din-933-8-8",
+        "targetName": "Mašinski vijak sa punim navojem DIN 933 8,8",
+        "catId": "vijcana-roba",
+        "subcat": "Mašinski vijci",
+        "standard": "DIN 933",
+        "dinDraw": "DIN 933",
+        "strength": "8,8",
+        "material": null,
+        "imgKey": "prod-masinski-vijak",
+        "featured": true,
+        "sourceProductIds": [
+          "masinski-vijak-8-8",
+          "masinski-vijak-sa-punim-navojem-din-933-8-8"
+        ],
+        "expectedDuplicatesMerged": [
+          "M8x20: SAR-2431 -> SAR-0362",
+          "M20x60: SAR-2138 -> SAR-1252"
+        ],
+        "completionKey": "DIN_933_8_8"
+      },
+      {
+        "targetId": "masinski-vijak-din-933-10-9",
+        "targetName": "Mašinski vijak sa punim navojem DIN 933 10,9",
+        "catId": "vijcana-roba",
+        "subcat": "Mašinski vijci",
+        "standard": "DIN 933",
+        "dinDraw": "DIN 933",
+        "strength": "10,9",
+        "material": null,
+        "imgKey": "prod-masinski-vijak",
+        "featured": true,
+        "sourceProductIds": [
+          "masinski-vijak-10-9",
+          "vijak-10-9"
+        ],
+        "notes": "Merges SAR-1475 (18x60) and SAR-1476 (18x120) from Specijalni vijci, filling M18 gaps cleanly.",
+        "completionKey": "DIN_933_10_9"
+      },
+      {
+        "targetId": "masinski-vijak-din-933-5-8",
+        "targetName": "Mašinski vijak sa punim navojem DIN 933 5,8",
+        "catId": "vijcana-roba",
+        "subcat": "Mašinski vijci",
+        "standard": "DIN 933",
+        "dinDraw": "DIN 933",
+        "strength": "5,8",
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-masinski-vijak",
+        "featured": false,
+        "sourceProductIds": [
+          "masinski-vijak-5-8"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "masinski-vijak-din-933-a2",
+        "targetName": "Mašinski vijak sa punim navojem DIN 933 A2",
+        "catId": "vijcana-roba",
+        "subcat": "Mašinski vijci",
+        "standard": "DIN 933",
+        "dinDraw": "DIN 933",
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-masinski-vijak",
+        "featured": true,
+        "sourceProductIds": [
+          "masinski-vijak-sa-punim-navojem-din-933-a2",
+          "masinski-vijak-a2",
+          "vijak-inox-a2",
+          "inox-vijak"
+        ],
+        "notes": "Consolidates SAR-1762 (8x40), SAR-1291 (8x30), SAR-1254 (6x20), SAR-1255 (6x30) into DIN 933 A2.",
+        "completionKey": "DIN_933_A2"
+      },
+      {
+        "targetId": "masinski-vijak-din-933-a4",
+        "targetName": "Mašinski vijak sa punim navojem DIN 933 A4",
+        "catId": "vijcana-roba",
+        "subcat": "Mašinski vijci",
+        "standard": "DIN 933",
+        "dinDraw": "DIN 933",
+        "strength": null,
+        "material": "A4 (Prohrom)",
+        "imgKey": "prod-masinski-vijak",
+        "featured": false,
+        "sourceProductIds": [],
+        "notes": "New core acid-resistant INOX A4 catalog family completed via SAR-STD-*.",
+        "completionKey": "DIN_933_A4"
+      },
+      {
+        "targetId": "masinski-vijak-din-931-8-8",
+        "targetName": "Mašinski vijak sa delimičnim navojem DIN 931 8,8",
+        "catId": "vijcana-roba",
+        "subcat": "Mašinski vijci",
+        "standard": "DIN 931",
+        "dinDraw": "DIN 931",
+        "strength": "8,8",
+        "material": null,
+        "imgKey": "prod-vijak-din931",
+        "featured": true,
+        "sourceProductIds": [
+          "masinski-vijak-sa-delimicnim-navojem-din-931-8-8"
+        ],
+        "completionKey": "DIN_931_8_8"
+      },
+      {
+        "targetId": "masinski-vijak-din-931-10-9",
+        "targetName": "Mašinski vijak sa delimičnim navojem DIN 931 10,9",
+        "catId": "vijcana-roba",
+        "subcat": "Mašinski vijci",
+        "standard": "DIN 931",
+        "dinDraw": "DIN 931",
+        "strength": "10,9",
+        "material": null,
+        "imgKey": "prod-vijak-din931",
+        "featured": true,
+        "sourceProductIds": [
+          "masinski-vijak-sa-delimicnim-navojem-din-931-10-9"
+        ],
+        "completionKey": "DIN_931_10_9"
+      },
+      {
+        "targetId": "masinski-vijak-din-931-a2",
+        "targetName": "Mašinski vijak sa delimičnim navojem DIN 931 A2",
+        "catId": "vijcana-roba",
+        "subcat": "Mašinski vijci",
+        "standard": "DIN 931",
+        "dinDraw": "DIN 931",
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-vijak-din931",
+        "featured": false,
+        "sourceProductIds": [],
+        "completionKey": "DIN_931_A2"
+      },
+      {
+        "targetId": "masinski-vijak-din-960-10-9",
+        "targetName": "Mašinski vijak sa sitnim navojem i delimičnim stablom DIN 960 10,9",
+        "catId": "vijcana-roba",
+        "subcat": "Mašinski vijci",
+        "standard": "DIN 960",
+        "dinDraw": null,
+        "strength": "10,9",
+        "material": null,
+        "imgKey": "prod-vijak-din931",
+        "featured": false,
+        "sourceProductIds": [
+          "masinski-vijak-sa-sitnim-navojem-din-960-10-9"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "masinski-vijak-din-961-8-8",
+        "targetName": "Mašinski vijak sa sitnim navojem DIN 961 8,8",
+        "catId": "vijcana-roba",
+        "subcat": "Mašinski vijci",
+        "standard": "DIN 961",
+        "dinDraw": null,
+        "strength": "8,8",
+        "material": null,
+        "imgKey": "prod-masinski-vijak",
+        "featured": false,
+        "sourceProductIds": [
+          "masinski-vijak-sa-sitnim-navojem-din-961-8-8"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "masinski-vijak-din-961-10-9",
+        "targetName": "Mašinski vijak sa sitnim navojem DIN 961 10,9",
+        "catId": "vijcana-roba",
+        "subcat": "Mašinski vijci",
+        "standard": "DIN 961",
+        "dinDraw": null,
+        "strength": "10,9",
+        "material": null,
+        "imgKey": "prod-masinski-vijak",
+        "featured": false,
+        "sourceProductIds": [
+          "masinski-vijak-sa-sitnim-navojem-din-961-10-9"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "masinski-vijak-din-963",
+        "targetName": "Mašinski vijak sa upuštenom ravnom glavom DIN 963",
+        "catId": "vijcana-roba",
+        "subcat": "Mašinski vijci",
+        "standard": "DIN 963",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-upusteni",
+        "featured": false,
+        "sourceProductIds": [
+          "masinski-vijak-130"
+        ],
+        "notes": "Maps JUS M.B1.130 (SAR-0670..0691) to DIN 963 countersunk flat slotted.",
+        "completionKey": null
+      },
+      {
+        "targetId": "masinski-vijak-din-965",
+        "targetName": "Mašinski vijak sa upuštenom glavom krstasti DIN 965",
+        "catId": "vijcana-roba",
+        "subcat": "Mašinski vijci",
+        "standard": "DIN 965",
+        "dinDraw": "DIN 965",
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-upusteni",
+        "featured": false,
+        "sourceProductIds": [
+          "masinski-vijak-sa-upustenom-glavom-din-965"
+        ],
+        "completionKey": "DIN_965_ZN"
+      },
+      {
+        "targetId": "masinski-vijak-din-965-a2",
+        "targetName": "Mašinski vijak sa upuštenom glavom krstasti DIN 965 A2",
+        "catId": "vijcana-roba",
+        "subcat": "Mašinski vijci",
+        "standard": "DIN 965",
+        "dinDraw": "DIN 965",
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-vijak-upusteni",
+        "featured": false,
+        "sourceProductIds": [
+          "masinski-vijak-sa-upustenom-glavom-din-965-a2",
+          "vijak-965n-a2"
+        ],
+        "completionKey": "DIN_965_A2"
+      },
+      {
+        "targetId": "masinski-vijak-din-84",
+        "targetName": "Mašinski vijak sa cilindričnom glavom i prorezom DIN 84",
+        "catId": "vijcana-roba",
+        "subcat": "Mašinski vijci",
+        "standard": "DIN 84",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-masinski-vijak",
+        "featured": false,
+        "sourceProductIds": [
+          "masinski-vijak-cilindricni-din-84",
+          "masinski-vijak-a5x8-din-84",
+          "masinski-vijak-sa-punim-navojem-din-933"
+        ],
+        "notes": "Unifies SAR-2512 (3x12), SAR-1121 (M5x8 fixed from a5x8), SAR-1220 (5x28), and JUS103 (SAR-0692..0711: 4x10..6x50, which are JUS M.B1.103 cylindrical slotted, NOT DIN 933).",
+        "completionKey": null
+      },
+      {
+        "targetId": "masinski-vijak-din-7985",
+        "targetName": "Mašinski vijak sa zaobljenom glavom krstasti DIN 7985",
+        "catId": "vijcana-roba",
+        "subcat": "Mašinski vijci",
+        "standard": "DIN 7985",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-masinski-vijak",
+        "featured": false,
+        "sourceProductIds": [
+          "masinski-vijak-cilindricni-din-7985"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "masinski-vijak-za-rucke-okov-m4",
+        "targetName": "Mašinski vijak za ručke i okov M4 (serija 534)",
+        "catId": "vijcana-roba",
+        "subcat": "Mašinski vijci",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-masinski-vijak",
+        "featured": false,
+        "sourceProductIds": [
+          "masinski-vijak-534",
+          "vijak-za-rucku"
+        ],
+        "notes": "Raw codes 664..669 ('Maš.vijak534 4x20..4x40', incl. M4x22 furniture board size) + SAR-1293 ('Vijak za rucku 4x45'). Standard remains null because 534 is a commercial series code, not a DIN standard.",
+        "completionKey": null
+      },
+      {
+        "targetId": "imbus-vijak-din-912-8-8",
+        "targetName": "Imbus vijak sa cilindričnom glavom DIN 912 8,8",
+        "catId": "vijcana-roba",
+        "subcat": "Imbus vijci",
+        "standard": "DIN 912",
+        "dinDraw": "DIN 912",
+        "strength": "8,8",
+        "material": null,
+        "imgKey": "prod-imbus-vijak",
+        "featured": true,
+        "sourceProductIds": [
+          "imbus-vijak",
+          "imbus-vijak-sa-cilindricnom-glavom-din-912",
+          "masinski-vijak-cil-gl-imbus",
+          "masinski-vijak-cilin-gl-imbus"
+        ],
+        "expectedDuplicatesMerged": [
+          "M6x40: SAR-1122 -> SAR-0609",
+          "M8x35: SAR-2142 -> SAR-1223"
+        ],
+        "completionKey": "DIN_912_8_8"
+      },
+      {
+        "targetId": "imbus-vijak-din-912-12-9",
+        "targetName": "Imbus vijak sa cilindričnom glavom DIN 912 12,9",
+        "catId": "vijcana-roba",
+        "subcat": "Imbus vijci",
+        "standard": "DIN 912",
+        "dinDraw": "DIN 912",
+        "strength": "12,9",
+        "material": null,
+        "imgKey": "prod-imbus-vijak",
+        "featured": true,
+        "sourceProductIds": [
+          "imbus-vijak-sa-cilindricnom-glavom-din-912-12-9",
+          "imbus-vijak-12-9"
+        ],
+        "completionKey": "DIN_912_12_9"
+      },
+      {
+        "targetId": "imbus-vijak-din-912-a2",
+        "targetName": "Imbus vijak sa cilindričnom glavom DIN 912 A2",
+        "catId": "vijcana-roba",
+        "subcat": "Imbus vijci",
+        "standard": "DIN 912",
+        "dinDraw": "DIN 912",
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-imbus-vijak",
+        "featured": false,
+        "sourceProductIds": [
+          "imbus-vijak-a2"
+        ],
+        "completionKey": "DIN_912_A2"
+      },
+      {
+        "targetId": "imbus-vijak-din-7991-10-9",
+        "targetName": "Imbus vijak sa upuštenom glavom DIN 7991 10,9",
+        "catId": "vijcana-roba",
+        "subcat": "Imbus vijci",
+        "standard": "DIN 7991",
+        "dinDraw": "DIN 7991",
+        "strength": "10,9",
+        "material": null,
+        "imgKey": "prod-imbus-upusteni",
+        "featured": true,
+        "sourceProductIds": [
+          "imbus-vijak-sa-upustenom-glavom-din-7991",
+          "imbus-vijak-sa-upustenom-glavom-din-7991-10-9"
+        ],
+        "expectedDuplicatesMerged": [
+          "M8x50: SAR-1946 -> SAR-1160"
+        ],
+        "completionKey": "DIN_7991_10_9"
+      },
+      {
+        "targetId": "imbus-vijak-din-7991-12-9",
+        "targetName": "Imbus vijak sa upuštenom glavom DIN 7991 12,9",
+        "catId": "vijcana-roba",
+        "subcat": "Imbus vijci",
+        "standard": "DIN 7991",
+        "dinDraw": "DIN 7991",
+        "strength": "12,9",
+        "material": null,
+        "imgKey": "prod-imbus-upusteni",
+        "featured": true,
+        "sourceProductIds": [
+          "imbus-vijak-sa-upustenom-glavom-din-7991-12-9"
+        ],
+        "expectedDuplicatesMerged": [
+          "M16x60: SAR-2403 ('16x60') -> SAR-2112 ('M16x60')"
+        ],
+        "completionKey": "DIN_7991_12_9"
+      },
+      {
+        "targetId": "imbus-vijak-din-7991-a2",
+        "targetName": "Imbus vijak sa upuštenom glavom DIN 7991 A2",
+        "catId": "vijcana-roba",
+        "subcat": "Imbus vijci",
+        "standard": "DIN 7991",
+        "dinDraw": "DIN 7991",
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-imbus-upusteni",
+        "featured": false,
+        "sourceProductIds": [
+          "imbus-vijak-sa-upustenom-glavom-din-7991-a2"
+        ],
+        "completionKey": "DIN_7991_A2"
+      },
+      {
+        "targetId": "imbus-vijak-bez-glave-din-914",
+        "targetName": "Imbus vijak bez glave (crv) DIN 914",
+        "catId": "vijcana-roba",
+        "subcat": "Imbus vijci",
+        "standard": "DIN 914",
+        "dinDraw": null,
+        "strength": null,
+        "material": null,
+        "imgKey": "prod-imbus-crv",
+        "featured": false,
+        "sourceProductIds": [
+          "imbus-vijak-bez-glave-din-914"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "matica-sestostrana-din-934",
+        "targetName": "Matica šestostrana DIN 934",
+        "catId": "vijcana-roba",
+        "subcat": "Matice i navrtke",
+        "standard": "DIN 934",
+        "dinDraw": "DIN 934",
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-matica",
+        "featured": true,
+        "sourceProductIds": [
+          "matica-sestostrana",
+          "matica-sestostrana-din-934"
+        ],
+        "notes": "Preserves standard coarse M3..M30 (incl. M7) plus fine-pitch variants M10x1, M10x1,25, M12x1,5, M22x1,5, M24x2.",
+        "completionKey": "DIN_934_ZN"
+      },
+      {
+        "targetId": "matica-sestostrana-din-934-10-9",
+        "targetName": "Matica šestostrana DIN 934 10,9",
+        "catId": "vijcana-roba",
+        "subcat": "Matice i navrtke",
+        "standard": "DIN 934",
+        "dinDraw": "DIN 934",
+        "strength": "10,9",
+        "material": null,
+        "imgKey": "prod-matica",
+        "featured": false,
+        "sourceProductIds": [
+          "matica-sestostrana-10-9"
+        ],
+        "notes": "Normalize '24x1,5' -> 'M24x1,5'.",
+        "completionKey": "DIN_934_10_9"
+      },
+      {
+        "targetId": "matica-sestostrana-din-934-a2",
+        "targetName": "Matica šestostrana DIN 934 A2",
+        "catId": "vijcana-roba",
+        "subcat": "Matice i navrtke",
+        "standard": "DIN 934",
+        "dinDraw": "DIN 934",
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-matica",
+        "featured": false,
+        "sourceProductIds": [
+          "matica-sestostrana-din-934-a2",
+          "matica-sestostrana-a2",
+          "matica-inox"
+        ],
+        "completionKey": "DIN_934_A2"
+      },
+      {
+        "targetId": "matica-sestostrana-din-934-a4",
+        "targetName": "Matica šestostrana DIN 934 A4",
+        "catId": "vijcana-roba",
+        "subcat": "Matice i navrtke",
+        "standard": "DIN 934",
+        "dinDraw": "DIN 934",
+        "strength": null,
+        "material": "A4 (Prohrom)",
+        "imgKey": "prod-matica",
+        "featured": false,
+        "sourceProductIds": [],
+        "completionKey": "DIN_934_A4"
+      },
+      {
+        "targetId": "samokociva-matica-din-985",
+        "targetName": "Samokočiva matica DIN 985",
+        "catId": "vijcana-roba",
+        "subcat": "Matice i navrtke",
+        "standard": "DIN 985",
+        "dinDraw": "DIN 985",
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-matica-samokociva",
+        "featured": true,
+        "sourceProductIds": [
+          "navrtka-samokociva",
+          "samokociva-matica",
+          "samokociva-matica-din-985"
+        ],
+        "notes": "Normalize '14x1,5' -> 'M14x1,5' (keep distinct from coarse M14 SAR-0550).",
+        "completionKey": "DIN_985_ZN"
+      },
+      {
+        "targetId": "samokociva-matica-din-985-a2",
+        "targetName": "Samokočiva matica DIN 985 A2",
+        "catId": "vijcana-roba",
+        "subcat": "Matice i navrtke",
+        "standard": "DIN 985",
+        "dinDraw": "DIN 985",
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-matica-samokociva",
+        "featured": false,
+        "sourceProductIds": [],
+        "completionKey": "DIN_985_A2"
+      },
+      {
+        "targetId": "slijepa-matica-din-1587",
+        "targetName": "Slijepa (ukrasna) matica DIN 1587",
+        "catId": "vijcana-roba",
+        "subcat": "Matice i navrtke",
+        "standard": "DIN 1587",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-matica-slepa",
+        "featured": false,
+        "sourceProductIds": [
+          "slijepa-matica"
+        ],
+        "completionKey": "DIN_1587_ZN"
+      },
+      {
+        "targetId": "slijepa-matica-din-1587-a2",
+        "targetName": "Slijepa (ukrasna) matica DIN 1587 A2",
+        "catId": "vijcana-roba",
+        "subcat": "Matice i navrtke",
+        "standard": "DIN 1587",
+        "dinDraw": null,
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-matica-slepa",
+        "featured": false,
+        "sourceProductIds": [
+          "slijepa-matica-a2",
+          "matica-ukrasna-a2"
+        ],
+        "completionKey": "DIN_1587_A2"
+      },
+      {
+        "targetId": "leptir-matica-din-315",
+        "targetName": "Leptir matica DIN 315",
+        "catId": "vijcana-roba",
+        "subcat": "Matice i navrtke",
+        "standard": "DIN 315",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-matica-slepa",
+        "featured": false,
+        "sourceProductIds": [
+          "navrtka-leptir"
+        ],
+        "completionKey": "DIN_315_ZN"
+      },
+      {
+        "targetId": "leptir-matica-din-315-a2",
+        "targetName": "Leptir matica DIN 315 A2",
+        "catId": "vijcana-roba",
+        "subcat": "Matice i navrtke",
+        "standard": "DIN 315",
+        "dinDraw": null,
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-matica-slepa",
+        "featured": false,
+        "sourceProductIds": [],
+        "completionKey": "DIN_315_A2"
+      },
+      {
+        "targetId": "matica-sa-prirubnicom-din-6923",
+        "targetName": "Matica sa prirubnicom DIN 6923",
+        "catId": "vijcana-roba",
+        "subcat": "Matice i navrtke",
+        "standard": "DIN 6923",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-matica",
+        "featured": false,
+        "sourceProductIds": [
+          "matica-sa-prirubnicom-din-6923"
+        ],
+        "completionKey": "DIN_6923_ZN"
+      },
+      {
+        "targetId": "produzena-matica-din-6334",
+        "targetName": "Produžena (spojna) matica DIN 6334",
+        "catId": "vijcana-roba",
+        "subcat": "Matice i navrtke",
+        "standard": "DIN 6334",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-matica-slepa",
+        "featured": false,
+        "sourceProductIds": [
+          "produzena-matica"
+        ],
+        "completionKey": "DIN_6334_ZN"
+      },
+      {
+        "targetId": "kandzasta-unit-navrtka-din-1624",
+        "targetName": "Kandžasta (UNIT) navrtka DIN 1624",
+        "catId": "vijcana-roba",
+        "subcat": "Matice i navrtke",
+        "standard": "DIN 1624",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-matica",
+        "featured": false,
+        "sourceProductIds": [
+          "navrtka-unit"
+        ],
+        "completionKey": "DIN_1624_ZN"
+      },
+      {
+        "targetId": "niska-matica-din-439",
+        "targetName": "Niska (kontra) matica DIN 439",
+        "catId": "vijcana-roba",
+        "subcat": "Matice i navrtke",
+        "standard": "DIN 439",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-matica",
+        "featured": false,
+        "sourceProductIds": [
+          "matica-sestostrana-din-439"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "colovna-matica",
+        "targetName": "Colovna šestostrana matica 1/2\"",
+        "catId": "vijcana-roba",
+        "subcat": "Matice i navrtke",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-matica",
+        "featured": false,
+        "sourceProductIds": [
+          "colovna-matica-2"
+        ],
+        "notes": "Fixes truncated title 'Colovna matica /2' and bogus label 'M1' -> '1/2\"'.",
+        "completionKey": null
+      },
+      {
+        "targetId": "matica-lamel",
+        "targetName": "Matica sa sitnim navojem za lamel",
+        "catId": "vijcana-roba",
+        "subcat": "Matice i navrtke",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": null,
+        "imgKey": "prod-matica",
+        "featured": false,
+        "sourceProductIds": [
+          "matica-lamel"
+        ],
+        "notes": "Normalize label to 'M14x1,5'.",
+        "completionKey": null
+      },
+      {
+        "targetId": "matica-lijeva",
+        "targetName": "Šestostrana matica sa lijevim navojem",
+        "catId": "vijcana-roba",
+        "subcat": "Matice i navrtke",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": null,
+        "imgKey": "prod-matica",
+        "featured": false,
+        "sourceProductIds": [
+          "matica-lijeva"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "mesingana-matica-din-934",
+        "targetName": "Mesingana šestostrana matica DIN 934",
+        "catId": "vijcana-roba",
+        "subcat": "Matice i navrtke",
+        "standard": "DIN 934",
+        "dinDraw": "DIN 934",
+        "strength": null,
+        "material": "Mesing",
+        "imgKey": "prod-matica",
+        "featured": false,
+        "sourceProductIds": [
+          "mesingana-matica"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "podloska-ravna-din-125",
+        "targetName": "Podloška ravna DIN 125",
+        "catId": "vijcana-roba",
+        "subcat": "Podloške",
+        "standard": "DIN 125",
+        "dinDraw": "DIN 125",
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-podloska",
+        "featured": true,
+        "sourceProductIds": [
+          "podloska-ravna"
+        ],
+        "completionKey": "DIN_125_ZN"
+      },
+      {
+        "targetId": "podloska-ravna-din-125-a2",
+        "targetName": "Podloška ravna DIN 125 A2",
+        "catId": "vijcana-roba",
+        "subcat": "Podloške",
+        "standard": "DIN 125",
+        "dinDraw": "DIN 125",
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-podloska",
+        "featured": false,
+        "sourceProductIds": [
+          "podloska-ravna-din-125-a2",
+          "ravna-podloska-a2",
+          "podloska-inox"
+        ],
+        "expectedDuplicatesMerged": [
+          "M10: SAR-1228 & SAR-2521 -> SAR-1908 (explicit DIN 125 A2 M10)"
+        ],
+        "completionKey": "DIN_125_A2"
+      },
+      {
+        "targetId": "podloska-ravna-din-125-a4",
+        "targetName": "Podloška ravna DIN 125 A4",
+        "catId": "vijcana-roba",
+        "subcat": "Podloške",
+        "standard": "DIN 125",
+        "dinDraw": "DIN 125",
+        "strength": null,
+        "material": "A4 (Prohrom)",
+        "imgKey": "prod-podloska",
+        "featured": false,
+        "sourceProductIds": [],
+        "completionKey": "DIN_125_A4"
+      },
+      {
+        "targetId": "podloska-siroka-din-9021",
+        "targetName": "Podloška široka DIN 9021",
+        "catId": "vijcana-roba",
+        "subcat": "Podloške",
+        "standard": "DIN 9021",
+        "dinDraw": "DIN 9021",
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-podloska",
+        "featured": false,
+        "sourceProductIds": [
+          "podloska-siroka",
+          "siroka-podloska"
+        ],
+        "expectedDuplicatesMerged": [
+          "M5: SAR-2396 -> SAR-1251"
+        ],
+        "completionKey": "DIN_9021_ZN"
+      },
+      {
+        "targetId": "podloska-siroka-din-9021-a2",
+        "targetName": "Podloška široka DIN 9021 A2",
+        "catId": "vijcana-roba",
+        "subcat": "Podloške",
+        "standard": "DIN 9021",
+        "dinDraw": "DIN 9021",
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-podloska",
+        "featured": false,
+        "sourceProductIds": [
+          "podloska-siroka-din-9021-a2"
+        ],
+        "completionKey": "DIN_9021_A2"
+      },
+      {
+        "targetId": "opruzna-podloska-din-127",
+        "targetName": "Opružna (feder) podloška DIN 127",
+        "catId": "vijcana-roba",
+        "subcat": "Podloške",
+        "standard": "DIN 127",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-podloska-feder",
+        "featured": false,
+        "sourceProductIds": [
+          "podloska-elasticna",
+          "opruzna-feder-podloska",
+          "opruzna-feder-podloska-din-127"
+        ],
+        "completionKey": "DIN_127_ZN"
+      },
+      {
+        "targetId": "opruzna-podloska-din-127-a2",
+        "targetName": "Opružna (feder) podloška DIN 127 A2",
+        "catId": "vijcana-roba",
+        "subcat": "Podloške",
+        "standard": "DIN 127",
+        "dinDraw": null,
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-podloska-feder",
+        "featured": false,
+        "sourceProductIds": [],
+        "completionKey": "DIN_127_A2"
+      },
+      {
+        "targetId": "nazubljena-podloska-din-6798",
+        "targetName": "Nazubljena podloška DIN 6798",
+        "catId": "vijcana-roba",
+        "subcat": "Podloške",
+        "standard": "DIN 6798",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-podloska-feder",
+        "featured": false,
+        "sourceProductIds": [
+          "podloska-nazubljena",
+          "nazubljena-podloska"
+        ],
+        "completionKey": "DIN_6798_ZN"
+      },
+      {
+        "targetId": "lijepljena-epdm-podloska",
+        "targetName": "Lijepljena (EPDM) zaptivna podloška",
+        "catId": "vijcana-roba",
+        "subcat": "Podloške",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-podloska",
+        "featured": false,
+        "sourceProductIds": [
+          "lijepljena-podloska"
+        ],
+        "notes": "Keep '6,3mm' (SAR-1129) and '6,3x19' (SAR-2212) distinct via OD dimension.",
+        "completionKey": null
+      },
+      {
+        "targetId": "lijepljena-epdm-podloska-a2",
+        "targetName": "Lijepljena (EPDM) zaptivna podloška A2",
+        "catId": "vijcana-roba",
+        "subcat": "Podloške",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-podloska",
+        "featured": false,
+        "sourceProductIds": [
+          "podloska-gumica-a2"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "krovna-podloska-gumena",
+        "targetName": "Krovna gumena zaptivna podloška",
+        "catId": "vijcana-roba",
+        "subcat": "Podloške",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": null,
+        "imgKey": "prod-podloska",
+        "featured": false,
+        "sourceProductIds": [
+          "krovna-podloska-gumena"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "krovna-podloska-metalna",
+        "targetName": "Krovna metalna podloška (kapa)",
+        "catId": "vijcana-roba",
+        "subcat": "Podloške",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-podloska",
+        "featured": false,
+        "sourceProductIds": [
+          "krovna-podloska-metalna"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "zaptivna-podloska-aluminijum",
+        "targetName": "Zaptivna podloška aluminijumska DIN 7603",
+        "catId": "vijcana-roba",
+        "subcat": "Podloške",
+        "standard": "DIN 7603",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Aluminijum",
+        "imgKey": "prod-podloska",
+        "featured": false,
+        "sourceProductIds": [
+          "podloska-al"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "zaptivna-podloska-bakar",
+        "targetName": "Zaptivna podloška bakarna DIN 7603",
+        "catId": "vijcana-roba",
+        "subcat": "Podloške",
+        "standard": "DIN 7603",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Bakar",
+        "imgKey": "prod-podloska",
+        "featured": false,
+        "sourceProductIds": [
+          "podloska-ravna-bakar"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "navojna-sipka-din-975-4-8",
+        "targetName": "Navojna šipka DIN 975 4,8",
+        "catId": "vijcana-roba",
+        "subcat": "Navojne šipke",
+        "standard": "DIN 975",
+        "dinDraw": "DIN 975",
+        "strength": "4,8",
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-navojna-sipka",
+        "featured": true,
+        "sourceProductIds": [
+          "navojna-sipka",
+          "navojna-sipka-2m"
+        ],
+        "expectedDuplicatesMerged": [
+          "M12 (2 m): SAR-2207 -> SAR-1303"
+        ],
+        "notes": "1m rods labeled 'M{d} (1 m)' (l=1000.0); 2m rods labeled 'M{d} (2 m)' (l=2000.0) so 1m and 2m never collide.",
+        "completionKey": "DIN_975_4_8"
+      },
+      {
+        "targetId": "navojna-sipka-din-975-8-8",
+        "targetName": "Navojna šipka DIN 975 8,8",
+        "catId": "vijcana-roba",
+        "subcat": "Navojne šipke",
+        "standard": "DIN 975",
+        "dinDraw": "DIN 975",
+        "strength": "8,8",
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-navojna-sipka",
+        "featured": false,
+        "sourceProductIds": [
+          "navojna-sipka-8-8"
+        ],
+        "completionKey": "DIN_975_8_8"
+      },
+      {
+        "targetId": "navojna-sipka-din-975-10-9",
+        "targetName": "Navojna šipka DIN 975 10,9",
+        "catId": "vijcana-roba",
+        "subcat": "Navojne šipke",
+        "standard": "DIN 975",
+        "dinDraw": "DIN 975",
+        "strength": "10,9",
+        "material": null,
+        "imgKey": "prod-navojna-sipka",
+        "featured": false,
+        "sourceProductIds": [
+          "navojna-sipka-10-9"
+        ],
+        "completionKey": "DIN_975_10_9"
+      },
+      {
+        "targetId": "navojna-sipka-din-975-a2",
+        "targetName": "Navojna šipka DIN 975 A2",
+        "catId": "vijcana-roba",
+        "subcat": "Navojne šipke",
+        "standard": "DIN 975",
+        "dinDraw": "DIN 975",
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-navojna-sipka",
+        "featured": false,
+        "sourceProductIds": [
+          "navojna-sipka-a2",
+          "navojna-sipka-inox"
+        ],
+        "notes": "Merges SAR-1265 (M8) and SAR-1226 (M10) INOX into DIN 975 A2.",
+        "completionKey": "DIN_975_A2"
+      },
+      {
+        "targetId": "samobuseci-vijak-din-7504-k",
+        "targetName": "Samobušeći vijak za lim šestougaona glava DIN 7504 K",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za lim",
+        "standard": "DIN 7504 K",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-lim",
+        "featured": true,
+        "sourceProductIds": [
+          "samobuseci-vijak-za-lim-sestougaona-glava-din-7504-k",
+          "vijak-pt-din-7504"
+        ],
+        "notes": "Preserve SAR-1257 ('6,3x60 PT') and SAR-1258 ('6,3x70 PT') as '(PT)' heavy-profile variants alongside standard 6,3x60 / 6,3x70.",
+        "completionKey": "DIN_7504_K"
+      },
+      {
+        "targetId": "samobuseci-vijak-din-7504-k-a2",
+        "targetName": "Samobušeći vijak za lim šestougaona glava DIN 7504 K A2",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za lim",
+        "standard": "DIN 7504 K",
+        "dinDraw": null,
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-vijak-lim",
+        "featured": false,
+        "sourceProductIds": [
+          "samobuseci-vijak-za-lim-sestougaona-glava-din-7504-k-a2"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "samobuseci-krovni-farmer-vijak-ral",
+        "targetName": "Samobušeći krovni (farmer) vijak sa EPDM podloškom (RAL)",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za lim",
+        "standard": "DIN 7504 K",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-lim",
+        "featured": true,
+        "sourceProductIds": [
+          "samobuseci-vijak-braon-din-7504-k",
+          "vijak-ral3009",
+          "vijak-ral5010",
+          "vijak-ral6028",
+          "vijak-ral7024",
+          "vijak-ral8014",
+          "vijak-ral8019",
+          "vijak-ral9002",
+          "vijak-ral9005",
+          "vijak-ral9006"
+        ],
+        "notes": "Consolidates all 17 RAL/Braon roofing screw SKUs into one unified product under Vijci za lim, keeping RAL code/color in variation labels (e.g. '4,8x35 RAL 3009', '4,8x32 Braon', '4,5x35 RAL 8014').",
+        "completionKey": null
+      },
+      {
+        "targetId": "samobuseci-vijak-din-7504-m",
+        "targetName": "Samobušeći vijak za lim cilindrična glava DIN 7504 M",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za lim",
+        "standard": "DIN 7504 M",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-lim-krstasti",
+        "featured": false,
+        "sourceProductIds": [
+          "samobuseci-vijak-za-lim-cilindricna-glava-din-7504-m"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "samobuseci-vijak-din-7504-n",
+        "targetName": "Samobušeći vijak za lim sočivasta glava DIN 7504 N",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za lim",
+        "standard": "DIN 7504 N",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-lim-krstasti",
+        "featured": false,
+        "sourceProductIds": [
+          "samobuseci-vijak-za-lim-socivasta-glava-din-7504-n"
+        ],
+        "completionKey": "DIN_7504_N"
+      },
+      {
+        "targetId": "samobuseci-vijak-din-7504-n-a2",
+        "targetName": "Samobušeći vijak za lim sočivasta glava DIN 7504 N A2",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za lim",
+        "standard": "DIN 7504 N",
+        "dinDraw": null,
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-vijak-lim-krstasti",
+        "featured": false,
+        "sourceProductIds": [
+          "samobuseci-vijak-za-lim-socivasta-glava-din-7504-n-a2"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "samobuseci-vijak-din-7504-o",
+        "targetName": "Samobušeći vijak za lim upuštena glava DIN 7504 O",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za lim",
+        "standard": "DIN 7504 O",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-lim-krstasti",
+        "featured": false,
+        "sourceProductIds": [
+          "samobuseci-vijak-za-lim-upustena-glava-din-7504-o"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "samobuseci-vijak-din-7504-o-a2",
+        "targetName": "Samobušeći vijak za lim upuštena glava DIN 7504 O A2",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za lim",
+        "standard": "DIN 7504 O",
+        "dinDraw": null,
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-vijak-lim-krstasti",
+        "featured": false,
+        "sourceProductIds": [
+          "samobuseci-vijak-za-lim-upustena-glava-din-7504-o-a2"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "samobuseci-vijak-din-7504-p",
+        "targetName": "Samobušeći vijak za lim upuštena glava DIN 7504 P",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za lim",
+        "standard": "DIN 7504 P",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-lim-krstasti",
+        "featured": false,
+        "sourceProductIds": [
+          "samobuseci-vijak-za-lim-upustena-glava-din-7504-p",
+          "vijak-sam-p4",
+          "samobuseci-vijakph"
+        ],
+        "notes": "Fixes SAR-2132 ('VIJAK SAM.P4.2X16' -> 4,2x16) and merges SAR-2106 ('SAMO.VIJ.PH 4.2X25' -> 4,2x25).",
+        "completionKey": "DIN_7504_P"
+      },
+      {
+        "targetId": "vijak-za-lim-din-7981",
+        "targetName": "Vijak za lim cilindrična glava DIN 7981",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za lim",
+        "standard": "DIN 7981",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-lim-krstasti",
+        "featured": false,
+        "sourceProductIds": [
+          "vijak-za-lim-ravna-glava",
+          "vijak-za-lim-cilindricna-glava-din-7981"
+        ],
+        "notes": "Unifies 38 sizes of 'Vijak za lim R.GL.' with missing 3,5x16 (SAR-2346 DIN 7981).",
+        "completionKey": null
+      },
+      {
+        "targetId": "vijak-za-lim-din-7982",
+        "targetName": "Vijak za lim upuštena glava DIN 7982",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za lim",
+        "standard": "DIN 7982",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-lim-krstasti",
+        "featured": false,
+        "sourceProductIds": [
+          "vijak-za-lim-upustena-glava",
+          "vijak-za-lim-upust-glava",
+          "vijak-za-lim-upust-gl-din-7982",
+          "vijak-za-lim-upustena-glava-din-7982"
+        ],
+        "notes": "Zero collisions across all 39 sizes (2,9x13..6,3x70).",
+        "completionKey": null
+      },
+      {
+        "targetId": "samobuseci-vijak-siroka-glava",
+        "targetName": "Samobušeći vijak za lim sa širokom glavom",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za lim",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-lim-krstasti",
+        "featured": false,
+        "sourceProductIds": [
+          "samorezac-s-g",
+          "vijak-sam-siroka-gl",
+          "vijaksamou-siroka-glava"
+        ],
+        "notes": "Rescues SAR-2144 (4,2x40) from Specijalni vijci and merges 4,2x16 and 4,2x25.",
+        "completionKey": null
+      },
+      {
+        "targetId": "vijak-za-lim-siroka-glava",
+        "targetName": "Vijak za lim sa širokom glavom (oštri vrh)",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za lim",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-lim-krstasti",
+        "featured": false,
+        "sourceProductIds": [
+          "vijak-za-lim-s-g"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "vijak-za-gips-samobuseci",
+        "targetName": "Vijak za gips (regips) samobušeći",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za lim",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": null,
+        "imgKey": "prod-vijak-gips",
+        "featured": false,
+        "sourceProductIds": [
+          "regips-vijak-samo"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "vijak-za-ivericu",
+        "targetName": "Vijak za ivericu",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za drvo i ivericu",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-drvo",
+        "featured": true,
+        "sourceProductIds": [
+          "vijak-za-ivericu"
+        ],
+        "completionKey": "VIJAK_IVERICA_ZN"
+      },
+      {
+        "targetId": "vijak-za-ivericu-inox-a2",
+        "targetName": "Vijak za ivericu INOX A2",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za drvo i ivericu",
+        "standard": "DIN 7995",
+        "dinDraw": null,
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-vijak-drvo",
+        "featured": false,
+        "sourceProductIds": [
+          "vijak-za-ivericu-a2",
+          "tx-a2-5x50",
+          "tx-a2-5x60",
+          "vijak-tx20-din-7995-a2",
+          "vijak-za-drvo-din-7995-a2"
+        ],
+        "expectedDuplicatesMerged": [
+          "4,5x35: SAR-2584 -> SAR-1964",
+          "5x50: SAR-2428 -> SAR-1958",
+          "5x60: SAR-2429 -> SAR-1959"
+        ],
+        "completionKey": "VIJAK_IVERICA_A2"
+      },
+      {
+        "targetId": "konstrukcijski-vijak-drvo-tx-upustena",
+        "targetName": "Konstrukcijski vijak za drvo TX (upuštena glava)",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za drvo i ivericu",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-drvo",
+        "featured": true,
+        "sourceProductIds": [
+          "vijak-za-drvo-speed",
+          "speed-tx",
+          "vijak-spid",
+          "vijak-za-drvo-tx",
+          "vijak-za-drvo-tx20",
+          "vijak-za-drvo-tx40",
+          "vijak-tx20",
+          "vijak-tx40",
+          "vijak-tx-30",
+          "vijak-drvo-tx",
+          "vijak-za-ivericu-tx20",
+          "vijak-za-ivericu-tx",
+          "vijak-za-ivericutx30"
+        ],
+        "expectedDuplicatesMerged": [
+          "4x50: SAR-1963 -> SAR-1776",
+          "5x60: SAR-2566 -> SAR-1978",
+          "6x150: SAR-1770 -> SAR-1495"
+        ],
+        "notes": "Consolidates all 13 fragmented TX/Speed/Spid countersunk wood screw entries into one clean 4x45..8x300 structural Torx family (never merging into standard PZ Vijak za ivericu!).",
+        "completionKey": null
+      },
+      {
+        "targetId": "konstrukcijski-vijak-drvo-tx-tanjirasta",
+        "targetName": "Konstrukcijski vijak za drvo TX (tanjirasta glava)",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za drvo i ivericu",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-drvo",
+        "featured": false,
+        "sourceProductIds": [
+          "vijak-drvo-sa-pod",
+          "tx-s-g",
+          "vijak-drvo-s-g"
+        ],
+        "notes": "Zero collisions! Merges 6x100..6x120 ('s.g') and 8x80..8x320 ('sa pod' + 'TX S.G.') into clean washer/flange-head structural timber screw family.",
+        "completionKey": null
+      },
+      {
+        "targetId": "vijak-za-drvo-sestougaoni-din-571",
+        "targetName": "Vijak za drvo šestougaoni DIN 571",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za drvo i ivericu",
+        "standard": "DIN 571",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-drvo-571",
+        "featured": true,
+        "sourceProductIds": [
+          "vijak-za-drvo-sestougaoni-din-571"
+        ],
+        "completionKey": "DIN_571_ZN"
+      },
+      {
+        "targetId": "vijak-za-drvo-sestougaoni-din-571-a2",
+        "targetName": "Vijak za drvo šestougaoni DIN 571 A2",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za drvo i ivericu",
+        "standard": "DIN 571",
+        "dinDraw": null,
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-vijak-drvo-571",
+        "featured": false,
+        "sourceProductIds": [
+          "vijak-za-drvo-sestougaoni-din-571-a2"
+        ],
+        "completionKey": "DIN_571_A2"
+      },
+      {
+        "targetId": "salonit-vijak",
+        "targetName": "Salonit vijak",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za drvo i ivericu",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-drvo-571",
+        "featured": false,
+        "sourceProductIds": [
+          "salonit-vijak"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "salonit-vijak-a2",
+        "targetName": "Salonit vijak A2",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za drvo i ivericu",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-vijak-drvo-571",
+        "featured": false,
+        "sourceProductIds": [
+          "salonit-vijak-a2"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "konfirmat-vijak",
+        "targetName": "Konfirmat vijak",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za drvo i ivericu",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-drvo",
+        "featured": false,
+        "sourceProductIds": [
+          "konfirmat-vijak"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "turbo-vijak-za-beton-stolariju",
+        "targetName": "Turbo vijak za stolariju i beton",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za drvo i ivericu",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-drvo",
+        "featured": false,
+        "sourceProductIds": [
+          "turbo-vijak"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "vijak-za-gips-obicni",
+        "targetName": "Vijak za gips (regips)",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za drvo i ivericu",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": null,
+        "imgKey": "prod-vijak-gips",
+        "featured": false,
+        "sourceProductIds": [
+          "regips-vijak-obicni",
+          "vijak-za-gips"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "vijak-sa-okom-drvo",
+        "targetName": "Vijak sa okom za drvo",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za drvo i ivericu",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-drvo",
+        "featured": false,
+        "sourceProductIds": [
+          "vijak-oko-drvo"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "vijak-sa-okom-gips",
+        "targetName": "Vijak sa okom za gips",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za drvo i ivericu",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-gips",
+        "featured": false,
+        "sourceProductIds": [
+          "vijak-oko-gips"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "vijak-kuka-gips",
+        "targetName": "Vijak kuka za gips",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za drvo i ivericu",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-gips",
+        "featured": false,
+        "sourceProductIds": [
+          "vijak-kuka-gips"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "vijak-za-okov",
+        "targetName": "Vijak za okov i stolariju",
+        "catId": "vijcana-roba",
+        "subcat": "Vijci za drvo i ivericu",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-drvo",
+        "featured": false,
+        "sourceProductIds": [
+          "vijak-za-okov"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "torban-vijak-din-603",
+        "targetName": "Torban vijak DIN 603",
+        "catId": "vijcana-roba",
+        "subcat": "Torban i hangar vijci",
+        "standard": "DIN 603",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-torban",
+        "featured": true,
+        "sourceProductIds": [
+          "torban-vijak"
+        ],
+        "completionKey": "DIN_603_ZN"
+      },
+      {
+        "targetId": "torban-vijak-din-603-8-8",
+        "targetName": "Torban vijak DIN 603 8,8",
+        "catId": "vijcana-roba",
+        "subcat": "Torban i hangar vijci",
+        "standard": "DIN 603",
+        "dinDraw": null,
+        "strength": "8,8",
+        "material": null,
+        "imgKey": "prod-torban",
+        "featured": false,
+        "sourceProductIds": [
+          "torban-vijak-8-8",
+          "torban-vijak-din-603-8-8"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "torban-vijak-din-603-a2",
+        "targetName": "Torban vijak DIN 603 A2",
+        "catId": "vijcana-roba",
+        "subcat": "Torban i hangar vijci",
+        "standard": "DIN 603",
+        "dinDraw": null,
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-torban",
+        "featured": false,
+        "sourceProductIds": [
+          "torban-vijak-a2"
+        ],
+        "completionKey": "DIN_603_A2"
+      },
+      {
+        "targetId": "hangar-vijak-drvo-metal",
+        "targetName": "Hangar vijak (drvo–metal)",
+        "catId": "vijcana-roba",
+        "subcat": "Torban i hangar vijci",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-hangar",
+        "featured": false,
+        "sourceProductIds": [
+          "hangar-vijak-d"
+        ],
+        "notes": "Split D-M SKUs (SAR-2335, 0658, 0659, 0660, 0661, 0662, 1288, 2421, 2583, 0663, 2385) into Hangar vijak (drvo-metal); route D-D SKUs (SAR-0655, 0656, 0657) to hangar-vijak-drvo-drvo.",
+        "completionKey": null
+      },
+      {
+        "targetId": "hangar-vijak-drvo-drvo",
+        "targetName": "Hangar vijak (drvo–drvo)",
+        "catId": "vijcana-roba",
+        "subcat": "Torban i hangar vijci",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-hangar",
+        "featured": false,
+        "sourceProductIds": [],
+        "notes": "Receives D-D SKUs (SAR-0655 6x70, SAR-0656 8x80, SAR-0657 8x100) split out from hangar-vijak-d.",
+        "completionKey": null
+      },
+      {
+        "targetId": "hangar-vijak-a2",
+        "targetName": "Hangar vijak A2 (drvo–metal)",
+        "catId": "vijcana-roba",
+        "subcat": "Torban i hangar vijci",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "A2 (Prohrom)",
+        "imgKey": "prod-hangar",
+        "featured": false,
+        "sourceProductIds": [
+          "hangar-vijak-a2"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "ekofix-vijak",
+        "targetName": "Ekofix vijak za montažu stolarije",
+        "catId": "vijcana-roba",
+        "subcat": "Specijalni vijci i rascjepke",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-vijak-drvo",
+        "featured": false,
+        "sourceProductIds": [
+          "ekofix-vijak"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "elasticni-zatik-din-1481",
+        "targetName": "Elastični zatik DIN 1481",
+        "catId": "vijcana-roba",
+        "subcat": "Specijalni vijci i rascjepke",
+        "standard": "DIN 1481",
+        "dinDraw": null,
+        "strength": null,
+        "material": null,
+        "imgKey": "prod-rascjepka-ekser",
+        "featured": false,
+        "sourceProductIds": [
+          "elasticni-zatik-din-1481"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "rascjepka-celicna-din-94",
+        "targetName": "Rascjepka čelična DIN 94",
+        "catId": "vijcana-roba",
+        "subcat": "Specijalni vijci i rascjepke",
+        "standard": "DIN 94",
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-rascjepka-ekser",
+        "featured": false,
+        "sourceProductIds": [
+          "rascjepka-cel",
+          "rascjepka"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "ekser-celicni",
+        "targetName": "Ekser čelični",
+        "catId": "vijcana-roba",
+        "subcat": "Specijalni vijci i rascjepke",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": null,
+        "imgKey": "prod-rascjepka-ekser",
+        "featured": false,
+        "sourceProductIds": [
+          "ekser"
+        ],
+        "notes": "Fix 'Ø40mm' -> '40 mm' (length).",
+        "completionKey": null
+      },
+      {
+        "targetId": "ukrasni-ekser",
+        "targetName": "Ukrasni ekser",
+        "catId": "vijcana-roba",
+        "subcat": "Specijalni vijci i rascjepke",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": null,
+        "imgKey": "prod-rascjepka-ekser",
+        "featured": false,
+        "sourceProductIds": [
+          "ukrasni-ekser"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "klin-sa-poprecnim-navojem",
+        "targetName": "Klin sa poprečnim navojem (buradica) M6",
+        "catId": "vijcana-roba",
+        "subcat": "Specijalni vijci i rascjepke",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": null,
+        "imgKey": "prod-rascjepka-ekser",
+        "featured": false,
+        "sourceProductIds": [
+          "klin-sa-poprecnim-nav"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "klobna",
+        "targetName": "Klobna (spojnica za drvo)",
+        "catId": "vijcana-roba",
+        "subcat": "Specijalni vijci i rascjepke",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": null,
+        "imgKey": "prod-rascjepka-ekser",
+        "featured": false,
+        "sourceProductIds": [
+          "klobna-30mmx10mm"
+        ],
+        "notes": "Parse '30mmx10mm' as label '30x10 mm', d=30.0, l=10.0.",
+        "completionKey": null
+      },
+      {
+        "targetId": "lemes-vijak-8-8",
+        "targetName": "Lemeš vijak 8,8",
+        "catId": "vijcana-roba",
+        "subcat": "Specijalni vijci i rascjepke",
+        "standard": null,
+        "dinDraw": null,
+        "strength": "8,8",
+        "material": null,
+        "imgKey": "prod-vijak-upusteni",
+        "featured": false,
+        "sourceProductIds": [
+          "lemes-vijak-8-8"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "raonik-vijak",
+        "targetName": "Raonik vijak",
+        "catId": "vijcana-roba",
+        "subcat": "Specijalni vijci i rascjepke",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": null,
+        "imgKey": "prod-vijak-upusteni",
+        "featured": false,
+        "sourceProductIds": [
+          "raonik-vijak"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "vijak-lamel",
+        "targetName": "Vijak za lamel (sitni navoj)",
+        "catId": "vijcana-roba",
+        "subcat": "Specijalni vijci i rascjepke",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": null,
+        "imgKey": "prod-masinski-vijak",
+        "featured": false,
+        "sourceProductIds": [
+          "vijak-lamel"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "u-vijak",
+        "targetName": "U-vijak (uzengija)",
+        "catId": "vijcana-roba",
+        "subcat": "Specijalni vijci i rascjepke",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-masinski-vijak",
+        "featured": false,
+        "sourceProductIds": [
+          "u-vijak"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "vijak-za-skelu",
+        "targetName": "Vijak za skelu",
+        "catId": "vijcana-roba",
+        "subcat": "Specijalni vijci i rascjepke",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": "Zn (Pocinkovan)",
+        "imgKey": "prod-masinski-vijak",
+        "featured": false,
+        "sourceProductIds": [
+          "vijak-za-skelu",
+          "vijak-skela"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "vijak-za-poklopac-wc",
+        "targetName": "Vijak za WC poklopac",
+        "catId": "vijcana-roba",
+        "subcat": "Specijalni vijci i rascjepke",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": null,
+        "imgKey": "prod-vijak-drvo",
+        "featured": false,
+        "sourceProductIds": [
+          "vijak-za-poklopac-wc"
+        ],
+        "completionKey": null
+      },
+      {
+        "targetId": "vijak-sa-kosuljom",
+        "targetName": "Vijak sa košuljom",
+        "catId": "vijcana-roba",
+        "subcat": "Specijalni vijci i rascjepke",
+        "standard": null,
+        "dinDraw": null,
+        "strength": null,
+        "material": null,
+        "imgKey": "prod-anker",
+        "featured": false,
+        "sourceProductIds": [
+          "vijaksa-kosuljom"
+        ],
+        "completionKey": null
+      }
+    ]
+  },
+  "commercialCompletionTables": {
+    "skuPolicy": {
+      "prefix": "SAR-STD",
+      "pattern": "SAR-STD-{STD_TOKEN}-{SPEC_TOKEN}-{DIM_TOKEN}",
+      "examples": [
+        "SAR-STD-933-88-M6X60",
+        "SAR-STD-933-A4-M8X40",
+        "SAR-STD-934-ZN-M8",
+        "SAR-STD-125-A2-M16",
+        "SAR-STD-7504K-ZN-48X32",
+        "SAR-STD-IVER-A2-5X60"
+      ],
+      "rules": [
+        "NEVER overwrite, alter, or displace an existing Excel SAR-xxxx SKU.",
+        "Before emitting a SAR-STD-* variation, compute normalized (d, l, pitch, variant_tag). Skip if ANY Excel variation already exists on that target product with identical normalized (d, l, pitch, variant_tag).",
+        "Default unit for all SAR-STD-* fasteners is '1/100' (or 'kom' for 1m DIN 975 rods if matching store convention; use '1/100' consistent with existing DIN 975 Excel SKUs or 'kom' consistently—let's specify exact unit per table)."
+      ]
+    },
+    "tables": {
+      "DIN_933_8_8": {
+        "stdToken": "933",
+        "specToken": "88",
+        "unit": "1/100",
+        "labelMode": "metric_bolt",
+        "dimensionsByDiameter": {
+          "4": [10, 12, 16, 20, 25, 30],
+          "5": [10, 12, 16, 20, 25, 30, 35, 40, 50],
+          "6": [10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80],
+          "8": [16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100],
+          "10": [20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120, 140, 180, 200],
+          "12": [20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120, 150, 180, 200],
+          "14": [30, 35, 40, 50, 60, 70, 80, 90, 100, 120, 140],
+          "16": [30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120, 140, 150, 160],
+          "18": [50, 60, 70, 80, 100, 120, 150, 160],
+          "20": [45, 50, 60, 70, 80, 90, 100, 120, 150, 180, 200],
+          "24": [60, 70, 80, 90, 100, 120, 140]
+        }
+      },
+      "DIN_933_10_9": {
+        "stdToken": "933",
+        "specToken": "109",
+        "unit": "1/100",
+        "labelMode": "metric_bolt",
+        "dimensionsByDiameter": {
+          "6": [16, 20, 25, 30, 35, 40, 50],
+          "8": [16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100],
+          "10": [16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100],
+          "12": [20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120],
+          "14": [30, 40, 50, 60, 70, 80, 90, 100],
+          "16": [30, 40, 50, 60, 70, 80, 90, 100, 120, 140],
+          "18": [50, 60, 70, 80, 100, 120],
+          "20": [50, 60, 70, 80, 90, 100, 120, 150],
+          "24": [70, 80, 100, 120]
+        }
+      },
+      "DIN_933_A2": {
+        "stdToken": "933",
+        "specToken": "A2",
+        "unit": "1/100",
+        "labelMode": "metric_bolt",
+        "dimensionsByDiameter": {
+          "4": [10, 12, 16, 20, 25, 30],
+          "5": [12, 16, 20, 25, 30, 40],
+          "6": [12, 16, 20, 25, 30, 35, 40, 50, 60, 70],
+          "8": [16, 20, 25, 30, 35, 40, 50, 60, 70, 80],
+          "10": [20, 25, 30, 35, 40, 50, 60, 70, 80, 100],
+          "12": [25, 30, 35, 40, 50, 60, 70, 80, 100],
+          "16": [35, 40, 50, 60, 70, 80, 100]
+        }
+      },
+      "DIN_933_A4": {
+        "stdToken": "933",
+        "specToken": "A4",
+        "unit": "1/100",
+        "labelMode": "metric_bolt",
+        "dimensionsByDiameter": {
+          "6": [16, 20, 25, 30, 40, 50],
+          "8": [20, 25, 30, 35, 40, 50, 60, 80],
+          "10": [25, 30, 35, 40, 50, 60, 80],
+          "12": [30, 35, 40, 50, 60, 80, 100],
+          "16": [40, 50, 60, 80, 100]
+        }
+      },
+      "DIN_931_8_8": {
+        "stdToken": "931",
+        "specToken": "88",
+        "unit": "1/100",
+        "labelMode": "metric_bolt",
+        "notes": "Strictly partial-thread lengths (L > 2d + 6 mm).",
+        "dimensionsByDiameter": {
+          "6": [50, 60, 70, 80, 100, 120, 150],
+          "8": [50, 60, 70, 80, 90, 100, 120, 140, 150],
+          "10": [60, 70, 80, 90, 100, 110, 120, 130, 140, 150],
+          "12": [70, 80, 90, 100, 110, 120, 130, 140, 150, 180, 200],
+          "14": [80, 90, 100, 120, 140, 160, 250],
+          "16": [80, 90, 100, 110, 120, 140, 150, 160, 180, 200, 300],
+          "18": [100, 120, 150, 250, 300],
+          "20": [100, 110, 120, 140, 150, 160, 180, 200],
+          "22": [90, 100, 120],
+          "24": [100, 120, 130, 150, 180, 200],
+          "30": [120, 150, 200]
+        }
+      },
+      "DIN_931_10_9": {
+        "stdToken": "931",
+        "specToken": "109",
+        "unit": "1/100",
+        "labelMode": "metric_bolt",
+        "dimensionsByDiameter": {
+          "10": [50, 60, 70, 80, 90, 100, 120],
+          "12": [70, 80, 90, 100, 120, 150, 200],
+          "14": [80, 100, 120, 140],
+          "16": [80, 90, 100, 110, 120, 140, 150, 160, 180, 200],
+          "20": [100, 120, 140, 150, 180, 200],
+          "24": [120, 150, 180, 200]
+        }
+      },
+      "DIN_931_A2": {
+        "stdToken": "931",
+        "specToken": "A2",
+        "unit": "1/100",
+        "labelMode": "metric_bolt",
+        "dimensionsByDiameter": {
+          "6": [50, 60, 70, 80],
+          "8": [60, 70, 80, 90, 100, 120],
+          "10": [60, 70, 80, 90, 100, 120],
+          "12": [70, 80, 90, 100, 120, 140],
+          "16": [80, 100, 120, 150]
+        }
+      },
+      "DIN_912_8_8": {
+        "stdToken": "912",
+        "specToken": "88",
+        "unit": "1/100",
+        "labelMode": "metric_bolt",
+        "dimensionsByDiameter": {
+          "3": [8, 10, 12, 16, 20, 25, 30],
+          "4": [8, 10, 12, 16, 20, 25, 30, 35, 40],
+          "5": [6, 8, 10, 12, 16, 20, 25, 30, 35, 40, 50, 60, 70],
+          "6": [10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100],
+          "8": [16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120],
+          "10": [20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120],
+          "12": [20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120, 140],
+          "14": [40, 50, 60, 70, 80, 100],
+          "16": [40, 50, 60, 70, 80, 100, 120, 140, 150]
+        }
+      },
+      "DIN_912_12_9": {
+        "stdToken": "912",
+        "specToken": "129",
+        "unit": "1/100",
+        "labelMode": "metric_bolt",
+        "dimensionsByDiameter": {
+          "4": [10, 12, 16, 20, 25],
+          "5": [12, 16, 20, 25, 30, 40],
+          "6": [16, 20, 25, 30, 35, 40, 50, 60],
+          "8": [20, 25, 30, 35, 40, 50, 60, 70, 80],
+          "10": [25, 30, 35, 40, 50, 60, 70, 80, 100],
+          "12": [30, 35, 40, 50, 60, 70, 80, 100],
+          "16": [40, 50, 60, 80, 100, 120],
+          "18": [50, 60, 80, 100, 120]
+        }
+      },
+      "DIN_912_A2": {
+        "stdToken": "912",
+        "specToken": "A2",
+        "unit": "1/100",
+        "labelMode": "metric_bolt",
+        "dimensionsByDiameter": {
+          "4": [10, 12, 16, 20, 25, 30],
+          "5": [12, 16, 20, 25, 30, 40],
+          "6": [16, 20, 25, 30, 40, 50, 60],
+          "8": [20, 25, 30, 35, 40, 50, 60, 80],
+          "10": [25, 30, 40, 50, 60, 70, 80],
+          "12": [30, 40, 50, 60, 80]
+        }
+      },
+      "DIN_7991_10_9": {
+        "stdToken": "7991",
+        "specToken": "109",
+        "unit": "1/100",
+        "labelMode": "metric_bolt",
+        "dimensionsByDiameter": {
+          "4": [10, 12, 16, 20, 25],
+          "5": [10, 12, 16, 20, 25, 30, 40],
+          "6": [12, 16, 20, 25, 30, 35, 40, 50, 60],
+          "8": [16, 20, 25, 30, 35, 40, 50, 60, 70, 80],
+          "10": [20, 25, 30, 35, 40, 50, 60, 70, 80],
+          "12": [25, 30, 35, 40, 50, 60, 80]
+        }
+      },
+      "DIN_7991_12_9": {
+        "stdToken": "7991",
+        "specToken": "129",
+        "unit": "1/100",
+        "labelMode": "metric_bolt",
+        "dimensionsByDiameter": {
+          "5": [12, 16, 20, 25, 30],
+          "6": [16, 20, 25, 30, 40, 50],
+          "8": [20, 25, 30, 35, 40, 50, 60],
+          "10": [20, 25, 30, 35, 40, 50, 60, 80],
+          "12": [30, 40, 50, 60, 80],
+          "16": [40, 50, 60, 80]
+        }
+      },
+      "DIN_7991_A2": {
+        "stdToken": "7991",
+        "specToken": "A2",
+        "unit": "1/100",
+        "labelMode": "metric_bolt",
+        "dimensionsByDiameter": {
+          "4": [10, 12, 16, 20, 25],
+          "5": [12, 16, 20, 25, 30],
+          "6": [16, 20, 25, 30, 35, 40, 50],
+          "8": [20, 25, 30, 40, 50, 60],
+          "10": [25, 30, 40, 50, 60]
+        }
+      },
+      "DIN_965_ZN": {
+        "stdToken": "965",
+        "specToken": "ZN",
+        "unit": "1/100",
+        "labelMode": "metric_bolt",
+        "dimensionsByDiameter": {
+          "3": [8, 10, 12, 16, 20, 25],
+          "4": [8, 10, 12, 16, 20, 25, 30, 35, 40],
+          "5": [10, 12, 16, 20, 25, 30, 35, 40, 50, 60],
+          "6": [12, 16, 20, 25, 30, 35, 40, 50, 60],
+          "8": [16, 20, 25, 30, 40, 50]
+        }
+      },
+      "DIN_965_A2": {
+        "stdToken": "965",
+        "specToken": "A2",
+        "unit": "1/100",
+        "labelMode": "metric_bolt",
+        "dimensionsByDiameter": {
+          "3": [8, 10, 12, 16, 20],
+          "4": [10, 12, 16, 20, 25, 30, 40],
+          "5": [10, 12, 16, 20, 25, 30, 40, 50],
+          "6": [12, 16, 20, 25, 30, 40, 50]
+        }
+      },
+      "DIN_934_ZN": {
+        "stdToken": "934",
+        "specToken": "ZN",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 20, 22, 24, 27, 30]
+      },
+      "DIN_934_10_9": {
+        "stdToken": "934",
+        "specToken": "109",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 27, 30]
+      },
+      "DIN_934_A2": {
+        "stdToken": "934",
+        "specToken": "A2",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 24]
+      },
+      "DIN_934_A4": {
+        "stdToken": "934",
+        "specToken": "A4",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [5, 6, 8, 10, 12, 16, 20]
+      },
+      "DIN_985_ZN": {
+        "stdToken": "985",
+        "specToken": "ZN",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24]
+      },
+      "DIN_985_A2": {
+        "stdToken": "985",
+        "specToken": "A2",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [4, 5, 6, 8, 10, 12, 14, 16, 20]
+      },
+      "DIN_1587_ZN": {
+        "stdToken": "1587",
+        "specToken": "ZN",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [4, 5, 6, 8, 10, 12, 14, 16, 20]
+      },
+      "DIN_1587_A2": {
+        "stdToken": "1587",
+        "specToken": "A2",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [4, 5, 6, 8, 10, 12, 16]
+      },
+      "DIN_315_ZN": {
+        "stdToken": "315",
+        "specToken": "ZN",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [4, 5, 6, 8, 10, 12]
+      },
+      "DIN_315_A2": {
+        "stdToken": "315",
+        "specToken": "A2",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [4, 5, 6, 8, 10, 12]
+      },
+      "DIN_6923_ZN": {
+        "stdToken": "6923",
+        "specToken": "ZN",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [4, 5, 6, 8, 10, 12, 14, 16]
+      },
+      "DIN_6334_ZN": {
+        "stdToken": "6334",
+        "specToken": "ZN",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [5, 6, 8, 10, 12, 14, 16, 18, 20]
+      },
+      "DIN_1624_ZN": {
+        "stdToken": "1624",
+        "specToken": "ZN",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [4, 5, 6, 8, 10, 12]
+      },
+      "DIN_125_ZN": {
+        "stdToken": "125",
+        "specToken": "ZN",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 27, 30]
+      },
+      "DIN_125_A2": {
+        "stdToken": "125",
+        "specToken": "A2",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 24]
+      },
+      "DIN_125_A4": {
+        "stdToken": "125",
+        "specToken": "A4",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [5, 6, 8, 10, 12, 16, 20]
+      },
+      "DIN_127_ZN": {
+        "stdToken": "127",
+        "specToken": "ZN",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 27, 30]
+      },
+      "DIN_127_A2": {
+        "stdToken": "127",
+        "specToken": "A2",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [4, 5, 6, 8, 10, 12, 16, 20]
+      },
+      "DIN_9021_ZN": {
+        "stdToken": "9021",
+        "specToken": "ZN",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 24]
+      },
+      "DIN_9021_A2": {
+        "stdToken": "9021",
+        "specToken": "A2",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [5, 6, 8, 10, 12, 16, 20]
+      },
+      "DIN_6798_ZN": {
+        "stdToken": "6798",
+        "specToken": "ZN",
+        "unit": "1/100",
+        "labelMode": "metric_single",
+        "diameters": [3, 4, 5, 6, 8, 10, 12, 14, 16, 20]
+      },
+      "DIN_975_4_8": {
+        "stdToken": "975",
+        "specToken": "48",
+        "unit": "kom",
+        "labelMode": "threaded_rod_1m",
+        "lengthMm": 1000,
+        "diameters": [4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 27, 30]
+      },
+      "DIN_975_8_8": {
+        "stdToken": "975",
+        "specToken": "88",
+        "unit": "kom",
+        "labelMode": "threaded_rod_1m",
+        "lengthMm": 1000,
+        "diameters": [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 27, 30]
+      },
+      "DIN_975_10_9": {
+        "stdToken": "975",
+        "specToken": "109",
+        "unit": "kom",
+        "labelMode": "threaded_rod_1m",
+        "lengthMm": 1000,
+        "diameters": [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 27, 30]
+      },
+      "DIN_975_A2": {
+        "stdToken": "975",
+        "specToken": "A2",
+        "unit": "kom",
+        "labelMode": "threaded_rod_1m",
+        "lengthMm": 1000,
+        "diameters": [4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 24]
+      },
+      "DIN_571_ZN": {
+        "stdToken": "571",
+        "specToken": "ZN",
+        "unit": "1/100",
+        "labelMode": "plain_2d",
+        "dimensionsByDiameter": {
+          "6": [40, 50, 60, 70, 80, 90, 100, 110, 120, 140, 150],
+          "8": [40, 50, 60, 70, 80, 90, 100, 120, 140, 150, 160, 180, 200, 220],
+          "10": [60, 70, 80, 90, 100, 120, 140, 150, 160, 180, 200, 240, 300],
+          "12": [80, 100, 120, 150, 180, 200]
+        }
+      },
+      "DIN_571_A2": {
+        "stdToken": "571",
+        "specToken": "A2",
+        "unit": "1/100",
+        "labelMode": "plain_2d",
+        "dimensionsByDiameter": {
+          "6": [40, 50, 60, 80],
+          "8": [50, 60, 70, 80, 100, 120],
+          "10": [80, 100, 120]
+        }
+      },
+      "DIN_603_ZN": {
+        "stdToken": "603",
+        "specToken": "ZN",
+        "unit": "1/100",
+        "labelMode": "metric_bolt",
+        "dimensionsByDiameter": {
+          "5": [20, 25, 30, 40, 50],
+          "6": [20, 25, 30, 35, 40, 45, 50, 55, 60, 70, 80, 90, 100, 120, 150],
+          "8": [20, 25, 30, 35, 40, 50, 60, 70, 80, 90, 100, 120, 140, 150],
+          "10": [25, 30, 35, 40, 50, 60, 70, 80, 90, 100, 120, 150, 200],
+          "12": [40, 50, 60, 70, 80, 100, 120, 150, 200]
+        }
+      },
+      "DIN_603_A2": {
+        "stdToken": "603",
+        "specToken": "A2",
+        "unit": "1/100",
+        "labelMode": "metric_bolt",
+        "dimensionsByDiameter": {
+          "6": [25, 30, 40, 50, 60, 80],
+          "8": [30, 40, 50, 60, 80, 100],
+          "10": [40, 50, 60, 80, 100]
+        }
+      },
+      "DIN_7504_K": {
+        "stdToken": "7504K",
+        "specToken": "ZN",
+        "unit": "1/100",
+        "labelMode": "plain_2d",
+        "dimensionsByDiameter": {
+          "3.9": [13, 16, 19, 22],
+          "4.2": [13, 16, 19, 22, 25, 32],
+          "4.8": [16, 19, 25, 32, 38, 50, 60, 80],
+          "5.5": [19, 25, 32, 38, 45, 50, 60, 70],
+          "6.3": [19, 22, 25, 32, 35, 38, 50, 60, 70, 80, 100, 110, 120, 140, 150, 180, 220, 250]
+        }
+      },
+      "DIN_7504_N": {
+        "stdToken": "7504N",
+        "specToken": "ZN",
+        "unit": "1/100",
+        "labelMode": "plain_2d",
+        "dimensionsByDiameter": {
+          "3.5": [9.5, 13, 16, 19],
+          "3.9": [13, 16, 19, 22, 25, 32],
+          "4.2": [13, 16, 19, 22, 25, 32, 38, 50],
+          "4.8": [16, 19, 25, 32, 38]
+        }
+      },
+      "DIN_7504_P": {
+        "stdToken": "7504P",
+        "specToken": "ZN",
+        "unit": "1/100",
+        "labelMode": "plain_2d",
+        "dimensionsByDiameter": {
+          "3.9": [13, 16, 19, 25, 32],
+          "4.2": [16, 19, 25, 32, 38],
+          "4.8": [19, 25, 32, 35, 38, 45, 50, 60, 70],
+          "5.5": [19, 25, 32, 38, 50, 60]
+        }
+      },
+      "VIJAK_IVERICA_ZN": {
+        "stdToken": "IVER",
+        "specToken": "ZN",
+        "unit": "1/100",
+        "labelMode": "plain_2d",
+        "dimensionsByDiameter": {
+          "3": [12, 16, 18, 20, 25, 30, 35, 40],
+          "3.5": [15, 16, 17, 18, 20, 25, 30, 35, 40, 45, 50],
+          "4": [16, 17, 18, 20, 25, 30, 35, 40, 45, 50, 60, 70],
+          "4.5": [25, 30, 35, 40, 45, 50, 60, 70],
+          "5": [25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120],
+          "6": [30, 40, 50, 60, 70, 80, 90, 100, 120, 140, 150, 160, 180, 200]
+        }
+      },
+      "VIJAK_IVERICA_A2": {
+        "stdToken": "IVER",
+        "specToken": "A2",
+        "unit": "1/100",
+        "labelMode": "plain_2d",
+        "dimensionsByDiameter": {
+          "3.5": [20, 25, 30, 35, 40],
+          "4": [25, 30, 35, 40, 45, 50, 60],
+          "4.5": [25, 35, 40, 45, 50, 60],
+          "5": [40, 45, 50, 60, 70, 80],
+          "6": [50, 60, 70, 80, 100, 120]
+        }
+      }
+    }
+  },
+  "shortDescriptionRules": {
+    "principles": [
+      "NEVER repeat the product name, subcategory name, or 'Dostupno u X dimenzija'.",
+      "Keep every shortDesc to 1 concise, informative Serbian sentence (natural Bijeljina store tone, 10-22 words).",
+      "Describe the physical head/thread/drive geometry and practical application or mounting pairing.",
+      "Append material/strength context ONLY when it communicates a distinct functional property (e.g. A2/A4 corrosion resistance, 10,9/12,9 high tensile load), not by repeating badge text verbatim."
+    ],
+    "byStandardOrFamily": {
+      "DIN 933": "Šestougaona glava sa punim navojem do glave — za spajanje metalnih profila i konstrukcija uz navrtku i podlošku.",
+      "DIN 931": "Šestougaona glava sa delimičnim navojem i glatkim stablom — za nosive mašinske i čelične spojeve većih dužina.",
+      "DIN 960": "Šestougaona glava sa sitnim navojem i glatkim stablom — za vibracione i precizne spojeve gdje se traži finije dotezanje.",
+      "DIN 961": "Šestougaona glava sa sitnim punim navojem — za finu mehaniku, vozila i poljoprivredne sklopove izložene vibracijama.",
+      "DIN 912": "Cilindrična glava sa unutrašnjim šestougaonim (imbus) prihvatom — za kompaktne mašinske sklopove i velike sile pritezanja.",
+      "DIN 7991": "Upuštena glava pod 90° sa imbus prihvatom — leži u ravni sa površinom lima ili mašinskog dijela bez isturene glave.",
+      "DIN 914": "Navojni vijak bez glave sa imbus prihvatom i šiljastim vrhom (crv) — za osiguranje remenica, zupčanika i prstenova na osovini.",
+      "DIN 965": "Upuštena konusna glava sa krstastim (PH) prihvatom — za čisto ravnanje sa površinom u limu, elektro-opremi i bravariji.",
+      "DIN 963": "Upuštena ravna glava sa klasičnim ravnim prorezom — za montažu okova, pločica i elektro elemenata u ravni podloge.",
+      "DIN 84": "Cilindrična glava sa ravnim prorezom i punim metričkim navojem — za lakše mašinske, elektro i stolarske spojeve.",
+      "DIN 7985": "Zaobljena cilindrična glava sa krstastim (PH) prihvatom — za uredno pričvršćivanje limova, šarki i elektro-ormana.",
+      "DIN 934": "Standardna šestostrana navrtka sa metričkim navojem — osnovni spojni element za vijke i navojne šipke uz odgovarajuću podlošku.",
+      "DIN 985": "Šestostrana samokočiva matica sa najlonskim umetkom — sprečava samoodvrtanje spoja usljed vibracija i opterećenja.",
+      "DIN 1587": "Zatvorena kupolasta (slijepa) matica — štiti kraj navoja od oštećenja i korozije te daje uredan završetak vidljivim spojevima.",
+      "DIN 315": "Matica sa dva krilca za brzo ručno pritezanje i otpuštanje bez upotrebe ključa.",
+      "DIN 6923": "Šestostrana matica sa integrisanom nazubljenom prirubnicom — raspoređuje pritisak bez zasebne podloške i sprečava popuštanje.",
+      "DIN 6334": "Produžena šestostrana spojna matica — za čvrsto nastavljanje dvije navojne šipke ili produžavanje metričkih vijaka.",
+      "DIN 1624": "Četvorokandžasta navrtka za utiskivanje u drvo i ivericu — formira trajan čelični metrički navoj u namještaju i konstrukcijama.",
+      "DIN 439": "Niska šestostrana kontra-matica — za osiguranje glavne matice od popuštanja ili ugradnju u uskom prostoru.",
+      "DIN 125": "Standardna ravna podloška — povećava nalegajuću površinu ispod glave vijka ili matice i štiti podlogu pri pritezanju.",
+      "DIN 9021": "Široka podloška spoljnog prečnika oko 3d — za drvo, plastiku, tanke limove i proširene otvore radi ravnomjernijeg prenosa sile.",
+      "DIN 127": "Elastična rasječena (feder) podloška — održava prednaprezanje spoja i ublažava popuštanje usljed vibracija.",
+      "DIN 6798": "Nazubljena sigurnosna podloška — zubima se urezuje u podlogu i obezbjeđuje pouzdano zaključavanje i električni kontakt.",
+      "DIN 7603": "Meka metalna zaptivna podloška — za pouzdano dihtovanje hidrauličnih, pneumatskih i uljnih spojeva pod pritiskom.",
+      "DIN 975": "Čelična šipka sa punim metričkim navojem duž cijele dužine — za vješanje instalacija, sidrenje i krojenje na željenu mjeru.",
+      "DIN 571": "Snažni vijak za drvo sa šestougaonom glavom (tirfon) — za grede, krovne konstrukcije i teške tiplove u zidu.",
+      "DIN 603": "Polukružna glava sa kvadratnim vratom ispod glave — sprečava okretanje pri zatezanju matice u drvenim i metalnim spojevima.",
+      "DIN 7504 K": "Šestougaona glava sa bušećim vrhom — direktno buši i urezuje navoj u čelične profile bez prethodnog bušenja rupe.",
+      "DIN 7504 M": "Cilindrična glava sa bušećim vrhom i krstastim prihvatom — za brzo spajanje limova i profila u jednoj operaciji.",
+      "DIN 7504 N": "Sočivasta glava sa bušećim vrhom i krstastim prihvatom — za estetsko pričvršćivanje tanjih limova i opšiva.",
+      "DIN 7504 O": "Upuštena sočivasta glava sa bušećim vrhom — za poravnatu montažu profila bez dodatnog upuštanja rupe.",
+      "DIN 7504 P": "Upuštena ravna glava sa bušećim vrhom i krstastim prihvatom — za ugradnju u ravni sa površinom metala ili PVC profila.",
+      "DIN 7981": "Oštri lim-vijak sa cilindričnom glavom — za spajanje tankih limova i plastike u prethodno izbušen otvor.",
+      "DIN 7982": "Oštri lim-vijak sa upuštenom glavom — za ravno nalijeganje u tanjem limu, aluminijskim lajsnama i profilima.",
+      "DIN 7995": "Vijak za drvo i ivericu sa upuštenom glavom — otporan na vlagu i spoljne uslove za terase, ograde i fasade.",
+      "DIN 1481": "Opružni šuplji čelični zatik sa prorezom — za čvrsto pozicioniranje i spajanje osovina, poluga i zglobova.",
+      "DIN 94": "Čelična dvokraka rascjepka — za pouzdano mehaničko osiguranje svornjaka, osovina i krunastih matica od ispadanja."
+    },
+    "byTargetIdOverride": {
+      "masinski-vijak-za-rucke-okov-m4": "Metrički vijak M4 prilagođenih dužina za montažu ručkica namještaja, brava i sitnog okova.",
+      "samobuseci-krovni-farmer-vijak-ral": "Krovni farmer vijak u RAL boji sa čeličnom i EPDM gumiranom podloškom za vodonepropusnu montažu krovnog lima.",
+      "samobuseci-vijak-siroka-glava": "Samobušeći vijak sa širokom pljosnatom glavom — čvrsto hvata tanke limove i PVC profile bez provaljivanja.",
+      "vijak-za-lim-siroka-glava": "Lim-vijak oštrog vrha sa širokom pljosnatom glavom — za pričvršćivanje tankih limova, lajsni i plastike.",
+      "vijak-za-gips-samobuseci": "Fosfiran samobušeći vijak sa trubastom glavom — probija metalne CD/UD profile debljine do 2 mm pri montaži knaufa.",
+      "vijak-za-ivericu": "Upuštena glava sa krstastim (PZ) prihvatom i dubokim navojem — za ivericu, medijapan, drvo i najlonske tiplove.",
+      "vijak-za-ivericu-inox-a2": "Prohromski vijak za drvo i ivericu otporan na koroziju — idealan za spoljne drvene obloge, terase i vlažne prostore.",
+      "konstrukcijski-vijak-drvo-tx-upustena": "Konstrukcijski vijak sa Torx (TX) prihvatom, reznim vrhom i frezom — za grede i drvene konstrukcije bez pucanja drveta.",
+      "konstrukcijski-vijak-drvo-tx-tanjirasta": "Konstrukcijski vijak sa širokom tanjirastom glavom i Torx (TX) prihvatom — postiže veliku silu stezanja krovnih greda i rogova.",
+      "salonit-vijak": "Dugački vijak za valovite krovne ploče i drvene rogove, koristi se u paru sa krovnom gumenom i metalnom kapom.",
+      "salonit-vijak-a2": "Prohromski vijak za krovne i fasadne obloge — dugotrajna antikorozivna zaštita na spoljnim vremenskim uslovima.",
+      "konfirmat-vijak": "Specijalni namještajni vijak sa širokim navojem i imbus glavom — za čvrste pravougaone spojeve iverice i korpusa.",
+      "turbo-vijak-za-beton-stolariju": "Samonarezujući vijak za direktnu montažu PVC/ALU štokova u beton i ciglu bez upotrebe tipla.",
+      "vijak-za-gips-obicni": "Fosfiran vijak sa trubastom glavom i grubim navojem — za pričvršćivanje gips-kartonskih ploča na drvene i tanke limene konstrukcije.",
+      "vijak-sa-okom-drvo": "Zatvoreno oko sa drvenim navojem — za kačenje sajli, lanaca, skela i opreme u drvo ili tipl.",
+      "vijak-sa-okom-gips": "Zatvoreno oko za ugradnju u gipsane i spuštene plafone uz odgovarajući tipl.",
+      "vijak-kuka-gips": "Otvorena L/C kuka za montažu rasvjete i nosača u plafone i zidove.",
+      "vijak-za-okov": "Vijak za pričvršćivanje okova, brava i šarki na stolariju i namještaj.",
+      "hangar-vijak-drvo-metal": "Dvostrani vijak sa drvenim navojem na jednoj i metričkim navojem na drugoj strani — za obujmice cijevi, rukohvate i nogice.",
+      "hangar-vijak-drvo-drvo": "Dvostrani vijak sa drvenim navojem na oba kraja — za nevidljivo spajanje dva drvena elementa.",
+      "hangar-vijak-a2": "Prohromski dvostrani vijak (drvo–metal) za spoljne ograde, sanitarne i instalacione nosače.",
+      "colovna-matica": "Šestostrana matica sa colovnim (inčnim) navojem 1/2\" za mašine, traktorske sklopove i specijalnu opremu.",
+      "matica-lamel": "Matica sa sitnim navojem M14x1,5 za lamelne i poljoprivredne sklopove.",
+      "matica-lijeva": "Šestostrana matica sa lijevim navojem M24x2 — za rotirajuće osovine i sklopove gdje desni navoj ne smije popustiti.",
+      "lijepljena-epdm-podloska": "Pocinkovana čelična podloška vulkanizovana sa EPDM gumom — obezbjeđuje vodonepropusno zaptivanje na krovnim i fasadnim vijcima.",
+      "lijepljena-epdm-podloska-a2": "Prohromska podloška sa EPDM gumom za dugotrajno vodonepropusno zaptivanje na prohromskim krovnim i fasadnim vijcima.",
+      "krovna-podloska-gumena": "Elastična gumena podloška za zaptivanje rupa ispod valovitih salonit i krovnih ploča.",
+      "krovna-podloska-metalna": "Oblikovana metalna kapa koja štiti gumenu podlošku i ravnomjerno pritiska salonit ili krovni lim.",
+      "ekofix-vijak": "Čelični okvirni vijak prečnika 10 mm za montažu teške stolarije i nosača direktno u beton i zid.",
+      "ekser-celicni": "Čelični građevinski ekser za drvene konstrukcije, oplate i stolarske radove.",
+      "ukrasni-ekser": "Dekorativni ekser sa zaobljenom glavom za tapetarske i ukrasne drvene radove.",
+      "klin-sa-poprecnim-navojem": "Valjkasta čelična matica sa poprečnim navojem M6 — za čvrsto ugaono spajanje masivnog drveta i kreveta.",
+      "klobna": "Čelična klamfa (klobna) 30x10 mm za brzo i čvrsto spajanje krovnih greda, oplata i tesarskih elemenata.",
+      "lemes-vijak-8-8": "Vijak visoke čvrstoće sa upuštenom glavom i blokadom okretanja za plugove, lemeše i poljoprivredne mašine.",
+      "raonik-vijak": "Specijalni upušteni vijak za pričvršćivanje raonika i radnih tijela na poljoprivrednu mehanizaciju.",
+      "vijak-lamel": "Specijalni vijak sa sitnim navojem M14x1,5x50 za poljoprivredne i lamelne mašinske sklopove.",
+      "u-vijak": "Savijeni U-vijak (uzengija) sa metričkim navojem na oba kraka — za obuhvatanje cijevi, profila i nosača.",
+      "vijak-za-skelu": "Specijalni čelični vijak za pritezanje i osiguranje cijevnih i fasadnih skela.",
+      "vijak-za-poklopac-wc": "Montažni vijak sa podloškom i maticom za fiksiranje WC daske na keramičku šolju.",
+      "vijak-sa-kosuljom": "Vijak sa zaštitnom košuljicom 4x38 za pouzdano učvršćivanje u šuplje i pune zidne materijale."
+    },
+    "materialSuffixNotes": {
+      "A2 (Prohrom)": "Prohromska izrada (A2) otporna na vlagu i koroziju.",
+      "A4 (Prohrom)": "Kiselo-otporni prohrom (A4) za agresivnu i primorsku sredinu.",
+      "10,9": "Povišena klasa čvrstoće 10,9 za opterećene čelične sklopove.",
+      "12,9": "Maksimalna klasa čvrstoće 12,9 za visoko opterećene mašinske spojeve.",
+      "Mesing": "Mesingana izrada otporna na koroziju i pogodna za elektro i vodovodne spojeve."
+    },
+    "nonVijcanaFallbackRules": {
+      "rule": "Never construct '{prod_name} — {subcat}. Dostupno u X dimenzija.' Instead use concise functional descriptions keyed by subcategory or keyword (e.g. ankeri -> 'Ekspanzioni anker za teška pričvršćivanja u puni beton.'; burgije -> 'Precizno svrdlo za čisto bušenje bez pregrijavanja.'; ključevi -> 'Kovani radionički ključ od legiranog čelika za pouzdan prenos momenta.') and strip any redundant parent-name echo."
+    }
+  },
+  "precisionCrossSellMatrix": {
+    "description": "Exact pairing by fastener standard, material/strength tier, diameter band, and matching drive tool. Max 3 crossSells per product, strictly omitting self and missing IDs.",
+    "diameterBandEvaluation": "Compute median diameter (median_d) across product variations; evaluate byDiameterBand against median_d so small-diameter families (median_d <= 6) get 6-22mm combination wrenches, medium (8..16) get 1/2\" hex sockets, and heavy (>=18) get 8-32mm heavy wrench sets.",
+    "rules": [
+      {
+        "match": { "standards": ["DIN 933", "DIN 931"], "materials": [null, "Zn (Pocinkovan)"], "strengths": [null, "5,8", "8,8"] },
+        "pairWith": [
+          "matica-sestostrana-din-934",
+          "podloska-ravna-din-125",
+          {
+            "byDiameterBand": [
+              { "maxD": 6, "targetId": "komb-kljucevi-o-v" },
+              { "minD": 8, "maxD": 16, "targetId": "gedora-kratka-6k-1-2" },
+              { "minD": 18, "targetId": "kompl-kljuceva-1-2" }
+            ],
+            "fallback": "gedora-kratka-6k-1-2"
+          }
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 933", "DIN 931"], "strengths": ["10,9"] },
+        "pairWith": [
+          "matica-sestostrana-din-934-10-9",
+          "opruzna-podloska-din-127",
+          "gedora-kratka-6k-1-2"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 960", "DIN 961"] },
+        "pairWith": [
+          "matica-sestostrana-din-934-10-9",
+          "opruzna-podloska-din-127",
+          "lepak-za-navoj-plavi"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 933", "DIN 931"], "materials": ["A2 (Prohrom)"] },
+        "pairWith": [
+          "matica-sestostrana-din-934-a2",
+          "podloska-ravna-din-125-a2",
+          "samokociva-matica-din-985-a2"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 933"], "materials": ["A4 (Prohrom)"] },
+        "pairWith": [
+          "matica-sestostrana-din-934-a4",
+          "podloska-ravna-din-125-a4",
+          "komb-kljucevi-o-v"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 912"], "strengths": ["8,8", null] },
+        "pairWith": [
+          "set-imbus-kljuceva",
+          "matica-sestostrana-din-934",
+          "opruzna-podloska-din-127"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 912"], "strengths": ["12,9"] },
+        "pairWith": [
+          "set-imbus-kljuceva",
+          "matica-sestostrana-din-934-10-9",
+          "lepak-za-navoj-plavi"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 912"], "materials": ["A2 (Prohrom)"] },
+        "pairWith": [
+          "set-imbus-kljuceva",
+          "matica-sestostrana-din-934-a2",
+          "podloska-ravna-din-125-a2"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 7991"], "strengths": ["10,9", "12,9"] },
+        "pairWith": [
+          "set-imbus-kljuceva",
+          "upustac-senker",
+          "matica-sestostrana-din-934-10-9"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 7991"], "materials": ["A2 (Prohrom)"] },
+        "pairWith": [
+          "set-imbus-kljuceva",
+          "matica-sestostrana-din-934-a2",
+          "upustac-senker"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 914"] },
+        "pairWith": [
+          "set-imbus-kljuceva",
+          "lepak-za-navoj-plavi",
+          "ureznica"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 965", "DIN 7985"], "materials": [null, "Zn (Pocinkovan)"] },
+        "pairWith": [
+          "matica-sestostrana-din-934",
+          "podloska-ravna-din-125",
+          "odvijac-pz2"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 965"], "materials": ["A2 (Prohrom)"] },
+        "pairWith": [
+          "matica-sestostrana-din-934-a2",
+          "podloska-ravna-din-125-a2",
+          "odvijac-ph2"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 963", "DIN 84"] },
+        "pairWith": [
+          "matica-sestostrana-din-934",
+          "podloska-ravna-din-125",
+          "odvijac-ravni"
+        ]
+      },
+      {
+        "match": { "targetIds": ["masinski-vijak-za-rucke-okov-m4"] },
+        "pairWith": [
+          "odvijac-pz2",
+          "podloska-ravna-din-125",
+          "matica-sestostrana-din-934"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 934", "DIN 985", "DIN 1587", "DIN 315", "DIN 6923", "DIN 439"], "materials": [null, "Zn (Pocinkovan)"], "strengths": [null] },
+        "pairWith": [
+          "masinski-vijak-din-933-8-8",
+          "podloska-ravna-din-125",
+          "navojna-sipka-din-975-4-8"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 934"], "strengths": ["10,9"] },
+        "pairWith": [
+          "masinski-vijak-din-933-10-9",
+          "navojna-sipka-din-975-10-9",
+          "opruzna-podloska-din-127"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 934", "DIN 985", "DIN 1587", "DIN 315"], "materials": ["A2 (Prohrom)"] },
+        "pairWith": [
+          "masinski-vijak-din-933-a2",
+          "podloska-ravna-din-125-a2",
+          "navojna-sipka-din-975-a2"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 934"], "materials": ["A4 (Prohrom)"] },
+        "pairWith": [
+          "masinski-vijak-din-933-a4",
+          "podloska-ravna-din-125-a4",
+          "navojna-sipka-din-975-a2"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 6334"] },
+        "pairWith": [
+          "navojna-sipka-din-975-4-8",
+          "matica-sestostrana-din-934",
+          "podloska-ravna-din-125"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 1624"] },
+        "pairWith": [
+          "masinski-vijak-din-933-8-8",
+          "imbus-vijak-din-912-8-8",
+          "burgija-za-drvo"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 125", "DIN 127", "DIN 6798"], "materials": [null, "Zn (Pocinkovan)"] },
+        "pairWith": [
+          "masinski-vijak-din-933-8-8",
+          "matica-sestostrana-din-934",
+          "navojna-sipka-din-975-4-8"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 9021"], "materials": [null, "Zn (Pocinkovan)"] },
+        "pairWith": [
+          "torban-vijak-din-603",
+          "vijak-za-drvo-sestougaoni-din-571",
+          "navojna-sipka-din-975-4-8"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 125", "DIN 127", "DIN 9021"], "materials": ["A2 (Prohrom)"] },
+        "pairWith": [
+          "masinski-vijak-din-933-a2",
+          "matica-sestostrana-din-934-a2",
+          "navojna-sipka-din-975-a2"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 125"], "materials": ["A4 (Prohrom)"] },
+        "pairWith": [
+          "masinski-vijak-din-933-a4",
+          "matica-sestostrana-din-934-a4"
+        ]
+      },
+      {
+        "match": { "targetIds": ["lijepljena-epdm-podloska", "krovna-podloska-gumena", "krovna-podloska-metalna"] },
+        "pairWith": [
+          "samobuseci-vijak-din-7504-k",
+          "samobuseci-krovni-farmer-vijak-ral",
+          "salonit-vijak"
+        ]
+      },
+      {
+        "match": { "targetIds": ["lijepljena-epdm-podloska-a2"] },
+        "pairWith": [
+          "samobuseci-vijak-din-7504-k-a2",
+          "salonit-vijak-a2"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 975"], "strengths": ["4,8", "8,8"] },
+        "pairWith": [
+          "matica-sestostrana-din-934",
+          "produzena-matica-din-6334",
+          "podloska-siroka-din-9021"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 975"], "strengths": ["10,9"] },
+        "pairWith": [
+          "matica-sestostrana-din-934-10-9",
+          "produzena-matica-din-6334",
+          "fis-p300t-inekcioni-malter"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 975"], "materials": ["A2 (Prohrom)"] },
+        "pairWith": [
+          "matica-sestostrana-din-934-a2",
+          "podloska-ravna-din-125-a2",
+          "fis-p300t-inekcioni-malter"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 7504 K"], "materials": [null, "Zn (Pocinkovan)"] },
+        "pairWith": [
+          "magnetni-nastavak",
+          "lijepljena-epdm-podloska",
+          "set-bitova-box"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 7504 K"], "materials": ["A2 (Prohrom)"] },
+        "pairWith": [
+          "magnetni-nastavak",
+          "lijepljena-epdm-podloska-a2"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 7504 M", "DIN 7504 N", "DIN 7504 O", "DIN 7504 P"] },
+        "pairWith": [
+          "set-bitova-box",
+          "drzac-bitova",
+          "odvijac-ph2"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 7981", "DIN 7982"] },
+        "pairWith": [
+          "burgija-hss-co",
+          "set-bitova-box",
+          "odvijac-ph2"
+        ]
+      },
+      {
+        "match": { "targetIds": ["vijak-za-gips-samobuseci", "vijak-za-gips-obicni"] },
+        "pairWith": [
+          "ph2-bit-rigips",
+          "drzac-bita-za-rigips",
+          "tipl-puz-metalni"
+        ]
+      },
+      {
+        "match": { "targetIds": ["vijak-za-ivericu"] },
+        "pairWith": [
+          "fischer-plus",
+          "odvijac-pz2",
+          "burgija-za-drvo"
+        ]
+      },
+      {
+        "match": { "targetIds": ["vijak-za-ivericu-inox-a2"] },
+        "pairWith": [
+          "fischer-plus",
+          "set-kljuceva-torx",
+          "burgija-za-drvo"
+        ]
+      },
+      {
+        "match": { "targetIds": ["konstrukcijski-vijak-drvo-tx-upustena", "konstrukcijski-vijak-drvo-tx-tanjirasta"] },
+        "pairWith": [
+          "set-tx-t9-t50",
+          "burgija-za-drvo-spiralni",
+          "ugaoni-veznik"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 571"], "materials": [null, "Zn (Pocinkovan)"] },
+        "pairWith": [
+          "fischer-plus",
+          "podloska-siroka-din-9021",
+          "gedora-kratka-6k-1-2"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 571"], "materials": ["A2 (Prohrom)"] },
+        "pairWith": [
+          "fischer-plus",
+          "podloska-siroka-din-9021-a2",
+          "gedora-kratka-6k-1-2"
+        ]
+      },
+      {
+        "match": { "targetIds": ["salonit-vijak"] },
+        "pairWith": [
+          "krovna-podloska-gumena",
+          "krovna-podloska-metalna",
+          "lijepljena-epdm-podloska"
+        ]
+      },
+      {
+        "match": { "targetIds": ["salonit-vijak-a2"] },
+        "pairWith": [
+          "lijepljena-epdm-podloska-a2",
+          "krovna-podloska-gumena"
+        ]
+      },
+      {
+        "match": { "targetIds": ["konfirmat-vijak"] },
+        "pairWith": [
+          "burgija-za-konfirmat",
+          "set-imbus-kljuceva"
+        ]
+      },
+      {
+        "match": { "targetIds": ["turbo-vijak-za-beton-stolariju", "ekofix-vijak"] },
+        "pairWith": [
+          "burgija-hilti-sds-plus",
+          "set-tx-t9-t50"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 603"], "materials": [null, "Zn (Pocinkovan)"] },
+        "pairWith": [
+          "matica-sestostrana-din-934",
+          "podloska-siroka-din-9021",
+          "komb-kljucevi-o-v"
+        ]
+      },
+      {
+        "match": { "standards": ["DIN 603"], "materials": ["A2 (Prohrom)"] },
+        "pairWith": [
+          "matica-sestostrana-din-934-a2",
+          "podloska-siroka-din-9021-a2",
+          "komb-kljucevi-o-v"
+        ]
+      },
+      {
+        "match": { "targetIds": ["hangar-vijak-drvo-metal"] },
+        "pairWith": [
+          "fischer-plus",
+          "matica-sestostrana-din-934",
+          "podloska-ravna-din-125"
+        ]
+      },
+      {
+        "match": { "targetIds": ["hangar-vijak-a2"] },
+        "pairWith": [
+          "fischer-plus",
+          "matica-sestostrana-din-934-a2",
+          "podloska-ravna-din-125-a2"
+        ]
+      },
+      {
+        "match": { "targetIds": ["vijak-lamel"] },
+        "pairWith": ["matica-lamel", "opruzna-podloska-din-127"]
+      },
+      {
+        "match": { "targetIds": ["matica-lamel"] },
+        "pairWith": ["vijak-lamel", "opruzna-podloska-din-127"]
+      },
+      {
+        "match": { "targetIds": ["samobuseci-vijak-siroka-glava", "vijak-za-lim-siroka-glava"] },
+        "pairWith": ["set-bitova-box", "odvijac-ph2", "burgija-hss-co"]
+      },
+      {
+        "match": { "targetIds": ["mesingana-matica-din-934"] },
+        "pairWith": ["navojna-sipka-din-975-4-8", "podloska-ravna-din-125", "komb-kljucevi-o-v"]
+      },
+      {
+        "match": { "targetIds": ["u-vijak"] },
+        "pairWith": ["matica-sestostrana-din-934", "podloska-ravna-din-125", "komb-kljucevi-o-v"]
+      },
+      {
+        "match": { "targetIds": ["vijak-sa-okom-drvo"] },
+        "pairWith": ["fischer-plus", "skopac", "karabinjeri"]
+      },
+      {
+        "match": { "targetIds": ["vijak-sa-okom-gips", "vijak-kuka-gips"] },
+        "pairWith": ["tipl-za-gips", "pvc-tipl"]
+      },
+      {
+        "match": { "targetIds": ["lemes-vijak-8-8", "raonik-vijak"] },
+        "pairWith": ["matica-sestostrana-din-934", "opruzna-podloska-din-127", "gedora-kratka-6k-1-2"]
+      },
+      {
+        "match": { "targetIds": ["vijak-za-skelu"] },
+        "pairWith": ["matica-sestostrana-din-934", "gedora-kratka-6k-1-2"]
+      },
+      {
+        "match": { "subcats": ["Ankeri za beton"] },
+        "pairWith": [
+          "burgija-hilti-sds-plus",
+          "podloska-siroka-din-9021",
+          "gedora-kratka-6k-1-2"
+        ]
+      },
+      {
+        "match": { "subcats": ["Najlonski i udarni tiplovi"] },
+        "pairWith": [
+          "vijak-za-ivericu",
+          "vijak-za-drvo-sestougaoni-din-571",
+          "burgija-hilti-sds-plus"
+        ]
+      },
+      {
+        "match": { "subcats": ["Pop nitne i zakovice"] },
+        "pairWith": [
+          "klijesta-za-pop-nitna",
+          "burgija-hss-co"
+        ]
+      },
+      {
+        "match": { "subcats": ["Sajle i lanci"] },
+        "pairWith": [
+          "spaner-za-sajlu",
+          "zabica-za-sajlu",
+          "skopac"
+        ]
+      },
+      {
+        "match": { "subcats": ["Španeri i karabinjeri"] },
+        "pairWith": [
+          "zabica-za-sajlu",
+          "skopac",
+          "okasti-vijak-din-580"
+        ]
+      },
+      {
+        "match": { "subcats": ["Žabice, škopci i kuke"] },
+        "pairWith": [
+          "spaner-za-sajlu",
+          "sajla-inox"
+        ]
+      }
+    ]
+  },
+  "personalNameRemoval": {
+    "forbiddenPatterns": [
+      "slavi\u0161a",
+      "slavisa",
+      "krkelja\u0161",
+      "krkeljas",
+      "\u0160ARAF\\s+[^<]+s\\.p\\."
+    ],
+    "targetsIdentified": [
+      {
+        "file": "/home/antigravity/saraf-katalog/index.html",
+        "line": 239,
+        "section": "Home location card (<dl class=\"location-dl\">)",
+        "replacement": "<dd>TR. Šaraf Bijeljina</dd>"
+      },
+      {
+        "file": "/home/antigravity/saraf-katalog/index.html",
+        "line": 388,
+        "section": "Kontakt view (<dl class=\"location-dl\">)",
+        "replacement": "<dd>TR. Šaraf Bijeljina</dd>"
+      },
+      {
+        "file": "/home/antigravity/saraf-katalog/index.html",
+        "line": 448,
+        "section": "Footer copyright (.footer-bottom-inner)",
+        "replacement": "<span>© 2026 TR. Šaraf Bijeljina</span>"
+      }
+    ],
+    "qaAssertion": "Assert across index.html, data/catalog.json, Katalog_WooCommerce_v3_CLEAN.csv, QA_REPORT.md, js/app.js, and scripts/ that zero personal owner name references or s.p. parentheticals appear anywhere."
+  }
+}

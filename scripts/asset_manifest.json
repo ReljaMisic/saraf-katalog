@@ -1,452 +1,839 @@
 {
-  "prod-masinski-vijak": {
-    "path": "assets/prod-masinski-vijak.webp",
-    "label": "Mašinski vijak (puni navoj DIN 933)",
-    "source_url": "local://scripts/build_assets.py#prod_masinski_vijak",
-    "license": "Project Studio Asset"
-  },
-  "prod-imbus-upusteni": {
-    "path": "assets/prod-imbus-upusteni.webp",
-    "label": "Imbus vijak sa upuštenom glavom (DIN 7991)",
-    "source_url": "local://scripts/build_assets.py#prod_imbus_upusteni",
-    "license": "Project Studio Asset"
-  },
-  "prod-vijak-lim": {
-    "path": "assets/prod-vijak-lim.webp",
-    "label": "Samobušeći vijak za lim šestougaona glava (DIN 7504 K)",
-    "source_url": "local://scripts/build_assets.py#prod_vijak_lim",
-    "license": "Project Studio Asset"
-  },
-  "prod-vijak-drvo": {
-    "path": "assets/prod-vijak-drvo.webp",
-    "label": "Vijak za drvo i ivericu (upuštena glava PZ)",
-    "source_url": "local://scripts/build_assets.py#prod_vijak_drvo",
-    "license": "Project Studio Asset"
-  },
-  "prod-matica": {
-    "path": "assets/prod-matica.webp",
-    "label": "Matica šestostrana (DIN 934)",
-    "source_url": "local://scripts/build_assets.py#prod_matica",
-    "license": "Project Studio Asset"
-  },
-  "prod-podloska": {
-    "path": "assets/prod-podloska.webp",
-    "label": "Podloška ravna (DIN 125 / DIN 9021)",
-    "source_url": "local://scripts/build_assets.py#prod-podloska",
-    "license": "Project Studio Asset"
+  "prod-adapter-sds": {
+    "path": "assets/prod-adapter-sds.webp",
+    "label": "Adapter SDS-Plus / SDS-Max i magnetni nastavak",
+    "source_url": "https://image.made-in-china.com/2f0j00BVhUGYRJsWbf/SDS-Plus-Drill-Chuck-Adaptor-for-Keyless-Chuck.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
   },
   "prod-anker": {
     "path": "assets/prod-anker.webp",
     "label": "Ekspanzioni anker vijak za beton",
     "source_url": "local://scripts/build_assets.py#prod-anker",
-    "license": "Project Studio Asset"
+    "license": "Project Studio Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
   },
-  "prod-tipl": {
-    "path": "assets/prod-tipl.webp",
-    "label": "Najlonski i udarni tipl",
-    "source_url": "local://scripts/build_assets.py#prod-tipl",
-    "license": "Project Studio Asset"
-  },
-  "prod-pop-nitna": {
-    "path": "assets/prod-pop-nitna.webp",
-    "label": "Pop nitna (zakovica DIN 7337)",
-    "source_url": "local://scripts/build_assets.py#prod-pop-nitna",
-    "license": "Project Studio Asset"
-  },
-  "prod-burgija-metal": {
-    "path": "assets/prod-burgija-metal.webp",
-    "label": "Burgija za metal HSS / HSS-Co",
-    "source_url": "local://scripts/build_assets.py#prod-burgija-metal",
-    "license": "Project Studio Asset"
-  },
-  "prod-burgija-beton": {
-    "path": "assets/prod-burgija-beton.webp",
-    "label": "Burgija za beton SDS Plus / SDS Max",
-    "source_url": "local://scripts/build_assets.py#prod-burgija-beton",
-    "license": "Project Studio Asset"
-  },
-  "prod-rezna-ploca": {
-    "path": "assets/prod-rezna-ploca.webp",
-    "label": "Rezna i brusna ploča za metal i kamen",
-    "source_url": "local://scripts/build_assets.py#prod-rezna-ploca",
-    "license": "Project Studio Asset"
-  },
-  "prod-kljuc-gedora": {
-    "path": "assets/prod-kljuc-gedora.webp",
-    "label": "Kombinovani viljuškasto-okasti ključ",
-    "source_url": "local://scripts/build_assets.py#prod-kljuc-gedora",
-    "license": "Project Studio Asset"
-  },
-  "prod-brava-katanac": {
-    "path": "assets/prod-brava-katanac.webp",
-    "label": "Katanac sigurnosni",
-    "source_url": "local://scripts/build_assets.py#prod-brava-katanac",
-    "license": "Project Studio Asset"
-  },
-  "prod-sarka-vezni": {
-    "path": "assets/prod-sarka-vezni.webp",
-    "label": "Šarka i baglama za vrata",
-    "source_url": "local://scripts/build_assets.py#prod-sarka-vezni",
-    "license": "Project Studio Asset"
-  },
-  "prod-tockic": {
-    "path": "assets/prod-tockic.webp",
-    "label": "Montažni i transportni točkić",
-    "source_url": "local://scripts/build_assets.py#prod-tockic",
-    "license": "Project Studio Asset"
-  },
-  "prod-elektroda": {
-    "path": "assets/prod-elektroda.webp",
-    "label": "Elektroda za zavarivanje",
-    "source_url": "local://scripts/build_assets.py#prod-elektroda",
-    "license": "Project Studio Asset"
-  },
-  "prod-htz-rukavice": {
-    "path": "assets/prod-htz-rukavice.webp",
-    "label": "Zaštitne radne HTZ rukavice",
-    "source_url": "local://scripts/build_assets.py#prod-htz-rukavice",
-    "license": "Project Studio Asset"
-  },
-  "prod-trake-vezice": {
-    "path": "assets/prod-trake-vezice.webp",
-    "label": "PVC vezice (stezne trake)",
-    "source_url": "local://scripts/build_assets.py#prod-trake-vezice",
-    "license": "Project Studio Asset"
-  },
-  "prod-vijak-din931": {
-    "path": "assets/prod-vijak-din931.webp",
-    "label": "Mašinski vijak sa delimičnim navojem (DIN 931)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Din_931_Inoxidable.jpg",
-    "license": "CC BY-SA 3.0"
-  },
-  "prod-imbus-vijak": {
-    "path": "assets/prod-imbus-vijak.webp",
-    "label": "Imbus vijak sa cilindričnom glavom (DIN 912)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Din_912.jpg",
-    "license": "CC BY-SA 3.0"
-  },
-  "prod-vijak-upusteni": {
-    "path": "assets/prod-vijak-upusteni.webp",
-    "label": "Mašinski vijak sa upuštenom glavom krstasti (DIN 965)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Countersunk_Head_Phillips_Screw.jpg",
-    "license": "CC0"
-  },
-  "prod-imbus-crv": {
-    "path": "assets/prod-imbus-crv.webp",
-    "label": "Imbus vijak bez glave / crv (DIN 914)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Din_914.jpg",
-    "license": "CC BY-SA 3.0"
-  },
-  "prod-vijak-lim-krstasti": {
-    "path": "assets/prod-vijak-lim-krstasti.webp",
-    "label": "Vijak za lim i samobušeći krstasti (DIN 7504 N/P / DIN 7981)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Phillips_screw.jpg",
-    "license": "CC BY-SA 3.0"
-  },
-  "prod-vijak-drvo-571": {
-    "path": "assets/prod-vijak-drvo-571.webp",
-    "label": "Vijak za drvo šestougaoni / tirfon (DIN 571)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Lag_bolt_screw_-_Din_571_(edited).png",
-    "license": "CC BY 3.0"
-  },
-  "prod-vijak-gips": {
-    "path": "assets/prod-vijak-gips.webp",
-    "label": "Vijak za gips / regips crni",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Drywall_screw.png",
-    "license": "CC BY-SA 3.0"
-  },
-  "prod-torban": {
-    "path": "assets/prod-torban.webp",
-    "label": "Torban vijak sa oblim vrhom i kvadratnim vratom (DIN 603)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Din_603_8.8.jpg",
-    "license": "CC BY-SA 3.0"
-  },
-  "prod-hangar": {
-    "path": "assets/prod-hangar.webp",
-    "label": "Hangar vijak sa dvostrukim navojem",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Hanger_bolt.jpg",
-    "license": "CC BY-SA 4.0"
-  },
-  "prod-matica-samokociva": {
-    "path": "assets/prod-matica-samokociva.webp",
-    "label": "Samokočiva matica sa najlonskim prstenom (DIN 985)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Nylon_Lock_Nut.png",
-    "license": "CC BY-SA 3.0"
-  },
-  "prod-matica-slepa": {
-    "path": "assets/prod-matica-slepa.webp",
-    "label": "Slijepa (kapa) matica i produžena navrtka",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Domed_cap_nut.jpg",
-    "license": "Public domain"
-  },
-  "prod-podloska-feder": {
-    "path": "assets/prod-podloska-feder.webp",
-    "label": "Opružna (feder) podloška (DIN 127)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:%D0%93%D1%80%D0%BE%D0%B2%D0%B5%D1%802.png",
-    "license": "CC0"
-  },
-  "prod-navojna-sipka": {
-    "path": "assets/prod-navojna-sipka.webp",
-    "label": "Navojna šipka (DIN 975)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Threaded_rods_of_different_sizes.png",
-    "license": "CC BY-SA 4.0"
-  },
-  "prod-rascjepka-ekser": {
-    "path": "assets/prod-rascjepka-ekser.webp",
-    "label": "Rascjepka, elastični zatik i ekser",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Clous_Carvelle_Rivierre.JPG",
-    "license": "CC BY-SA 3.0"
-  },
-  "prod-zica-co2": {
-    "path": "assets/prod-zica-co2.webp",
-    "label": "Bakrena CO2 žica za zavarivanje (MIG/MAG)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Alambre_de_cobre.JPG",
-    "license": "CC BY-SA 4.0"
-  },
-  "prod-maska-varenje": {
-    "path": "assets/prod-maska-varenje.webp",
-    "label": "Maska i naočare za zavarivanje",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Speedglas.jpg",
-    "license": "CC BY-SA 3.0"
-  },
-  "prod-lemilica": {
-    "path": "assets/prod-lemilica.webp",
-    "label": "Električna lemilica i pribor",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Soldering_iron_(UK_Plug).jpg",
-    "license": "CC BY-SA 2.0"
-  },
-  "prod-plinska-boca": {
-    "path": "assets/prod-plinska-boca.webp",
-    "label": "Plinski brener i reduktor pritiska",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Propane_torch_with_handle_and_hose_in_Tuntorp_1.jpg",
-    "license": "CC BY-SA 4.0"
-  },
-  "prod-silikon-lepak": {
-    "path": "assets/prod-silikon-lepak.webp",
-    "label": "Silikon i diht masa u kartuši",
-    "source_url": "https://www.flickr.com/photos/66958833@N05/11225966856",
-    "license": "CC BY 2.0"
-  },
-  "prod-pistolj-silikon": {
-    "path": "assets/prod-pistolj-silikon.webp",
-    "label": "Pištolj za silikon",
-    "source_url": "https://www.flickr.com/photos/66958833@N05/17306987816",
-    "license": "CC BY 2.0"
-  },
-  "prod-pistolj-pjena": {
-    "path": "assets/prod-pistolj-pjena.webp",
-    "label": "Pištolj za pur pjenu",
-    "source_url": "https://www.flickr.com/photos/26344495@N05/49424718517",
-    "license": "CC BY 2.0"
-  },
-  "prod-pur-pjena": {
-    "path": "assets/prod-pur-pjena.webp",
-    "label": "Pur (montažna) pjena",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Edge-Sealer,_in_a_14_oz_aerosol_can_(15331832695).jpg",
-    "license": "CC BY 2.0"
-  },
-  "prod-sprej-hemija": {
-    "path": "assets/prod-sprej-hemija.webp",
-    "label": "Tehnički sprej (mazivo, cink, čistač)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:2023_WD-40.jpg",
-    "license": "CC BY-SA 4.0"
-  },
-  "prod-lepak-tuba": {
-    "path": "assets/prod-lepak-tuba.webp",
-    "label": "Lepak u tubi i dvokomponentni epoksid",
-    "source_url": "https://commons.wikimedia.org/wiki/File:2g_ACE_All-Purpose_Super_Glue_tube.png",
-    "license": "CC BY-SA 4.0"
-  },
-  "prod-pistolj-lakiranje": {
-    "path": "assets/prod-pistolj-lakiranje.webp",
-    "label": "Pištolj za lakiranje HVLP sa gornjom posudom",
-    "source_url": "https://commons.wikimedia.org/wiki/File:%D9%BE%DB%8C%D8%B3%D8%AA%D9%88%D9%84%D9%87_%D8%B1%D9%86%DA%AF_%D8%AD%D8%B1%D9%81%D9%87_%D8%A7%DB%8C_%D8%B3%D9%87_%D8%AA%D9%86%D8%B8%DB%8C%D9%85_%D8%A7%DB%8C%D8%AA%D8%A7%D9%84%DA%A9%D9%88_%D9%85%D8%AF%D9%84_ITALCO_TTS.jpg",
-    "license": "CC BY-SA 4.0"
-  },
-  "prod-pneumatika-spojnica": {
-    "path": "assets/prod-pneumatika-spojnica.webp",
-    "label": "Pneumatska spojnica (brzi kuplung)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Rtc-serie-171.08-gruppe.jpg",
-    "license": "CC BY-SA 4.0"
-  },
-  "prod-crijevo-vazduh": {
-    "path": "assets/prod-crijevo-vazduh.webp",
-    "label": "Spiralno pneumatsko crijevo za vazduh",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Air_line_hose_types.png",
-    "license": "CC BY-SA 4.0"
-  },
-  "prod-manometar-gume": {
-    "path": "assets/prod-manometar-gume.webp",
-    "label": "Pištolj za duvanje guma sa manometrom",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Porsche_Tire_Pressure_Gauge_(9207945919).jpg",
-    "license": "CC BY 2.0"
-  },
-  "prod-htz-naocare": {
-    "path": "assets/prod-htz-naocare.webp",
-    "label": "Zaštitne HTZ naočare",
-    "source_url": "https://commons.wikimedia.org/wiki/File:2023_Okulary_ochronne_(1).jpg",
-    "license": "CC BY-SA 4.0"
-  },
-  "prod-selna": {
-    "path": "assets/prod-selna.webp",
-    "label": "Šelna (obujmica) za crijevo",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Abrazadera_Asfa_%E2%80%9CS%E2%80%9D_Titanio.jpg",
-    "license": "CC BY-SA 4.0"
-  },
-  "prod-traka-izolir": {
-    "path": "assets/prod-traka-izolir.webp",
-    "label": "Izolir i krep (molerska) traka",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Electrical-tape_black.jpg",
-    "license": "Public domain"
-  },
-  "prod-lampa-led": {
-    "path": "assets/prod-lampa-led.webp",
-    "label": "Ručna i naglavna LED baterijska lampa",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Flashlight.jpg",
-    "license": "CC BY-SA 3.0"
-  },
-  "prod-reflektor-led": {
-    "path": "assets/prod-reflektor-led.webp",
-    "label": "Prenosni LED reflektor",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Bauleuchte_Akku_2020_by-RaBoe001_DxO.jpg",
-    "license": "CC BY-SA 3.0 de"
-  },
-  "prod-domacinstvo": {
-    "path": "assets/prod-domacinstvo.webp",
-    "label": "Vodovodni ventil, fiting i oprema za domaćinstvo",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Brass-Ball-Valve_MF_Butterfly_12592-360x480_(4999932531).jpg",
-    "license": "CC BY 2.0"
-  },
-  "prod-burgija-drvo": {
-    "path": "assets/prod-burgija-drvo.webp",
-    "label": "Burgija / svrdlo za drvo",
-    "source_url": "https://commons.wikimedia.org/wiki/File:4_drill_bit.png",
-    "license": "CC BY-SA 3.0"
-  },
-  "prod-kruna-testera": {
-    "path": "assets/prod-kruna-testera.webp",
-    "label": "Kruna za bušenje / krunska testera",
-    "source_url": "https://www.flickr.com/photos/75793838@N08/6954960863",
-    "license": "CC BY-SA 2.0"
-  },
-  "prod-dijamantska-ploca": {
-    "path": "assets/prod-dijamantska-ploca.webp",
-    "label": "Dijamantska rezna ploča za beton i keramiku",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Disco_Diamante.jpg",
-    "license": "CC BY-SA 4.0"
-  },
-  "prod-kruzna-pila": {
-    "path": "assets/prod-kruzna-pila.webp",
-    "label": "Kružna testera za drvo i metal",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Einteiliges_Kreiss%C3%A4ge_Blatt.jpg",
-    "license": "CC BY-SA 4.0"
-  },
-  "prod-smirgl": {
-    "path": "assets/prod-smirgl.webp",
-    "label": "Brusni disk / lamelasti šmirgl",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Klingspor_SMT324_flap_disc_1.jpg",
-    "license": "CC BY-SA 4.0"
-  },
-  "prod-gedora-racna": {
-    "path": "assets/prod-gedora-racna.webp",
-    "label": "Račna i set nasadnih ključeva (gedore)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Socket_wrench_and_sockets.JPG",
-    "license": "CC BY-SA 3.0"
-  },
-  "prod-kljuc-imbus": {
-    "path": "assets/prod-kljuc-imbus.webp",
-    "label": "Set imbus / torx L-ključeva",
-    "source_url": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%BC%D0%B1%D1%83%D1%81%D0%BE%D0%B2%D1%8B%D0%B5_%D0%93-%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BD%D1%8B%D0%B5_%D0%BA%D0%BB%D1%8E%D1%87%D0%B8.jpg",
-    "license": "CC BY-SA 4.0"
-  },
-  "prod-klijesta": {
-    "path": "assets/prod-klijesta.webp",
-    "label": "Kombinovana i sjekača kliješta",
-    "source_url": "https://commons.wikimedia.org/wiki/File:2023_Kombinerki_(1).jpg",
-    "license": "CC BY-SA 4.0"
-  },
-  "prod-odvijac": {
-    "path": "assets/prod-odvijac.webp",
-    "label": "Odvijači i ispitivač napona",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Black_screwdriver.png",
-    "license": "CC BY 4.0"
-  },
-  "prod-cekic": {
-    "path": "assets/prod-cekic.webp",
-    "label": "Bravarski čekić i dlijeto",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Claw-hammer.jpg",
-    "license": "Public domain"
-  },
-  "prod-metar-libela": {
-    "path": "assets/prod-metar-libela.webp",
-    "label": "Metar, libela (vaservaga) i šubler",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Measuring-tape.jpg",
-    "license": "Public domain"
-  },
-  "prod-bitovi-ureznica": {
-    "path": "assets/prod-bitovi-ureznica.webp",
-    "label": "Set bitova, ureznice i nareznice",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Screwdriver_set_with_great_variety_of_bits_and_ratchet_screwdriver.jpg",
-    "license": "CC BY 4.0"
-  },
-  "prod-cetka-celicna": {
-    "path": "assets/prod-cetka-celicna.webp",
-    "label": "Čelična lončasta i ručna četka",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Staalbostels_Roterend.JPG",
-    "license": "Public domain"
+  "prod-bitovi-set": {
+    "path": "assets/prod-bitovi-set.webp",
+    "label": "Set bitova za zavrtanje (PH / PZ / TX / Hex)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2023_Bity.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
   },
   "prod-brava-cilindar": {
     "path": "assets/prod-brava-cilindar.webp",
     "label": "Cilindar uložak i brava za vrata",
     "source_url": "https://commons.wikimedia.org/wiki/File:DOM_Security_Lock_and_Key.JPG",
-    "license": "CC BY-SA 3.0"
+    "license": "CC BY-SA 3.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
   },
-  "prod-kvaka-reza": {
-    "path": "assets/prod-kvaka-reza.webp",
-    "label": "Kvaka, reza i zasun za vrata",
-    "source_url": "https://commons.wikimedia.org/wiki/File:A_detailed_view_highlights_a_brass_door_handle_attached_to_a_white_wooden_door.jpg",
-    "license": "CC BY 2.0"
+  "prod-brava-katanac": {
+    "path": "assets/prod-brava-katanac.webp",
+    "label": "Katanac sigurnosni",
+    "source_url": "local://scripts/build_assets.py#prod-brava-katanac",
+    "license": "Project Studio Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
   },
-  "prod-klizac-vodjica": {
-    "path": "assets/prod-klizac-vodjica.webp",
-    "label": "Klizač za ladice i vođica za kliznu kapiju",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Telescopic_Rail.jpg",
-    "license": "CC BY-SA 3.0"
+  "prod-burgija-beton": {
+    "path": "assets/prod-burgija-beton.webp",
+    "label": "Burgija za beton SDS Plus / SDS Max",
+    "source_url": "local://scripts/build_assets.py#prod-burgija-beton",
+    "license": "Project Studio Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
   },
-  "prod-ugaonik-lim": {
-    "path": "assets/prod-ugaonik-lim.webp",
-    "label": "Pocinkovani ugaonik i vezni lim",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Gray_angle_bracket_-_12.5_cm_-_A.jpg",
-    "license": "CC0"
+  "prod-burgija-drvo": {
+    "path": "assets/prod-burgija-drvo.webp",
+    "label": "Burgija / svrdlo za drvo",
+    "source_url": "https://image.made-in-china.com/2f0j00wtasIWDFfeoM/HSS-Fully-Ground-Wood-Brad-Point-Drill-Bit-in-Plastic-Box.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
   },
-  "prod-hemijski-anker": {
-    "path": "assets/prod-hemijski-anker.webp",
-    "label": "Hemijski anker (injekcioni malter)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:FIS300.JPG",
-    "license": "Public domain"
+  "prod-burgija-metal": {
+    "path": "assets/prod-burgija-metal.webp",
+    "label": "Burgija za metal HSS / HSS-Co",
+    "source_url": "local://scripts/build_assets.py#prod-burgija-metal",
+    "license": "Project Studio Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
   },
-  "prod-sajla-lanac": {
-    "path": "assets/prod-sajla-lanac.webp",
-    "label": "Čelična / INOX sajla i lanac",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Steel_wire_rope.png",
-    "license": "CC BY-SA 3.0"
+  "prod-cekic": {
+    "path": "assets/prod-cekic.webp",
+    "label": "Bravarski čekić i dlijeto",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Claw-hammer.jpg",
+    "license": "Public domain",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
   },
-  "prod-spaner-karabinjer": {
-    "path": "assets/prod-spaner-karabinjer.webp",
-    "label": "Španer (DIN 1480) i karabinjer",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Cheap_carabiners.JPG",
-    "license": "Public domain"
+  "prod-cetka-celicna": {
+    "path": "assets/prod-cetka-celicna.webp",
+    "label": "Čelična lončasta, kružna i ručna četka",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pinsel-_Topf-_und_Kegelscheibenb%C3%BCrsten.jpg",
+    "license": "CC BY-SA 2.0 de",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
   },
-  "prod-skopac-kuka": {
-    "path": "assets/prod-skopac-kuka.webp",
-    "label": "Škopac, žabica za sajlu i okasti vijak",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Stainless_steel_shackle.jpg",
-    "license": "CC BY-SA 3.0"
+  "prod-crijevo-vazduh": {
+    "path": "assets/prod-crijevo-vazduh.webp",
+    "label": "Spiralno pneumatsko crijevo za vazduh",
+    "source_url": "https://image.made-in-china.com/2f0j00nptscWqEbCkH/PU-12-8-Spiral-Recoil-Pneumatic-Air-Hose12m-Length-with-Quick-Couplers-for-Assembly-Line-Equipment.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-dijamantska-ploca": {
+    "path": "assets/prod-dijamantska-ploca.webp",
+    "label": "Dijamantska rezna ploča za beton i keramiku",
+    "source_url": "https://image.made-in-china.com/2f0j00MHsKAIwRrzkT/Segmented-Diamond-Cutting-Disc-Saw-Blade-Disk-for-Masonry-Brick-Block-and-Concrete-Pavers.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-domacinstvo": {
+    "path": "assets/prod-domacinstvo.webp",
+    "label": "Vodovodni ventil, fiting i oprema za domaćinstvo",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Brass-Ball-Valve_MF_Butterfly_12592-360x480_(4999932531).jpg",
+    "license": "CC BY 2.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-elektroda": {
+    "path": "assets/prod-elektroda.webp",
+    "label": "Elektroda za zavarivanje",
+    "source_url": "local://scripts/build_assets.py#prod-elektroda",
+    "license": "Project Studio Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-gedora-racna": {
+    "path": "assets/prod-gedora-racna.webp",
+    "label": "Račna i set nasadnih ključeva (gedore)",
+    "source_url": "https://image.made-in-china.com/2f0j00wJzMKbemUCcs/Customized-Socket-Set-Chrome-Vanadium-Steel-Ratchet-Wrench-Deep-Socket-Extension-Bar-in-Blow-Molded-Case-for-Car-Repair-Garage-Mechanic-Hand-Tool-Set.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
   },
   "prod-gurtna": {
     "path": "assets/prod-gurtna.webp",
     "label": "Španer traka (gurtna) za teret",
     "source_url": "https://commons.wikimedia.org/wiki/File:Custom_made_tie_down_strap.jpg",
-    "license": "CC BY-SA 4.0"
+    "license": "CC BY-SA 4.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-hangar": {
+    "path": "assets/prod-hangar.webp",
+    "label": "Hangar vijak sa dvostrukim navojem (drvo/metrički)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hanger_bolt.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-hemijski-anker": {
+    "path": "assets/prod-hemijski-anker.webp",
+    "label": "Hemijski anker (injekcioni malter)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:FIS300.JPG",
+    "license": "Public domain",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-htz-naocare": {
+    "path": "assets/prod-htz-naocare.webp",
+    "label": "Zaštitne HTZ naočare",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2023_Okulary_ochronne_(1).jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-htz-rukavice": {
+    "path": "assets/prod-htz-rukavice.webp",
+    "label": "Zaštitne radne HTZ rukavice",
+    "source_url": "https://image.made-in-china.com/2f0j00bQJqkoiyhGfY/Np1009-Microfoam-Nitrile-Palm-Coated-Cut-Resistant-Safety-Work-Gloves-12-Pairs.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-imbus-crv": {
+    "path": "assets/prod-imbus-crv.webp",
+    "label": "Imbus vijak bez glave / crv (DIN 914)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Din_914.jpg",
+    "license": "CC BY-SA 3.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-imbus-upusteni": {
+    "path": "assets/prod-imbus-upusteni.webp",
+    "label": "Imbus vijak sa upuštenom glavom (DIN 7991)",
+    "source_url": "local://scripts/build_assets.py#prod_imbus_upusteni",
+    "license": "Project Studio Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-imbus-vijak": {
+    "path": "assets/prod-imbus-vijak.webp",
+    "label": "Imbus vijak sa cilindričnom glavom (DIN 912)",
+    "source_url": "https://image.made-in-china.com/202f0j00enAMtIrKwSbv/2205-Super-Duplex-Stainless-Steel-DIN-912-Subsea-Marine-Bolt-Pren-40-Deep-Sea-Resistant-M24-Hex-Socket-Cap-Screw-Allen-Bolt-Head-Machine-Screw.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-klijesta": {
+    "path": "assets/prod-klijesta.webp",
+    "label": "Kombinovana i sjekača kliješta",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2023_Kombinerki_(1).jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-klijesta-varenje": {
+    "path": "assets/prod-klijesta-varenje.webp",
+    "label": "Kliješta za masu i držač elektrode za zavarivanje",
+    "source_url": "https://image.made-in-china.com/202f0j00tpksCQrWgjbl/Industrial-Grade-Brass-Jaw-Grounding-Earth-Clamp-with-Reinforced-Spring-for-Welding.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-klizac-vodjica": {
+    "path": "assets/prod-klizac-vodjica.webp",
+    "label": "Klizač za ladice i vođica za kliznu kapiju",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Telescopic_Rail.jpg",
+    "license": "CC BY-SA 3.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kljuc-gedora": {
+    "path": "assets/prod-kljuc-gedora.webp",
+    "label": "Kombinovani viljuškasto-okasti ključ",
+    "source_url": "https://image.made-in-china.com/2f0j00SsEaAvidfVUW/Kendo-DIN-3113-Standard-CRV-11mm-15-Degree-Combination-Wrench-Spanner.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kljuc-imbus": {
+    "path": "assets/prod-kljuc-imbus.webp",
+    "label": "Set imbus / torx L-ključeva",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%BC%D0%B1%D1%83%D1%81%D0%BE%D0%B2%D1%8B%D0%B5_%D0%93-%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BD%D1%8B%D0%B5_%D0%BA%D0%BB%D1%8E%D1%87%D0%B8.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kruna-testera": {
+    "path": "assets/prod-kruna-testera.webp",
+    "label": "Kruna za bušenje / krunska testera",
+    "source_url": "https://image.made-in-china.com/2f0j00KCpirjAhAvfU/13PCS-Hole-Saw-Kit-Diamond-Concrete-Tile-HSS-Bi-Metal-Hole-Saw-Drill.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kruzna-pila": {
+    "path": "assets/prod-kruzna-pila.webp",
+    "label": "Kružna vidija testera za drvo i aluminijum",
+    "source_url": "https://image.made-in-china.com/202f0j00TYbcBqUzIvua/Efficient-254mm-Tct-Circular-Saw-Blade-for-Hard-Wood-Cutting-Disc-Diamond-Saw-Blade-with-2-4mm-Cutting-Tool-Carbide-Tipped-Band-Diamond-Blade-Cutting-Blade.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kvaka-reza": {
+    "path": "assets/prod-kvaka-reza.webp",
+    "label": "Kvaka, reza i zasun za vrata",
+    "source_url": "https://image.made-in-china.com/2f0j00GzmZQwuFCIcE/Modern-European-Zinc-Alloy-Interior-Lever-Handle-Door-Lock-Hardware-Set.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-lampa-led": {
+    "path": "assets/prod-lampa-led.webp",
+    "label": "Ručna i naglavna LED baterijska lampa",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Flashlight.jpg",
+    "license": "CC BY-SA 3.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-lemilica": {
+    "path": "assets/prod-lemilica.webp",
+    "label": "Električna lemilica i pribor",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Soldering_iron_(UK_Plug).jpg",
+    "license": "CC BY-SA 2.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-lepak-tuba": {
+    "path": "assets/prod-lepak-tuba.webp",
+    "label": "Lepak u tubi, kontaktni i epoksidni lepak",
+    "source_url": "https://image.made-in-china.com/2f0j00cVikBDFrLSbh/Quick-Dry-Waterproof-Heat-Resistant-Flexible-Non-Toxic-Industrial-Cyanoacrylate-Adhesive-Rapid-Super-Fix-Adhesive.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-magnet-varenje": {
+    "path": "assets/prod-magnet-varenje.webp",
+    "label": "Magnetni ugaonik za zavarivanje (45°/90°/135°)",
+    "source_url": "https://image.made-in-china.com/202f0j00cMiCPyfBrjkU/Inwelt-3-4-5-Arrow-Welding-Magnet-Strong-Magnetic-Welding-Holder.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-manometar-gume": {
+    "path": "assets/prod-manometar-gume.webp",
+    "label": "Pištolj za duvanje guma sa manometrom",
+    "source_url": "https://image.made-in-china.com/202f0j00ApnKHtLRnmcY/Tyre-Air-Inflator-Gun-With-Analog-Dial-Tire-Pressure-Gauge-Tester-220-Psi-Measuring-Tools.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-masinski-vijak": {
+    "path": "assets/prod-masinski-vijak.webp",
+    "label": "Mašinski vijak (puni navoj DIN 933)",
+    "source_url": "local://scripts/build_assets.py#prod_masinski_vijak",
+    "license": "Project Studio Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-maska-varenje": {
+    "path": "assets/prod-maska-varenje.webp",
+    "label": "Automatska maska za zavarivanje",
+    "source_url": "https://image.made-in-china.com/2f0j00AYjKcRTEaoqa/Solar-Charging-Safety-True-Color-Large-View-Auto-Darkening-Welding-Helmet.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-matica": {
+    "path": "assets/prod-matica.webp",
+    "label": "Matica šestostrana (DIN 934)",
+    "source_url": "local://scripts/build_assets.py#prod_matica",
+    "license": "Project Studio Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-matica-leptir": {
+    "path": "assets/prod-matica-leptir.webp",
+    "label": "Leptir matica (DIN 315)",
+    "source_url": "https://image.made-in-china.com/202f0j00mNWedZiMKUoy/Chinese-Manufacturer-M4-Carbon-Steel-Zinc-Plated-DIN-314-315-Butterfly-Wing-Nut-Made-in-China.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-matica-niska": {
+    "path": "assets/prod-matica-niska.webp",
+    "label": "Niska šestostrana kontra-matica (DIN 439)",
+    "source_url": "https://image.made-in-china.com/202f0j00oOFWbTuCAlUv/DIN-439-304-Stainless-Steel-Unc-Threaded-Thin-Hex-Nut-Jam-Nut.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-matica-prirubnica": {
+    "path": "assets/prod-matica-prirubnica.webp",
+    "label": "Matica sa prirubnicom nazubljena (DIN 6923)",
+    "source_url": "https://image.made-in-china.com/2f0j00kwmonlhWPrqN/DIN-6923-Stainless-Steel-304-316-Serrated-Hex-Flange-Nut-Fastener.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-matica-produzena": {
+    "path": "assets/prod-matica-produzena.webp",
+    "label": "Produžena (spojna) šestostrana matica (DIN 6334)",
+    "source_url": "https://image.made-in-china.com/202f0j00bMnvkudzQecB/High-Performance-DIN-6334-Stainless-Steel-A2-A4-304-316-Long-Nut-ASME-ANSI-B-18-2-2-Duplex-S32750-Inconel-718-Hastelloy-C276-B8m-Class-2-Long-Hex-Coupling-Nut.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-matica-samokociva": {
+    "path": "assets/prod-matica-samokociva.webp",
+    "label": "Samokočiva matica sa najlonskim prstenom (DIN 985)",
+    "source_url": "https://image.made-in-china.com/2f0j00ZBycWnitwdrC/DIN-982-DIN-985-M10-1-5-M30-M6-M8-Galvanized-Zinc-Plated-Hexagon-Lock-Nylon-Locking-Nut-M4-White-Nyloc-Nut.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-matica-slepa": {
+    "path": "assets/prod-matica-slepa.webp",
+    "label": "Slijepa (kapa / ukrasna) matica (DIN 1587)",
+    "source_url": "https://image.made-in-china.com/202f0j00PZviYEftVhRS/Factory-DIN-1587-Acorn-Nuts-Stainless-Steel-Hex-Head-Dome-Cover-Cap.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-matica-unit": {
+    "path": "assets/prod-matica-unit.webp",
+    "label": "Unit / kandžasta matica za drvo (DIN 1624)",
+    "source_url": "https://image.made-in-china.com/2f0j00MrRvHfuKgJkT/Galvanized-DIN-1624-Carbon-Steel-Zinc-Plated-M4-M5-M6-M8-M10-Furniture-Pronged-Tee-Nuts.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-metar-libela": {
+    "path": "assets/prod-metar-libela.webp",
+    "label": "Metar, libela (vaservaga) i šubler",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Measuring-tape.jpg",
+    "license": "Public domain",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-navojna-sipka": {
+    "path": "assets/prod-navojna-sipka.webp",
+    "label": "Navojna šipka pocinkovana / INOX (DIN 975)",
+    "source_url": "https://d7rh5s3nxmpy4.cloudfront.net/CMP6575/5/ATUSA_IMG_CF-T975.jpeg",
+    "license": "Manufacturer Product Photo (ATUSA)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-odvijac": {
+    "path": "assets/prod-odvijac.webp",
+    "label": "Odvijači i ispitivač napona",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Black_screwdriver.png",
+    "license": "CC BY 4.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pistolj-lakiranje": {
+    "path": "assets/prod-pistolj-lakiranje.webp",
+    "label": "Pištolj za lakiranje HVLP sa gornjom posudom",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D9%BE%DB%8C%D8%B3%D8%AA%D9%88%D9%84%D9%87_%D8%B1%D9%86%DA%AF_%D8%AD%D8%B1%D9%81%D9%87_%D8%A7%DB%8C_%D8%B3%D9%87_%D8%AA%D9%86%D8%B8%DB%8C%D9%85_%D8%A7%DB%8C%D8%AA%D8%A7%D9%84%DA%A9%D9%88_%D9%85%D8%AF%D9%84_ITALCO_TTS.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pistolj-pjena": {
+    "path": "assets/prod-pistolj-pjena.webp",
+    "label": "Pištolj za pur (montažnu) pjenu",
+    "source_url": "https://image.made-in-china.com/2f0j00biykTnfGOPuU/Aluminum-Material-Foam-Expanding-Spray-Gun-Sealant-Dispensing-PU-Insulating-Applicator-Tool.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pistolj-silikon": {
+    "path": "assets/prod-pistolj-silikon.webp",
+    "label": "Pištolj za silikon",
+    "source_url": "https://www.flickr.com/photos/66958833@N05/17306987816",
+    "license": "CC BY 2.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-plinska-boca": {
+    "path": "assets/prod-plinska-boca.webp",
+    "label": "Plinska boca / kartuša i reduktor gasa",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Campingaz_C206_pierceable_gas_cylinder.jpg",
+    "license": "CC BY-SA 3.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pneumatika-spojnica": {
+    "path": "assets/prod-pneumatika-spojnica.webp",
+    "label": "Pneumatska spojnica (brzi kuplung)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rtc-serie-171.08-gruppe.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-podloska": {
+    "path": "assets/prod-podloska.webp",
+    "label": "Podloška ravna (DIN 125)",
+    "source_url": "https://image.made-in-china.com/2f0j00bdBcrpmWkkzC/Steel-Stainless-304-316-Washer-DIN-125-Standard-Zinc-Plain-Gasket-A2-A4-Flat-Washer.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-podloska-epdm": {
+    "path": "assets/prod-podloska-epdm.webp",
+    "label": "Lijepljena krovna podloška sa EPDM gumom",
+    "source_url": "https://image.made-in-china.com/202f0j00sYUKkRgzgZoi/Stainless-Steel-EPDM-Rubber-Bonded-Sealing-Washer-Waterproof-Metal-Washer-for-Fastener-Applications.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-podloska-feder": {
+    "path": "assets/prod-podloska-feder.webp",
+    "label": "Opružna (feder) podloška (DIN 127)",
+    "source_url": "https://image.made-in-china.com/202f0j00gKCklYEyhBzH/Zsl-Sslw-316-Stainless-Steel-Plain-Finish-M1-6-M24-DIN-127-Spring-Lock-Washers.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-podloska-nazubljena": {
+    "path": "assets/prod-podloska-nazubljena.webp",
+    "label": "Nazubljena sigurnosna podloška (DIN 6798)",
+    "source_url": "local://user_upload/image_3.png",
+    "license": "User-Provided Studio Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-podloska-siroka": {
+    "path": "assets/prod-podloska-siroka.webp",
+    "label": "Podloška široka karoserijska (DIN 9021)",
+    "source_url": "https://image.made-in-china.com/2f0j00rYRZGTIybAbF/Factory-Supply-DIN-9021-White-Blue-Yellow-Zinc-Plated-Coating-Carbon-Steel-Penny-Fender-Washer-Fastener.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pop-nitna": {
+    "path": "assets/prod-pop-nitna.webp",
+    "label": "Pop nitna (zakovica DIN 7337)",
+    "source_url": "local://scripts/build_assets.py#prod-pop-nitna",
+    "license": "Project Studio Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pur-pjena": {
+    "path": "assets/prod-pur-pjena.webp",
+    "label": "Pur (montažna) pjena 750ml",
+    "source_url": "https://image.made-in-china.com/2f0j00qtwBpvJcrWkU/Eco-Friendly-PU-Foam-Insulation-Spray-Can-for-Windows-and-Doors.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pvc-cep": {
+    "path": "assets/prod-pvc-cep.webp",
+    "label": "PVC čep za kvadratne i okrugle cijevi",
+    "source_url": "https://image.made-in-china.com/202f0j00lItZhbkdfRcF/Black-Plastic-Square-Sled-Glide-Square-Pipe-Polyethylene-Plugs-for-Square-Tube-Furniture-Tubing-End-Cap-Chair-Leg-Plug.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-rascjepka-ekser": {
+    "path": "assets/prod-rascjepka-ekser.webp",
+    "label": "Rascjepka (DIN 94), elastični zatik i ekser",
+    "source_url": "https://image.made-in-china.com/202f0j00fuqSoANGAhcr/Split-Pin-DIN-94-Carbon-Steel-Cotter-Pin-Factory-Direct-Utility-Grade-MTC-Heat-Number-Traceability-For-Substation-Hardware.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-reflektor-led": {
+    "path": "assets/prod-reflektor-led.webp",
+    "label": "Prenosni radni LED reflektor",
+    "source_url": "https://image.made-in-china.com/202f0j00rIjZzNeLlKoh/Rechargeable-LED-Floodlight-Stand-for-Portable-Outdoor-Work-Lighting.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-rezna-ploca": {
+    "path": "assets/prod-rezna-ploca.webp",
+    "label": "Rezna i brusna ploča za metal i kamen",
+    "source_url": "local://scripts/build_assets.py#prod-rezna-ploca",
+    "license": "Project Studio Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sajla-lanac": {
+    "path": "assets/prod-sajla-lanac.webp",
+    "label": "Čelična / INOX sajla i lanac",
+    "source_url": "https://image.made-in-china.com/202f0j00hFkqmIAKwfcH/2-0mm-7X7-PVC-Nylon-Coated-Steel-Wire-Rope-Cable-Sling-for-Lifting.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sarka-vezni": {
+    "path": "assets/prod-sarka-vezni.webp",
+    "label": "Šarka i baglama za vrata",
+    "source_url": "https://image.made-in-china.com/2f0j00wHLMuseWAIri/Yh2434-1-Inch-201-304-Stainless-Steel-Butt-Hinge-Flat-Open-Folding-Hardware-for-Door-Window-Cabinet.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-seger": {
+    "path": "assets/prod-seger.webp",
+    "label": "Seger osigurač / uskočnik (DIN 471 / DIN 472)",
+    "source_url": "https://i.ebayimg.com/images/g/M-QAAOSwrSNnPZ1j/s-l1200.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-selna": {
+    "path": "assets/prod-selna.webp",
+    "label": "Šelna (obujmica) za crijevo",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Abrazadera_Asfa_%E2%80%9CS%E2%80%9D_Titanio.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-silikon-lepak": {
+    "path": "assets/prod-silikon-lepak.webp",
+    "label": "Silikon i diht masa u kartuši",
+    "source_url": "https://image.made-in-china.com/2f0j00iQgZPtfnIEkH/Stelar-Solvent-Free-No-Nail-Adhesive-Flexible-Multipurpose-Construction-Mounting-Glue-for-Wood-Tile-Metal-Bonding.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-skopac-kuka": {
+    "path": "assets/prod-skopac-kuka.webp",
+    "label": "Škopac, žabica za sajlu i okasti vijak",
+    "source_url": "https://image.made-in-china.com/2f0j00dYfqkCbEstpL/5-16-3-8-1-2-DIN-82101-Stainless-Steel-304-Heavy-Duty-Straight-D-Type-Dee-Ring-Shackle.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-smirgl": {
+    "path": "assets/prod-smirgl.webp",
+    "label": "Brusni disk / lamelasti šmirgl",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Klingspor_SMT324_flap_disc_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-spaner-karabinjer": {
+    "path": "assets/prod-spaner-karabinjer.webp",
+    "label": "Španer (DIN 1480) i karabinjer (DIN 5299)",
+    "source_url": "https://image.made-in-china.com/2f0j00TQAeakOFrocB/Steel-Keychain-Key-Ring-Snap-Hooks-DIN5299c-Spring-Hook-Carabiner.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sprej-hemija": {
+    "path": "assets/prod-sprej-hemija.webp",
+    "label": "Tehnički sprej (mazivo, cink, čistač)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:WD-40_in_Can.jpg",
+    "license": "CC BY-SA 3.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-tipl": {
+    "path": "assets/prod-tipl.webp",
+    "label": "Najlonski i udarni tipl",
+    "source_url": "https://image.made-in-china.com/2f0j00ZEsjBwvCkaqr/Nylon-Fish-Shaped-Plastic-Expansion-Bolts-Yellow-Green-Gray-White-5mm-Rubber-Wall-Plug-Anchors.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-tockic": {
+    "path": "assets/prod-tockic.webp",
+    "label": "Montažni i transportni točkić",
+    "source_url": "local://scripts/build_assets.py#prod-tockic",
+    "license": "Project Studio Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-torban": {
+    "path": "assets/prod-torban.webp",
+    "label": "Torban vijak sa oblim vrhom i kvadratnim vratom (DIN 603)",
+    "source_url": "https://image.made-in-china.com/202f0j00FIUvrnBzrpkJ/High-Strength-DIN-603-Zinc-Steel-Carriage-Bolts-Square-Neck-Round-Head.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-traka-izolir": {
+    "path": "assets/prod-traka-izolir.webp",
+    "label": "Izolir i krep (molerska) traka",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Electrical-tape_black.jpg",
+    "license": "Public domain",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-trake-vezice": {
+    "path": "assets/prod-trake-vezice.webp",
+    "label": "PVC vezice (stezne trake)",
+    "source_url": "local://scripts/build_assets.py#prod-trake-vezice",
+    "license": "Project Studio Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-ugaonik-lim": {
+    "path": "assets/prod-ugaonik-lim.webp",
+    "label": "Pocinkovani ugaonik i vezni lim",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gray_angle_bracket_-_12.5_cm_-_A.jpg",
+    "license": "CC0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-ureznica": {
+    "path": "assets/prod-ureznica.webp",
+    "label": "Ureznica i nareznica za navoj (HSS DIN 352)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gewindeschneider_01_KMJ.jpg",
+    "license": "CC BY-SA 3.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vijak-cilindricni": {
+    "path": "assets/prod-vijak-cilindricni.webp",
+    "label": "Mašinski vijak sa cilindričnom / poluloptastom glavom (DIN 7985 / DIN 84)",
+    "source_url": "https://image.made-in-china.com/202f0j00jFkBLdwqeIbM/M3-X-6mm-Phillips-Pan-Head-Machine-Screws-DIN-7985-Stainless-Steel-304.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vijak-din931": {
+    "path": "assets/prod-vijak-din931.webp",
+    "label": "Mašinski vijak sa delimičnim navojem (DIN 931)",
+    "source_url": "https://image.made-in-china.com/2f0j00ItBKVfcJAwqQ/DIN-931-Carbon-Steel-Zinc-Plated-Partial-Thread-Hex-Bolt-M6-M8-M10-M12-M16-DIN931.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vijak-drvo": {
+    "path": "assets/prod-vijak-drvo.webp",
+    "label": "Vijak za drvo i ivericu (upuštena glava PZ)",
+    "source_url": "local://scripts/build_assets.py#prod_vijak_drvo",
+    "license": "Project Studio Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vijak-drvo-571": {
+    "path": "assets/prod-vijak-drvo-571.webp",
+    "label": "Vijak za drvo šestougaoni / tirfon (DIN 571)",
+    "source_url": "https://image.made-in-china.com/2f0j00rgAbUGZzsEuv/1-4-X-2-Stainless-Steel-Hex-Lag-Screw-18-8-A2-DIN571-Lag-Bolt-Heavy-Duty-Wood-Screw.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vijak-farmer-ral": {
+    "path": "assets/prod-vijak-farmer-ral.webp",
+    "label": "Krovni / farmer samobušeći vijak sa EPDM podloškom (RAL)",
+    "source_url": "https://image.made-in-china.com/2f0j00ZPYevsKIkSrM/Creditsolid-Phillips-Torx-Slotted-Hex-Flange-Csk-Pan-Wafer-Head-Self-Tapping-Self-Drilling-Tek-Roofing-Screws-with-EPDM-Washer.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vijak-gips": {
+    "path": "assets/prod-vijak-gips.webp",
+    "label": "Vijak za gips / regips crni fosfatirani",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Drywall_screw.png",
+    "license": "CC BY-SA 3.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vijak-inox": {
+    "path": "assets/prod-vijak-inox.webp",
+    "label": "INOX A2 / A4 nerđajući vijak",
+    "source_url": "https://image.made-in-china.com/202f0j00ZsvBKbUMQSqD/Hexagon-Head-DIN933-Machine-Screw-ANSI-ASME-Stainless-Steel-304-316-Hex-Bolt.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vijak-lim": {
+    "path": "assets/prod-vijak-lim.webp",
+    "label": "Samobušeći vijak za lim šestougaona glava (DIN 7504 K)",
+    "source_url": "local://scripts/build_assets.py#prod_vijak_lim",
+    "license": "Project Studio Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vijak-lim-krstasti": {
+    "path": "assets/prod-vijak-lim-krstasti.webp",
+    "label": "Vijak za lim i samobušeći krstasti (DIN 7981 / DIN 7504 N/P)",
+    "source_url": "https://image.made-in-china.com/2f0j00YszWEblaqVUj/DIN-7981-M3-5-13-Phillips-Drive-Cross-Recessed-Type-Ab-Thread-Steel-Stainless-Steel-304-Pan-Head-Self-Tapping-Screw.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vijak-torx-drvo": {
+    "path": "assets/prod-vijak-torx-drvo.webp",
+    "label": "Torx vijak za drvo i konstrukcije (TX)",
+    "source_url": "https://image.made-in-china.com/2f0j00kTYBcrhzIEgM/304ss-Pan-Phillips-Flat-Head-Screw-Torx-Square-Drive-Robertson-Wood-Stainless-Steel-Self-Tapping-Decking-Screws.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vijak-upusteni": {
+    "path": "assets/prod-vijak-upusteni.webp",
+    "label": "Mašinski vijak sa upuštenom glavom krstasti (DIN 965)",
+    "source_url": "https://image.made-in-china.com/2f0j00KyYbhSorkZuj/Stainless-Steel-DIN-965-Flat-Head-Countersunk-Phillips-Machine-Screw.jpg",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-zica-co2": {
+    "path": "assets/prod-zica-co2.webp",
+    "label": "Bakrena CO2 žica za zavarivanje na koturu (MIG/MAG)",
+    "source_url": "https://i.ebayimg.com/images/g/hhQAAeSwJmhqh-Rm/s-l1200.webp",
+    "license": "Manufacturer Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
   }
 }

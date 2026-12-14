@@ -1,0 +1,5794 @@
+{
+  "metadata": {
+    "auditor": "Agent 2 — Mašinski inženjer i prodavac vijčane robe",
+    "store": "TR. Šaraf Bijeljina",
+    "catalogPath": "/home/antigravity/saraf-katalog/data/catalog.json",
+    "etlScriptPath": "/home/antigravity/saraf-katalog/scripts/build_catalog.py",
+    "totalProductsAudited": 1033,
+    "totalSkusAudited": 2549,
+    "totalWrongMappingsFound": 199,
+    "totalWrongSkusAffected": 403,
+    "approvedKeysTotal": 93,
+    "keptApprovedKeys": [
+      "prod-anker",
+      "prod-brava-katanac",
+      "prod-burgija-beton",
+      "prod-burgija-drvo",
+      "prod-burgija-metal",
+      "prod-cekic",
+      "prod-crijevo-vazduh",
+      "prod-dijamantska-ploca",
+      "prod-elektroda",
+      "prod-gurtna",
+      "prod-htz-naocare",
+      "prod-htz-rukavice",
+      "prod-imbus-upusteni",
+      "prod-klijesta",
+      "prod-klizac-vodjica",
+      "prod-kljuc-gedora",
+      "prod-kljuc-imbus",
+      "prod-lampa-led",
+      "prod-lemilica",
+      "prod-masinski-vijak",
+      "prod-matica",
+      "prod-metar-libela",
+      "prod-odvijac",
+      "prod-pistolj-lakiranje",
+      "prod-pistolj-silikon",
+      "prod-pneumatika-spojnica",
+      "prod-pop-nitna",
+      "prod-rezna-ploca",
+      "prod-sarka-vezni",
+      "prod-selna",
+      "prod-silikon-lepak",
+      "prod-smirgl",
+      "prod-spaner-karabinjer",
+      "prod-sprej-hemija",
+      "prod-tipl",
+      "prod-tockic",
+      "prod-trake-vezice",
+      "prod-vijak-din931",
+      "prod-vijak-drvo",
+      "prod-vijak-drvo-571",
+      "prod-vijak-lim"
+    ],
+    "newOrReplacedApprovedKeys": [
+      "prod-imbus-vijak",
+      "prod-imbus-crv",
+      "prod-vijak-upusteni",
+      "prod-vijak-cilindricni",
+      "prod-vijak-lim-krstasti",
+      "prod-vijak-farmer-ral",
+      "prod-vijak-gips",
+      "prod-torban",
+      "prod-vijak-torx-drvo",
+      "prod-hangar",
+      "prod-navojna-sipka",
+      "prod-rascjepka-ekser",
+      "prod-matica-leptir",
+      "prod-matica-slepa",
+      "prod-matica-samokociva",
+      "prod-matica-prirubnica",
+      "prod-matica-produzena",
+      "prod-matica-unit",
+      "prod-matica-niska",
+      "prod-podloska",
+      "prod-podloska-siroka",
+      "prod-podloska-feder",
+      "prod-podloska-nazubljena",
+      "prod-podloska-epdm",
+      "prod-seger",
+      "prod-zica-co2",
+      "prod-maska-varenje",
+      "prod-klijesta-varenje",
+      "prod-magnet-varenje",
+      "prod-adapter-sds",
+      "prod-ureznica",
+      "prod-bitovi-set",
+      "prod-cetka-celicna",
+      "prod-pvc-cep",
+      "prod-ugaonik-lim",
+      "prod-brava-cilindar",
+      "prod-kvaka-reza",
+      "prod-pistolj-pjena",
+      "prod-pur-pjena",
+      "prod-hemijski-anker",
+      "prod-manometar-gume",
+      "prod-reflektor-led",
+      "prod-traka-izolir",
+      "prod-gedora-racna",
+      "prod-kruna-testera",
+      "prod-skopac-kuka",
+      "prod-kruzna-pila",
+      "prod-sajla-lanac",
+      "prod-domacinstvo",
+      "prod-plinska-boca",
+      "prod-lepak-tuba",
+      "prod-vijak-inox"
+    ],
+    "deprecatedRemovedKeys": [
+      "prod-bitovi-ureznica"
+    ],
+    "unusedApprovedKeys": [
+      "prod-seger"
+    ],
+    "unusedApprovedKeysExplanation": "prod-seger rule is configured for DIN 471/472/988 circlips under Podloške (strictly excluding Kliješta seger -> prod-klijesta); current inventory Excel only carries circlip pliers rather than loose circlips."
+  },
+  "wrongMappingsSummaryByTransition": [
+    {
+      "fromImgKey": "prod-bitovi-ureznica",
+      "toImgKey": "prod-adapter-sds",
+      "productCount": 22,
+      "skuCount": 26,
+      "sampleProducts": [
+        "Adapter SDS PLUS",
+        "Magnetni nastavak",
+        "Nastavak 1/2",
+        "Trn bus.mk3-b",
+        "Adapter 450 SDS MAX",
+        "Adapter SDS MAX"
+      ]
+    },
+    {
+      "fromImgKey": "prod-vijak-drvo",
+      "toImgKey": "prod-vijak-torx-drvo",
+      "productCount": 17,
+      "skuCount": 46,
+      "sampleProducts": [
+        "Turbo vijak",
+        "Ekofix vijak",
+        "Vijak TX40",
+        "Vijak za drvo TX",
+        "TX s.g",
+        "Vijak TX20"
+      ]
+    },
+    {
+      "fromImgKey": "prod-kruzna-pila",
+      "toImgKey": "prod-dijamantska-ploca",
+      "productCount": 15,
+      "skuCount": 17,
+      "sampleProducts": [
+        "Dijamantska testera crna",
+        "Dijamantska testera falon-tech",
+        "Dijamantska testera",
+        "Dijamantska testera 230 segment",
+        "Dijamantska testera 230 turbo",
+        "Dijamantska testera ant TVARDY"
+      ]
+    },
+    {
+      "fromImgKey": "prod-klijesta",
+      "toImgKey": "prod-klijesta-varenje",
+      "productCount": 10,
+      "skuCount": 10,
+      "sampleProducts": [
+        "Držač elektrode G",
+        "Kliješta mase 600a",
+        "Kliješta varenje 15AK",
+        "Kliješta varenje 24KD",
+        "Kliješta za masu",
+        "Kliješta za masu 300 A"
+      ]
+    },
+    {
+      "fromImgKey": "prod-vijak-drvo",
+      "toImgKey": "prod-vijak-farmer-ral",
+      "productCount": 9,
+      "skuCount": 15,
+      "sampleProducts": [
+        "Vijak ral3009",
+        "Vijak ral5010",
+        "Vijak ral6028",
+        "Vijak ral8019",
+        "Vijak ral9002",
+        "Vijak ral9006"
+      ]
+    },
+    {
+      "fromImgKey": "prod-bitovi-ureznica",
+      "toImgKey": "prod-ureznica",
+      "productCount": 9,
+      "skuCount": 18,
+      "sampleProducts": [
+        "Ureznica",
+        "Alat za odvrtanje vijaka",
+        "Držač za nareznicu manji",
+        "Držač za nareznicu veći",
+        "Držač za ureznicu",
+        "Komplet popravak nav"
+      ]
+    },
+    {
+      "fromImgKey": "prod-bitovi-ureznica",
+      "toImgKey": "prod-bitovi-set",
+      "productCount": 8,
+      "skuCount": 9,
+      "sampleProducts": [
+        "Bit zavrtanje",
+        "Bit T30 30mm",
+        "PH2 bit rigips",
+        "Set bitova box",
+        "Set za ostrenje",
+        "ZHIWEI PH2x25"
+      ]
+    },
+    {
+      "fromImgKey": "prod-ugaonik-lim",
+      "toImgKey": "prod-pvc-cep",
+      "productCount": 8,
+      "skuCount": 23,
+      "sampleProducts": [
+        "PVC čep za cijev",
+        "Cep",
+        "PVC čep za cijev /4",
+        "Cep elipsa",
+        "Plasticna nogica mala",
+        "Plasticna nogica meka"
+      ]
+    },
+    {
+      "fromImgKey": "prod-vijak-lim",
+      "toImgKey": "prod-vijak-lim-krstasti",
+      "productCount": 6,
+      "skuCount": 44,
+      "sampleProducts": [
+        "Vijak za lim ravna glava",
+        "Vijak za lim s.g",
+        "Samorezac s.g",
+        "Vijak sam,siroka gl",
+        "Vijak sam.p4",
+        "Vijak za lim upušt.glava"
+      ]
+    },
+    {
+      "fromImgKey": "prod-masinski-vijak",
+      "toImgKey": "prod-vijak-cilindricni",
+      "productCount": 5,
+      "skuCount": 33,
+      "sampleProducts": [
+        "Mašinski vijak 130",
+        "Mašinski vijak 534",
+        "Mašinski vijak cilindrični DIN 7985",
+        "Mašinski vijak cilindrični DIN 84",
+        "Mašinski vijak a5x8 DIN 84"
+      ]
+    },
+    {
+      "fromImgKey": "prod-vijak-drvo",
+      "toImgKey": "prod-vijak-inox",
+      "productCount": 5,
+      "skuCount": 14,
+      "sampleProducts": [
+        "Vijak za ivericu A2",
+        "Salonit vijak A2",
+        "INOX vijak",
+        "Vijak INOX A2",
+        "Vijak za drvo DIN 7995 A2"
+      ]
+    },
+    {
+      "fromImgKey": "prod-vijak-drvo",
+      "toImgKey": "prod-masinski-vijak",
+      "productCount": 5,
+      "skuCount": 6,
+      "sampleProducts": [
+        "Vijak 10,9",
+        "Vijak lamel",
+        "Vijak skela",
+        "Vijak za poklopac WC",
+        "Vijak za skelu"
+      ]
+    },
+    {
+      "fromImgKey": "prod-podloska",
+      "toImgKey": "prod-podloska-epdm",
+      "productCount": 4,
+      "skuCount": 7,
+      "sampleProducts": [
+        "Lijepljena podloška",
+        "Krovna podloška gumena",
+        "Krovna podloška metalna",
+        "Podloška. gumica A2"
+      ]
+    },
+    {
+      "fromImgKey": "prod-burgija-metal",
+      "toImgKey": "prod-burgija-drvo",
+      "productCount": 4,
+      "skuCount": 4,
+      "sampleProducts": [
+        "Burgija Šarka gran",
+        "Burgija Šarka obicni",
+        "Glodalo utor 8",
+        "Glodalo za utore"
+      ]
+    },
+    {
+      "fromImgKey": "prod-podloska",
+      "toImgKey": "prod-podloska-siroka",
+      "productCount": 3,
+      "skuCount": 13,
+      "sampleProducts": [
+        "Podloška široka",
+        "Podloška široka DIN 9021 A2",
+        "Široka Podloška"
+      ]
+    },
+    {
+      "fromImgKey": "prod-rezna-ploca",
+      "toImgKey": "prod-smirgl",
+      "productCount": 3,
+      "skuCount": 3,
+      "sampleProducts": [
+        "Disk za kamen p100 GEKO",
+        "Disk za kamen p40 GEKO",
+        "Disk za kamen p80 GEKO"
+      ]
+    },
+    {
+      "fromImgKey": "prod-kljuc-gedora",
+      "toImgKey": "prod-gedora-racna",
+      "productCount": 3,
+      "skuCount": 3,
+      "sampleProducts": [
+        "Ključ 4u1",
+        "Kompl.kljuceva 1/2",
+        "Set tvrdi kljucevi"
+      ]
+    },
+    {
+      "fromImgKey": "prod-klijesta",
+      "toImgKey": "prod-odvijac",
+      "productCount": 3,
+      "skuCount": 3,
+      "sampleProducts": [
+        "Sarafciger 6",
+        "Sarafcigeri kompl 7el",
+        "Set sarafciger 2"
+      ]
+    },
+    {
+      "fromImgKey": "prod-rezna-ploca",
+      "toImgKey": "prod-kruzna-pila",
+      "productCount": 3,
+      "skuCount": 3,
+      "sampleProducts": [
+        "Test za met. ubod5",
+        "Test.lm040500",
+        "Tester za drvo 300x32x40T"
+      ]
+    },
+    {
+      "fromImgKey": "prod-brava-katanac",
+      "toImgKey": "prod-brava-cilindar",
+      "productCount": 3,
+      "skuCount": 3,
+      "sampleProducts": [
+        "Ceona ploča za bravu",
+        "Mehanizam za vrata",
+        "Zastitnik cilindra"
+      ]
+    },
+    {
+      "fromImgKey": "prod-masinski-vijak",
+      "toImgKey": "prod-vijak-inox",
+      "productCount": 2,
+      "skuCount": 7,
+      "sampleProducts": [
+        "Mašinski vijak sa punim navojem DIN 933 A2",
+        "Mašinski vijak A2"
+      ]
+    },
+    {
+      "fromImgKey": "prod-podloska-feder",
+      "toImgKey": "prod-podloska-nazubljena",
+      "productCount": 2,
+      "skuCount": 6,
+      "sampleProducts": [
+        "Podloška nazubljena",
+        "Nazubljena Podloška"
+      ]
+    },
+    {
+      "fromImgKey": "prod-vijak-drvo",
+      "toImgKey": "prod-torban",
+      "productCount": 2,
+      "skuCount": 4,
+      "sampleProducts": [
+        "Raonik vijak",
+        "Lemes vijak 8,8"
+      ]
+    },
+    {
+      "fromImgKey": "prod-vijak-drvo",
+      "toImgKey": "prod-skopac-kuka",
+      "productCount": 2,
+      "skuCount": 4,
+      "sampleProducts": [
+        "U vijak",
+        "Vijak oko drvo"
+      ]
+    },
+    {
+      "fromImgKey": "prod-vijak-gips",
+      "toImgKey": "prod-skopac-kuka",
+      "productCount": 2,
+      "skuCount": 3,
+      "sampleProducts": [
+        "Vijak kuka gips",
+        "Vijak oko gips"
+      ]
+    },
+    {
+      "fromImgKey": "prod-vijak-drvo",
+      "toImgKey": "prod-rascjepka-ekser",
+      "productCount": 2,
+      "skuCount": 2,
+      "sampleProducts": [
+        "Klin sa poprecnim nav",
+        "Klobna 30mmx10mm"
+      ]
+    },
+    {
+      "fromImgKey": "prod-metar-libela",
+      "toImgKey": "prod-klijesta",
+      "productCount": 2,
+      "skuCount": 4,
+      "sampleProducts": [
+        "Automatska stega",
+        "Stolarska stega"
+      ]
+    },
+    {
+      "fromImgKey": "prod-burgija-metal",
+      "toImgKey": "prod-kruna-testera",
+      "productCount": 2,
+      "skuCount": 3,
+      "sampleProducts": [
+        "Burgija",
+        "Sestar za keramiku"
+      ]
+    },
+    {
+      "fromImgKey": "prod-burgija-metal",
+      "toImgKey": "prod-burgija-beton",
+      "productCount": 2,
+      "skuCount": 3,
+      "sampleProducts": [
+        "Burgija Y",
+        "Quadro sdd borer"
+      ]
+    },
+    {
+      "fromImgKey": "prod-bitovi-ureznica",
+      "toImgKey": "prod-rascjepka-ekser",
+      "productCount": 2,
+      "skuCount": 3,
+      "sampleProducts": [
+        "Municija za klamericu",
+        "Rapid municija za heftalicu"
+      ]
+    },
+    {
+      "fromImgKey": "prod-pneumatika-spojnica",
+      "toImgKey": "prod-klijesta-varenje",
+      "productCount": 2,
+      "skuCount": 3,
+      "sampleProducts": [
+        "Dizna",
+        "Šoba"
+      ]
+    },
+    {
+      "fromImgKey": "prod-htz-rukavice",
+      "toImgKey": "prod-maska-varenje",
+      "productCount": 2,
+      "skuCount": 2,
+      "sampleProducts": [
+        "Aut. maska var.orzel",
+        "Aut. maska var.profi gr"
+      ]
+    },
+    {
+      "fromImgKey": "prod-lepak-tuba",
+      "toImgKey": "prod-silikon-lepak",
+      "productCount": 2,
+      "skuCount": 2,
+      "sampleProducts": [
+        "Bison 1250c za kamin",
+        "Lepak sofersajbna"
+      ]
+    },
+    {
+      "fromImgKey": "prod-reflektor-led",
+      "toImgKey": "prod-lampa-led",
+      "productCount": 2,
+      "skuCount": 2,
+      "sampleProducts": [
+        "Punjac USB sa kablom",
+        "USB kabal za punjac"
+      ]
+    },
+    {
+      "fromImgKey": "prod-matica-slepa",
+      "toImgKey": "prod-matica-produzena",
+      "productCount": 1,
+      "skuCount": 8,
+      "sampleProducts": [
+        "Produžena matica"
+      ]
+    },
+    {
+      "fromImgKey": "prod-matica-slepa",
+      "toImgKey": "prod-matica-leptir",
+      "productCount": 1,
+      "skuCount": 5,
+      "sampleProducts": [
+        "Navrtka leptir"
+      ]
+    },
+    {
+      "fromImgKey": "prod-matica",
+      "toImgKey": "prod-matica-prirubnica",
+      "productCount": 1,
+      "skuCount": 4,
+      "sampleProducts": [
+        "Matica sa prirubnicom DIN 6923"
+      ]
+    },
+    {
+      "fromImgKey": "prod-vijak-lim",
+      "toImgKey": "prod-vijak-gips",
+      "productCount": 1,
+      "skuCount": 4,
+      "sampleProducts": [
+        "Regips vijak samo"
+      ]
+    },
+    {
+      "fromImgKey": "prod-matica",
+      "toImgKey": "prod-matica-unit",
+      "productCount": 1,
+      "skuCount": 3,
+      "sampleProducts": [
+        "Navrtka unit"
+      ]
+    },
+    {
+      "fromImgKey": "prod-vijak-drvo",
+      "toImgKey": "prod-vijak-drvo-571",
+      "productCount": 1,
+      "skuCount": 3,
+      "sampleProducts": [
+        "Salonit vijak"
+      ]
+    },
+    {
+      "fromImgKey": "prod-matica",
+      "toImgKey": "prod-matica-slepa",
+      "productCount": 1,
+      "skuCount": 2,
+      "sampleProducts": [
+        "Matica ukrasna A2"
+      ]
+    },
+    {
+      "fromImgKey": "prod-vijak-lim",
+      "toImgKey": "prod-vijak-farmer-ral",
+      "productCount": 1,
+      "skuCount": 2,
+      "sampleProducts": [
+        "Samobušeći vijak braon DIN 7504 K"
+      ]
+    },
+    {
+      "fromImgKey": "prod-matica",
+      "toImgKey": "prod-matica-niska",
+      "productCount": 1,
+      "skuCount": 1,
+      "sampleProducts": [
+        "Matica šestostrana DIN 439"
+      ]
+    },
+    {
+      "fromImgKey": "prod-vijak-drvo",
+      "toImgKey": "prod-vijak-cilindricni",
+      "productCount": 1,
+      "skuCount": 1,
+      "sampleProducts": [
+        "Vijak za rucku"
+      ]
+    },
+    {
+      "fromImgKey": "prod-vijak-drvo",
+      "toImgKey": "prod-anker",
+      "productCount": 1,
+      "skuCount": 1,
+      "sampleProducts": [
+        "Vijaksa kosuljom"
+      ]
+    },
+    {
+      "fromImgKey": "prod-vijak-drvo",
+      "toImgKey": "prod-vijak-lim-krstasti",
+      "productCount": 1,
+      "skuCount": 1,
+      "sampleProducts": [
+        "Vijaksamou.široka glava"
+      ]
+    },
+    {
+      "fromImgKey": "prod-bitovi-ureznica",
+      "toImgKey": "prod-pistolj-lakiranje",
+      "productCount": 1,
+      "skuCount": 4,
+      "sampleProducts": [
+        "Komplet popravku"
+      ]
+    },
+    {
+      "fromImgKey": "prod-kljuc-imbus",
+      "toImgKey": "prod-gedora-racna",
+      "productCount": 1,
+      "skuCount": 3,
+      "sampleProducts": [
+        "Nasadni imbus1/2"
+      ]
+    },
+    {
+      "fromImgKey": "prod-cekic",
+      "toImgKey": "prod-klijesta",
+      "productCount": 1,
+      "skuCount": 2,
+      "sampleProducts": [
+        "Kliješta spicasta"
+      ]
+    },
+    {
+      "fromImgKey": "prod-burgija-beton",
+      "toImgKey": "prod-kruna-testera",
+      "productCount": 1,
+      "skuCount": 1,
+      "sampleProducts": [
+        "Freza za beton"
+      ]
+    },
+    {
+      "fromImgKey": "prod-klijesta",
+      "toImgKey": "prod-adapter-sds",
+      "productCount": 1,
+      "skuCount": 1,
+      "sampleProducts": [
+        "Mjesaci za maasu"
+      ]
+    },
+    {
+      "fromImgKey": "prod-bitovi-ureznica",
+      "toImgKey": "prod-brava-cilindar",
+      "productCount": 1,
+      "skuCount": 1,
+      "sampleProducts": [
+        "Prihvatnik"
+      ]
+    },
+    {
+      "fromImgKey": "prod-brava-katanac",
+      "toImgKey": "prod-kvaka-reza",
+      "productCount": 1,
+      "skuCount": 1,
+      "sampleProducts": [
+        "Odbojnik za vrata"
+      ]
+    },
+    {
+      "fromImgKey": "prod-ugaonik-lim",
+      "toImgKey": "prod-kvaka-reza",
+      "productCount": 1,
+      "skuCount": 1,
+      "sampleProducts": [
+        "Rucka za drvenu kutiju"
+      ]
+    },
+    {
+      "fromImgKey": "prod-ugaonik-lim",
+      "toImgKey": "prod-magnet-varenje",
+      "productCount": 1,
+      "skuCount": 1,
+      "sampleProducts": [
+        "Magnetni ugaonik"
+      ]
+    },
+    {
+      "fromImgKey": "prod-traka-izolir",
+      "toImgKey": "prod-ugaonik-lim",
+      "productCount": 1,
+      "skuCount": 1,
+      "sampleProducts": [
+        "Perforirana traka A2"
+      ]
+    },
+    {
+      "fromImgKey": "prod-pneumatika-spojnica",
+      "toImgKey": "prod-klijesta",
+      "productCount": 1,
+      "skuCount": 1,
+      "sampleProducts": [
+        "Popklij. pneumats"
+      ]
+    },
+    {
+      "fromImgKey": "prod-manometar-gume",
+      "toImgKey": "prod-plinska-boca",
+      "productCount": 1,
+      "skuCount": 1,
+      "sampleProducts": [
+        "Reduktor gasa co2/argon"
+      ]
+    },
+    {
+      "fromImgKey": "prod-lepak-tuba",
+      "toImgKey": "prod-pur-pjena",
+      "productCount": 1,
+      "skuCount": 1,
+      "sampleProducts": [
+        "Tekapur m500l"
+      ]
+    },
+    {
+      "fromImgKey": "prod-sajla-lanac",
+      "toImgKey": "prod-kruzna-pila",
+      "productCount": 1,
+      "skuCount": 1,
+      "sampleProducts": [
+        "Rezna ploča za lanac"
+      ]
+    }
+  ],
+  "wrongMappingsFound": [
+    {
+      "productId": "vijak-za-lim-ravna-glava",
+      "productName": "Vijak za lim ravna glava",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za lim",
+      "standard": null,
+      "material": null,
+      "skuCount": 38,
+      "sampleRawNames": [
+        "Vijak za lim R.GL. 2.9X16",
+        "Vijak za lim R.GL.3.5X9.5",
+        "Vijak za lim R.GL.3.5X13"
+      ],
+      "currentImgKey": "prod-vijak-lim",
+      "recommendedImgKey": "prod-vijak-lim-krstasti",
+      "ruleMatched": "Vijci za lim#3",
+      "severity": "high"
+    },
+    {
+      "productId": "masinski-vijak-130",
+      "productName": "Mašinski vijak 130",
+      "catId": "vijcana-roba",
+      "subcat": "Mašinski vijci",
+      "standard": null,
+      "material": null,
+      "skuCount": 22,
+      "sampleRawNames": [
+        "Maš.vijak JUS130 3x14",
+        "Maš.vijak JUS130 3x25",
+        "Maš.vijak JUS130 4x8"
+      ],
+      "currentImgKey": "prod-masinski-vijak",
+      "recommendedImgKey": "prod-vijak-cilindricni",
+      "ruleMatched": "Mašinski vijci#3",
+      "severity": "high"
+    },
+    {
+      "productId": "podloska-siroka",
+      "productName": "Podloška široka",
+      "catId": "vijcana-roba",
+      "subcat": "Podloške",
+      "standard": null,
+      "material": null,
+      "skuCount": 10,
+      "sampleRawNames": [
+        "Siroka pod M5",
+        "Podloška široka M6",
+        "Podloška široka M8"
+      ],
+      "currentImgKey": "prod-podloska",
+      "recommendedImgKey": "prod-podloska-siroka",
+      "ruleMatched": "Podloške#4",
+      "severity": "high"
+    },
+    {
+      "productId": "turbo-vijak",
+      "productName": "Turbo vijak",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": null,
+      "skuCount": 9,
+      "sampleRawNames": [
+        "TURBO VIJAK 7.5X52",
+        "TURBO vijak 7.5x72",
+        "TURBO vijak 7.5x92"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-torx-drvo",
+      "ruleMatched": "Vijci za drvo i ivericu#5",
+      "severity": "high"
+    },
+    {
+      "productId": "produzena-matica",
+      "productName": "Produžena matica",
+      "catId": "vijcana-roba",
+      "subcat": "Matice i navrtke",
+      "standard": null,
+      "material": null,
+      "skuCount": 8,
+      "sampleRawNames": [
+        "Navrtka produžena M5",
+        "Navrtka produžena M6",
+        "Navrtka produžena M8"
+      ],
+      "currentImgKey": "prod-matica-slepa",
+      "recommendedImgKey": "prod-matica-produzena",
+      "ruleMatched": "Matice i navrtke#5",
+      "severity": "critical"
+    },
+    {
+      "productId": "ekofix-vijak",
+      "productName": "Ekofix vijak",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 7,
+      "sampleRawNames": [
+        "Ekofix vijak10X72",
+        "Ekofix vijak10X92",
+        "Ekofix vijak10X112"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-torx-drvo",
+      "ruleMatched": "Specijalni vijci i rascjepke#5",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-tx40",
+      "productName": "Vijak TX40",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": null,
+      "skuCount": 7,
+      "sampleRawNames": [
+        "Vijak TX40 8X120",
+        "Vijak TX40 8X160",
+        "Vijak TX 40 8X180"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-torx-drvo",
+      "ruleMatched": "Vijci za drvo i ivericu#5",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-za-ivericu-a2",
+      "productName": "Vijak za ivericu A2",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": "A2 (Prohrom)",
+      "skuCount": 7,
+      "sampleRawNames": [
+        "Vijak za ivericu A2 4x40",
+        "VIJAK ZA IVERICUA2 4X50",
+        "VIJAK ZA IVERICUA2 5X50"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-inox",
+      "ruleMatched": "Vijci za drvo i ivericu#6",
+      "severity": "high"
+    },
+    {
+      "productId": "masinski-vijak-534",
+      "productName": "Mašinski vijak 534",
+      "catId": "vijcana-roba",
+      "subcat": "Mašinski vijci",
+      "standard": null,
+      "material": null,
+      "skuCount": 6,
+      "sampleRawNames": [
+        "Maš.vijak534 4x20",
+        "Maš.vijak534 4x22",
+        "Maš.vijak534 4x25"
+      ],
+      "currentImgKey": "prod-masinski-vijak",
+      "recommendedImgKey": "prod-vijak-cilindricni",
+      "ruleMatched": "Mašinski vijci#3",
+      "severity": "high"
+    },
+    {
+      "productId": "masinski-vijak-sa-punim-navojem-din-933-a2",
+      "productName": "Mašinski vijak sa punim navojem DIN 933 A2",
+      "catId": "vijcana-roba",
+      "subcat": "Mašinski vijci",
+      "standard": "DIN 933",
+      "material": "A2 (Prohrom)",
+      "skuCount": 6,
+      "sampleRawNames": [
+        "VIJAK 933 A2 5X16",
+        "VIJAK 933 A2 5X20",
+        "VIJAK 933 A2 6X16"
+      ],
+      "currentImgKey": "prod-masinski-vijak",
+      "recommendedImgKey": "prod-vijak-inox",
+      "ruleMatched": "Mašinski vijci#4",
+      "severity": "high"
+    },
+    {
+      "productId": "navrtka-leptir",
+      "productName": "Navrtka leptir",
+      "catId": "vijcana-roba",
+      "subcat": "Matice i navrtke",
+      "standard": null,
+      "material": null,
+      "skuCount": 5,
+      "sampleRawNames": [
+        "Navrtka leptir M5",
+        "Navrtka leptir M6",
+        "Navrtka leptir M8"
+      ],
+      "currentImgKey": "prod-matica-slepa",
+      "recommendedImgKey": "prod-matica-leptir",
+      "ruleMatched": "Matice i navrtke#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "podloska-nazubljena",
+      "productName": "Podloška nazubljena",
+      "catId": "vijcana-roba",
+      "subcat": "Podloške",
+      "standard": null,
+      "material": null,
+      "skuCount": 5,
+      "sampleRawNames": [
+        "Podloška nazubljena M4",
+        "Podloška nazubljena M5",
+        "Podloška nazubljena M6"
+      ],
+      "currentImgKey": "prod-podloska-feder",
+      "recommendedImgKey": "prod-podloska-nazubljena",
+      "ruleMatched": "Podloške#2",
+      "severity": "critical"
+    },
+    {
+      "productId": "vijak-za-drvo-tx",
+      "productName": "Vijak za drvo TX",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": null,
+      "skuCount": 5,
+      "sampleRawNames": [
+        "VIJAK za drvo TX 5X80",
+        "VIJAK za drvo TX 6X100",
+        "VIJAK za drvo TX 6X120"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-torx-drvo",
+      "ruleMatched": "Vijci za drvo i ivericu#5",
+      "severity": "high"
+    },
+    {
+      "productId": "lijepljena-podloska",
+      "productName": "Lijepljena podloška",
+      "catId": "vijcana-roba",
+      "subcat": "Podloške",
+      "standard": null,
+      "material": null,
+      "skuCount": 4,
+      "sampleRawNames": [
+        "Lijepljena podloška 4,8",
+        "Lijepljena podloška 6,3mm",
+        "LIJ.PODLOSKA 6.3X19"
+      ],
+      "currentImgKey": "prod-podloska",
+      "recommendedImgKey": "prod-podloska-epdm",
+      "ruleMatched": "Podloške#5",
+      "severity": "high"
+    },
+    {
+      "productId": "matica-sa-prirubnicom-din-6923",
+      "productName": "Matica sa prirubnicom DIN 6923",
+      "catId": "vijcana-roba",
+      "subcat": "Matice i navrtke",
+      "standard": "DIN 6923",
+      "material": null,
+      "skuCount": 4,
+      "sampleRawNames": [
+        "Matica din 6923 M4",
+        "Navrtka sa podl.DIN6923 M10",
+        "Navrtka sa podl.DIN6923 M12"
+      ],
+      "currentImgKey": "prod-matica",
+      "recommendedImgKey": "prod-matica-prirubnica",
+      "ruleMatched": "Matice i navrtke#4",
+      "severity": "high"
+    },
+    {
+      "productId": "regips-vijak-samo",
+      "productName": "Regips vijak samo",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za lim",
+      "standard": null,
+      "material": null,
+      "skuCount": 4,
+      "sampleRawNames": [
+        "Regips vijak samo.3.5x25",
+        "Regips vijak samo.3.5x35",
+        "Regips vijak samo.3.5x45"
+      ],
+      "currentImgKey": "prod-vijak-lim",
+      "recommendedImgKey": "prod-vijak-gips",
+      "ruleMatched": "Vijci za lim#1",
+      "severity": "high"
+    },
+    {
+      "productId": "tx-s-g",
+      "productName": "TX s.g",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": null,
+      "skuCount": 4,
+      "sampleRawNames": [
+        "TX S.G. 8x140",
+        "TX S.G. 8x180",
+        "TX S.G. 8x280"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-torx-drvo",
+      "ruleMatched": "Vijci za drvo i ivericu#5",
+      "severity": "high"
+    },
+    {
+      "productId": "navrtka-unit",
+      "productName": "Navrtka unit",
+      "catId": "vijcana-roba",
+      "subcat": "Matice i navrtke",
+      "standard": null,
+      "material": null,
+      "skuCount": 3,
+      "sampleRawNames": [
+        "Navrtka unit M6",
+        "Navrtka unit M8",
+        "Navrtka unit M10"
+      ],
+      "currentImgKey": "prod-matica",
+      "recommendedImgKey": "prod-matica-unit",
+      "ruleMatched": "Matice i navrtke#6",
+      "severity": "high"
+    },
+    {
+      "productId": "raonik-vijak",
+      "productName": "Raonik vijak",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 3,
+      "sampleRawNames": [
+        "Raonik vijak 6x35",
+        "Raonik vijak 12x35",
+        "Raonik vijak 12x40"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-torban",
+      "ruleMatched": "Specijalni vijci i rascjepke#7",
+      "severity": "high"
+    },
+    {
+      "productId": "salonit-vijak",
+      "productName": "Salonit vijak",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": null,
+      "skuCount": 3,
+      "sampleRawNames": [
+        "Salonit vijak 8x160",
+        "Salonit vijak 8x250",
+        "Salonit vijak 10x250"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-drvo-571",
+      "ruleMatched": "Vijci za drvo i ivericu#4",
+      "severity": "high"
+    },
+    {
+      "productId": "salonit-vijak-a2",
+      "productName": "Salonit vijak A2",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": "A2 (Prohrom)",
+      "skuCount": 3,
+      "sampleRawNames": [
+        "Salonit A2 6x60",
+        "Salonit A2 8x60",
+        "Salonit A2 8x70"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-inox",
+      "ruleMatched": "Vijci za drvo i ivericu#3",
+      "severity": "high"
+    },
+    {
+      "productId": "u-vijak",
+      "productName": "U vijak",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 3,
+      "sampleRawNames": [
+        "U vijak M5",
+        "U vijak M6",
+        "U vijak M8"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-skopac-kuka",
+      "ruleMatched": "Specijalni vijci i rascjepke#3",
+      "severity": "high"
+    },
+    {
+      "productId": "inox-vijak",
+      "productName": "INOX vijak",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": "Inox (Prohrom)",
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Inox vijak 6x20",
+        "Inox vijak 6x30"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-inox",
+      "ruleMatched": "Specijalni vijci i rascjepke#9",
+      "severity": "high"
+    },
+    {
+      "productId": "matica-ukrasna-a2",
+      "productName": "Matica ukrasna A2",
+      "catId": "vijcana-roba",
+      "subcat": "Matice i navrtke",
+      "standard": null,
+      "material": "A2 (Prohrom)",
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Matica ukrasna A2 M10",
+        "MATICA UKRASNA A2 M12"
+      ],
+      "currentImgKey": "prod-matica",
+      "recommendedImgKey": "prod-matica-slepa",
+      "ruleMatched": "Matice i navrtke#2",
+      "severity": "high"
+    },
+    {
+      "productId": "masinski-vijak-cilindricni-din-7985",
+      "productName": "Mašinski vijak cilindrični DIN 7985",
+      "catId": "vijcana-roba",
+      "subcat": "Mašinski vijci",
+      "standard": "DIN 7985",
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "VIJ.DIN7985 5X80",
+        "Mas.vijak 7985 6x12"
+      ],
+      "currentImgKey": "prod-masinski-vijak",
+      "recommendedImgKey": "prod-vijak-cilindricni",
+      "ruleMatched": "Mašinski vijci#3",
+      "severity": "high"
+    },
+    {
+      "productId": "masinski-vijak-cilindricni-din-84",
+      "productName": "Mašinski vijak cilindrični DIN 84",
+      "catId": "vijcana-roba",
+      "subcat": "Mašinski vijci",
+      "standard": "DIN 84",
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "84A 3x12",
+        "Maš.vijak din84A 5X28"
+      ],
+      "currentImgKey": "prod-masinski-vijak",
+      "recommendedImgKey": "prod-vijak-cilindricni",
+      "ruleMatched": "Mašinski vijci#3",
+      "severity": "high"
+    },
+    {
+      "productId": "podloska-siroka-din-9021-a2",
+      "productName": "Podloška široka DIN 9021 A2",
+      "catId": "vijcana-roba",
+      "subcat": "Podloške",
+      "standard": "DIN 9021",
+      "material": "A2 (Prohrom)",
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Podloska 9021 A2 M10",
+        "Podloska 9021 A2 M12"
+      ],
+      "currentImgKey": "prod-podloska",
+      "recommendedImgKey": "prod-podloska-siroka",
+      "ruleMatched": "Podloške#4",
+      "severity": "high"
+    },
+    {
+      "productId": "samobuseci-vijak-braon-din-7504-k",
+      "productName": "Samobušeći vijak braon DIN 7504 K",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za lim",
+      "standard": "DIN 7504 K",
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Sam.vijak7504KBRAON4.8X32",
+        "Sam.vijak7504KBRAON4.8X38"
+      ],
+      "currentImgKey": "prod-vijak-lim",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "ruleMatched": "Vijci za lim#2",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-10-9",
+      "productName": "Vijak 10,9",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Vijak 10,9 18x60",
+        "Vijak 10,9 18x120"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-masinski-vijak",
+      "ruleMatched": "Specijalni vijci i rascjepke#10",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-tx20",
+      "productName": "Vijak TX20",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Vijak TX20 5x60",
+        "Vijak TX20 5x100"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-torx-drvo",
+      "ruleMatched": "Vijci za drvo i ivericu#5",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-tx20-din-7995-a2",
+      "productName": "Vijak TX20 DIN 7995 A2",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": "DIN 7995",
+      "material": "A2 (Prohrom)",
+      "skuCount": 2,
+      "sampleRawNames": [
+        "VIJAK 7995 TX20A2 4.5X25",
+        "VIJAK 7995 TX20 4,5X35 A2"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-torx-drvo",
+      "ruleMatched": "Vijci za drvo i ivericu#5",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-kuka-gips",
+      "productName": "Vijak kuka gips",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Vij kuka gips 4x75",
+        "Vij kuka gips 5x70"
+      ],
+      "currentImgKey": "prod-vijak-gips",
+      "recommendedImgKey": "prod-skopac-kuka",
+      "ruleMatched": "Vijci za drvo i ivericu#1",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-ral3009",
+      "productName": "Vijak ral3009",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Vijak 4,8x35 RAL3009",
+        "Vijak 4,8X70 RAL3009"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "ruleMatched": "Specijalni vijci i rascjepke#1",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-ral5010",
+      "productName": "Vijak ral5010",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Vijak 4,8x35 RAL5010",
+        "Vijak 4,8X70 RAL5010"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "ruleMatched": "Specijalni vijci i rascjepke#1",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-ral6028",
+      "productName": "Vijak ral6028",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Vijak 4,8x35 RAL6028",
+        "Vijak 4,8X70 RAL6028"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "ruleMatched": "Specijalni vijci i rascjepke#1",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-ral8019",
+      "productName": "Vijak ral8019",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Vijak 4,8x35 RAL8019",
+        "Vijak 4,8X70 RAL8019"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "ruleMatched": "Specijalni vijci i rascjepke#1",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-ral9002",
+      "productName": "Vijak ral9002",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Vijak 4,8x35 RAL9002",
+        "Vijak 4,8X70 RAL9002"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "ruleMatched": "Specijalni vijci i rascjepke#1",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-ral9006",
+      "productName": "Vijak ral9006",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Vijak 4,8x35 RAL9006",
+        "Vijak 4,8X70 RAL9006"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "ruleMatched": "Specijalni vijci i rascjepke#1",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-za-lim-s-g",
+      "productName": "Vijak za lim s.g",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za lim",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Lim vijak s.g. 4,2x19",
+        "Lim vijak s.g. 4,2x25"
+      ],
+      "currentImgKey": "prod-vijak-lim",
+      "recommendedImgKey": "prod-vijak-lim-krstasti",
+      "ruleMatched": "Vijci za lim#3",
+      "severity": "high"
+    },
+    {
+      "productId": "klin-sa-poprecnim-nav",
+      "productName": "Klin sa poprecnim nav",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "KLIN sa poprecnim nav.M6"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-rascjepka-ekser",
+      "ruleMatched": "Specijalni vijci i rascjepke#2",
+      "severity": "high"
+    },
+    {
+      "productId": "klobna-30mmx10mm",
+      "productName": "Klobna 30mmx10mm",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Klobna 30mmx10mm"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-rascjepka-ekser",
+      "ruleMatched": "Specijalni vijci i rascjepke#2",
+      "severity": "high"
+    },
+    {
+      "productId": "krovna-podloska-gumena",
+      "productName": "Krovna podloška gumena",
+      "catId": "vijcana-roba",
+      "subcat": "Podloške",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Krovna podloška gumena"
+      ],
+      "currentImgKey": "prod-podloska",
+      "recommendedImgKey": "prod-podloska-epdm",
+      "ruleMatched": "Podloške#5",
+      "severity": "high"
+    },
+    {
+      "productId": "krovna-podloska-metalna",
+      "productName": "Krovna podloška metalna",
+      "catId": "vijcana-roba",
+      "subcat": "Podloške",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Krovna podloška metalna"
+      ],
+      "currentImgKey": "prod-podloska",
+      "recommendedImgKey": "prod-podloska-epdm",
+      "ruleMatched": "Podloške#5",
+      "severity": "high"
+    },
+    {
+      "productId": "lemes-vijak-8-8",
+      "productName": "Lemes vijak 8,8",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "LEMES VIJAK 8,8 16X70"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-torban",
+      "ruleMatched": "Specijalni vijci i rascjepke#7",
+      "severity": "high"
+    },
+    {
+      "productId": "matica-sestostrana-din-439",
+      "productName": "Matica šestostrana DIN 439",
+      "catId": "vijcana-roba",
+      "subcat": "Matice i navrtke",
+      "standard": "DIN 439",
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Matica din439 M5"
+      ],
+      "currentImgKey": "prod-matica",
+      "recommendedImgKey": "prod-matica-niska",
+      "ruleMatched": "Matice i navrtke#7",
+      "severity": "high"
+    },
+    {
+      "productId": "masinski-vijak-a2",
+      "productName": "Mašinski vijak A2",
+      "catId": "vijcana-roba",
+      "subcat": "Mašinski vijci",
+      "standard": null,
+      "material": "A2 (Prohrom)",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Mas.vijak A2 8x40"
+      ],
+      "currentImgKey": "prod-masinski-vijak",
+      "recommendedImgKey": "prod-vijak-inox",
+      "ruleMatched": "Mašinski vijci#4",
+      "severity": "high"
+    },
+    {
+      "productId": "masinski-vijak-a5x8-din-84",
+      "productName": "Mašinski vijak a5x8 DIN 84",
+      "catId": "vijcana-roba",
+      "subcat": "Mašinski vijci",
+      "standard": "DIN 84",
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Mas.vijak DIN84 A5X8"
+      ],
+      "currentImgKey": "prod-masinski-vijak",
+      "recommendedImgKey": "prod-vijak-cilindricni",
+      "ruleMatched": "Mašinski vijci#3",
+      "severity": "high"
+    },
+    {
+      "productId": "nazubljena-podloska",
+      "productName": "Nazubljena Podloška",
+      "catId": "vijcana-roba",
+      "subcat": "Podloške",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Nazubljena podloska M20"
+      ],
+      "currentImgKey": "prod-podloska-feder",
+      "recommendedImgKey": "prod-podloska-nazubljena",
+      "ruleMatched": "Podloške#2",
+      "severity": "critical"
+    },
+    {
+      "productId": "podloska-gumica-a2",
+      "productName": "Podloška. gumica A2",
+      "catId": "vijcana-roba",
+      "subcat": "Podloške",
+      "standard": null,
+      "material": "A2 (Prohrom)",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "PODL. GUMICA A2 6.7X29"
+      ],
+      "currentImgKey": "prod-podloska",
+      "recommendedImgKey": "prod-podloska-epdm",
+      "ruleMatched": "Podloške#5",
+      "severity": "high"
+    },
+    {
+      "productId": "samorezac-s-g",
+      "productName": "Samorezac s.g",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za lim",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Samorezac S.G. 4,2x16"
+      ],
+      "currentImgKey": "prod-vijak-lim",
+      "recommendedImgKey": "prod-vijak-lim-krstasti",
+      "ruleMatched": "Vijci za lim#3",
+      "severity": "high"
+    },
+    {
+      "productId": "speed-tx",
+      "productName": "Speed TX",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Speed TX 5x60"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-torx-drvo",
+      "ruleMatched": "Vijci za drvo i ivericu#5",
+      "severity": "high"
+    },
+    {
+      "productId": "tx-a2-5x50",
+      "productName": "TX A2 5x50",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": "A2 (Prohrom)",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "TX A2 5x50"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-torx-drvo",
+      "ruleMatched": "Vijci za drvo i ivericu#5",
+      "severity": "high"
+    },
+    {
+      "productId": "tx-a2-5x60",
+      "productName": "TX A2 5x60",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": "A2 (Prohrom)",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "TX A2 5x60"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-torx-drvo",
+      "ruleMatched": "Vijci za drvo i ivericu#5",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-inox-a2",
+      "productName": "Vijak INOX A2",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": "A2 (Prohrom)",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Vijak inox A2 8x30"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-inox",
+      "ruleMatched": "Specijalni vijci i rascjepke#9",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-ral8014",
+      "productName": "Vijak Ral8014",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Vijak Ral8014 4,5x35"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "ruleMatched": "Specijalni vijci i rascjepke#1",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-tx-30",
+      "productName": "Vijak TX 30",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Vijak TX 30 6X150"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-torx-drvo",
+      "ruleMatched": "Vijci za drvo i ivericu#5",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-drvo-tx",
+      "productName": "Vijak drvo TX",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Vijak drvo TX 5x70"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-torx-drvo",
+      "ruleMatched": "Vijci za drvo i ivericu#5",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-lamel",
+      "productName": "Vijak lamel",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "VIJAK LAMEL.14X1.5X50"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-masinski-vijak",
+      "ruleMatched": "Specijalni vijci i rascjepke#10",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-oko-drvo",
+      "productName": "Vijak oko drvo",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Vij oko 8x120 drvo"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-skopac-kuka",
+      "ruleMatched": "Vijci za drvo i ivericu#1",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-oko-gips",
+      "productName": "Vijak oko gips",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Vijak oko gips 4x70"
+      ],
+      "currentImgKey": "prod-vijak-gips",
+      "recommendedImgKey": "prod-skopac-kuka",
+      "ruleMatched": "Vijci za drvo i ivericu#1",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-ral7024",
+      "productName": "Vijak ral7024",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Vijak 4,8x35 RAL7024"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "ruleMatched": "Specijalni vijci i rascjepke#1",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-ral9005",
+      "productName": "Vijak ral9005",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Vijak 4,8x35 RAL9005"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "ruleMatched": "Specijalni vijci i rascjepke#1",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-sam-siroka-gl",
+      "productName": "Vijak sam,siroka gl",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za lim",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Vijak sam,siroka gl,4,2x25"
+      ],
+      "currentImgKey": "prod-vijak-lim",
+      "recommendedImgKey": "prod-vijak-lim-krstasti",
+      "ruleMatched": "Vijci za lim#3",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-sam-p4",
+      "productName": "Vijak sam.p4",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za lim",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "VIJAK SAM.P4.2X16"
+      ],
+      "currentImgKey": "prod-vijak-lim",
+      "recommendedImgKey": "prod-vijak-lim-krstasti",
+      "ruleMatched": "Vijci za lim#3",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-skela",
+      "productName": "Vijak skela",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Vijak skela 12x65"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-masinski-vijak",
+      "ruleMatched": "Specijalni vijci i rascjepke#10",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-za-drvo-din-7995-a2",
+      "productName": "Vijak za drvo DIN 7995 A2",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": "DIN 7995",
+      "material": "A2 (Prohrom)",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "7995 A2 4,5x35"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-inox",
+      "ruleMatched": "Vijci za drvo i ivericu#6",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-za-drvo-tx20",
+      "productName": "Vijak za drvo TX20",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "VIJ.ZA DRVO TX20 4X50"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-torx-drvo",
+      "ruleMatched": "Vijci za drvo i ivericu#5",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-za-drvo-tx40",
+      "productName": "Vijak za drvo TX40",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "VIJ.DRVO TX40 8X220"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-torx-drvo",
+      "ruleMatched": "Vijci za drvo i ivericu#5",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-za-ivericu-tx20",
+      "productName": "Vijak za ivericu TX20",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "VIJAK IVER TX20 4X50"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-torx-drvo",
+      "ruleMatched": "Vijci za drvo i ivericu#5",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-za-ivericu-tx",
+      "productName": "Vijak za ivericu. TX",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "VIJ ZA IVER. TX6X50"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-torx-drvo",
+      "ruleMatched": "Vijci za drvo i ivericu#5",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-za-ivericutx30",
+      "productName": "Vijak za ivericuTX30",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "VIJAK ZA IVER.TX30 6X60"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-torx-drvo",
+      "ruleMatched": "Vijci za drvo i ivericu#5",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-za-lim-upust-glava",
+      "productName": "Vijak za lim upušt.glava",
+      "catId": "vijcana-roba",
+      "subcat": "Vijci za lim",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Lim vijak upušt.glava 4,2x16"
+      ],
+      "currentImgKey": "prod-vijak-lim",
+      "recommendedImgKey": "prod-vijak-lim-krstasti",
+      "ruleMatched": "Vijci za lim#3",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-za-poklopac-wc",
+      "productName": "Vijak za poklopac WC",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Vijak za poklopac WC"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-masinski-vijak",
+      "ruleMatched": "Specijalni vijci i rascjepke#10",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-za-rucku",
+      "productName": "Vijak za rucku",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Vijak za rucku 4x45"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-cilindricni",
+      "ruleMatched": "Specijalni vijci i rascjepke#8",
+      "severity": "high"
+    },
+    {
+      "productId": "vijak-za-skelu",
+      "productName": "Vijak za skelu",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Vijak za skelu"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-masinski-vijak",
+      "ruleMatched": "Specijalni vijci i rascjepke#10",
+      "severity": "high"
+    },
+    {
+      "productId": "vijaksa-kosuljom",
+      "productName": "Vijaksa kosuljom",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "VIJ.SA KOSULJOM 4X38"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-anker",
+      "ruleMatched": "Specijalni vijci i rascjepke#6",
+      "severity": "high"
+    },
+    {
+      "productId": "vijaksamou-siroka-glava",
+      "productName": "Vijaksamou.široka glava",
+      "catId": "vijcana-roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "VIJ.SAMOU.Š.GL.4.2X40"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-lim-krstasti",
+      "ruleMatched": "Specijalni vijci i rascjepke#4",
+      "severity": "high"
+    },
+    {
+      "productId": "siroka-podloska",
+      "productName": "Široka Podloška",
+      "catId": "vijcana-roba",
+      "subcat": "Podloške",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Široka podl. M5"
+      ],
+      "currentImgKey": "prod-podloska",
+      "recommendedImgKey": "prod-podloska-siroka",
+      "ruleMatched": "Podloške#4",
+      "severity": "high"
+    },
+    {
+      "productId": "ureznica",
+      "productName": "Ureznica",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 10,
+      "sampleRawNames": [
+        "Ureznica M4",
+        "Ureznica M5",
+        "Ureznica M6"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-ureznica",
+      "ruleMatched": "Bitovi, ureznice i pribor#2",
+      "severity": "critical"
+    },
+    {
+      "productId": "komplet-popravku",
+      "productName": "Komplet popravku",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 4,
+      "sampleRawNames": [
+        "KOMP.ZA POPRAVKU 0.8",
+        "KOMP.ZA POPRAVKU 1",
+        "KOMP.ZA POPRAVKU 1,4"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-pistolj-lakiranje",
+      "ruleMatched": "crossCategoryRescue#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "nasadni-imbus1-2",
+      "productName": "Nasadni imbus1/2",
+      "catId": "alat-oprema",
+      "subcat": "Ključevi i gedore",
+      "standard": null,
+      "material": null,
+      "skuCount": 3,
+      "sampleRawNames": [
+        "NASADNI IMBUS1/2 8-120",
+        "NASADNI IMBUS1/2 8-55",
+        "NASADNI IMBUS1/2 12-55"
+      ],
+      "currentImgKey": "prod-kljuc-imbus",
+      "recommendedImgKey": "prod-gedora-racna",
+      "ruleMatched": "Ključevi i gedore#2",
+      "severity": "high"
+    },
+    {
+      "productId": "adapter-sds-plus",
+      "productName": "Adapter SDS PLUS",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "ADAPTER SDS PLUS 450mm",
+        "Adapter SDS plus"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "automatska-stega",
+      "productName": "Automatska stega",
+      "catId": "alat-oprema",
+      "subcat": "Kliješta, odvijači i čekići",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "AUTOM.STEGA 200",
+        "AUTOM.STEGA 300"
+      ],
+      "currentImgKey": "prod-metar-libela",
+      "recommendedImgKey": "prod-klijesta",
+      "ruleMatched": "Kliješta, odvijači i čekići#2",
+      "severity": "critical"
+    },
+    {
+      "productId": "bit-zavrtanje",
+      "productName": "Bit zavrtanje",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "BIT ZAVRTANJE 100mm",
+        "BIT ZAVRTANJE 150mm"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-bitovi-set",
+      "ruleMatched": "Bitovi, ureznice i pribor#5",
+      "severity": "critical"
+    },
+    {
+      "productId": "burgija",
+      "productName": "Burgija",
+      "catId": "alat-oprema",
+      "subcat": "Burgije, boreri i krune",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "BORER 55X350",
+        "BORER 55X550"
+      ],
+      "currentImgKey": "prod-burgija-metal",
+      "recommendedImgKey": "prod-kruna-testera",
+      "ruleMatched": "Burgije, boreri i krune#1",
+      "severity": "high"
+    },
+    {
+      "productId": "burgija-y",
+      "productName": "Burgija Y",
+      "catId": "alat-oprema",
+      "subcat": "Burgije, boreri i krune",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "BORER 8X460 Y",
+        "BORER 10X600 Y"
+      ],
+      "currentImgKey": "prod-burgija-metal",
+      "recommendedImgKey": "prod-burgija-beton",
+      "ruleMatched": "Burgije, boreri i krune#2",
+      "severity": "high"
+    },
+    {
+      "productId": "dijamantska-testera-crna",
+      "productName": "Dijamantska testera crna",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Test.dijam.CRNA 300x10x25,4",
+        "Test.dijam.CRNA FI350"
+      ],
+      "currentImgKey": "prod-kruzna-pila",
+      "recommendedImgKey": "prod-dijamantska-ploca",
+      "ruleMatched": "Rezne i brusne ploče#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "dijamantska-testera-falon-tech",
+      "productName": "Dijamantska testera falon-tech",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Dijam.tes.FALON-TECHfi300",
+        "Dijam.tes.FALON-TECHfi350"
+      ],
+      "currentImgKey": "prod-kruzna-pila",
+      "recommendedImgKey": "prod-dijamantska-ploca",
+      "ruleMatched": "Rezne i brusne ploče#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "klijesta-spicasta",
+      "productName": "Kliješta spicasta",
+      "catId": "alat-oprema",
+      "subcat": "Kliješta, odvijači i čekići",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "KLIJESTA SPICASTA 160mm",
+        "KLIJESTA SPICASTA 200mm"
+      ],
+      "currentImgKey": "prod-cekic",
+      "recommendedImgKey": "prod-klijesta",
+      "ruleMatched": "Kliješta, odvijači i čekići#2",
+      "severity": "critical"
+    },
+    {
+      "productId": "magnetni-nastavak",
+      "productName": "Magnetni nastavak",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "MAGNETNI NASTAVAK 8mm",
+        "MAGNETNI NASTAVAK 13mm"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "municija-za-klamericu",
+      "productName": "Municija za klamericu",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Municija za klamericu 8mm",
+        "Municija za klamericu 10mm"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-rascjepka-ekser",
+      "ruleMatched": "Bitovi, ureznice i pribor#4",
+      "severity": "critical"
+    },
+    {
+      "productId": "nastavak-1-2",
+      "productName": "Nastavak 1/2",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Nastavak 1/2 125mm",
+        "Nastavak 1/2 250mm"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "stolarska-stega",
+      "productName": "Stolarska stega",
+      "catId": "alat-oprema",
+      "subcat": "Kliješta, odvijači i čekići",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "STOLARKA STEGA 120X1000",
+        "Stolarska stega 600mm"
+      ],
+      "currentImgKey": "prod-metar-libela",
+      "recommendedImgKey": "prod-klijesta",
+      "ruleMatched": "Kliješta, odvijači i čekići#2",
+      "severity": "critical"
+    },
+    {
+      "productId": "trn-bus-mk3-b",
+      "productName": "Trn bus.mk3-b",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "TRN BUS.MK3-B-16",
+        "TRN BUS.MK3-B-18"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "adapter-450-sds-max",
+      "productName": "Adapter 450 SDS MAX",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "ADAPTER 450 SDS MAX"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "adapter-sds-max",
+      "productName": "Adapter SDS MAX",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Adapter SDS MAX"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "adapter-za-nitovanje",
+      "productName": "Adapter za nitovanje",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Adapter za nitovanje"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "alat-za-odvrtanje-vijaka",
+      "productName": "Alat za odvrtanje vijaka",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "ALAT ZA ODVRTANJE VIJAKA"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-ureznica",
+      "ruleMatched": "Bitovi, ureznice i pribor#2",
+      "severity": "critical"
+    },
+    {
+      "productId": "bit-t30-30mm",
+      "productName": "Bit T30 30mm",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Bit 10mm T30 30mm"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-bitovi-set",
+      "ruleMatched": "Bitovi, ureznice i pribor#5",
+      "severity": "critical"
+    },
+    {
+      "productId": "burgija-sarka-gran",
+      "productName": "Burgija Šarka gran",
+      "catId": "alat-oprema",
+      "subcat": "Burgije, boreri i krune",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "BORER SARKA GRAN 35"
+      ],
+      "currentImgKey": "prod-burgija-metal",
+      "recommendedImgKey": "prod-burgija-drvo",
+      "ruleMatched": "Burgije, boreri i krune#3",
+      "severity": "high"
+    },
+    {
+      "productId": "burgija-sarka-obicni",
+      "productName": "Burgija Šarka obicni",
+      "catId": "alat-oprema",
+      "subcat": "Burgije, boreri i krune",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "BORER SARKA OBICNI 35"
+      ],
+      "currentImgKey": "prod-burgija-metal",
+      "recommendedImgKey": "prod-burgija-drvo",
+      "ruleMatched": "Burgije, boreri i krune#3",
+      "severity": "high"
+    },
+    {
+      "productId": "dijamantska-testera",
+      "productName": "Dijamantska testera",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Test.dijam.350x25,4mm"
+      ],
+      "currentImgKey": "prod-kruzna-pila",
+      "recommendedImgKey": "prod-dijamantska-ploca",
+      "ruleMatched": "Rezne i brusne ploče#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "dijamantska-testera-230-segment",
+      "productName": "Dijamantska testera 230 segment",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "TEST,DIJAM.230 SEGMENT"
+      ],
+      "currentImgKey": "prod-kruzna-pila",
+      "recommendedImgKey": "prod-dijamantska-ploca",
+      "ruleMatched": "Rezne i brusne ploče#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "dijamantska-testera-230-turbo",
+      "productName": "Dijamantska testera 230 turbo",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "TEST.DIJAM.230 TURBO"
+      ],
+      "currentImgKey": "prod-kruzna-pila",
+      "recommendedImgKey": "prod-dijamantska-ploca",
+      "ruleMatched": "Rezne i brusne ploče#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "dijamantska-testera-ant-tvardy",
+      "productName": "Dijamantska testera ant TVARDY",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Test dijamant 125x10 Tvardy"
+      ],
+      "currentImgKey": "prod-kruzna-pila",
+      "recommendedImgKey": "prod-dijamantska-ploca",
+      "ruleMatched": "Rezne i brusne ploče#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "dijamantska-testera-soma",
+      "productName": "Dijamantska testera soma",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Dijam.tes.SOMAfi300"
+      ],
+      "currentImgKey": "prod-kruzna-pila",
+      "recommendedImgKey": "prod-dijamantska-ploca",
+      "ruleMatched": "Rezne i brusne ploče#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "dijamantska-testera-turbo",
+      "productName": "Dijamantska testera turbo",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Test.dijam.TURBO FI125"
+      ],
+      "currentImgKey": "prod-kruzna-pila",
+      "recommendedImgKey": "prod-dijamantska-ploca",
+      "ruleMatched": "Rezne i brusne ploče#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "dijamantska-testera-za-asf-geko",
+      "productName": "Dijamantska testera za asf.geko",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Dijam.tes.za ASF.GEKOFI350"
+      ],
+      "currentImgKey": "prod-kruzna-pila",
+      "recommendedImgKey": "prod-dijamantska-ploca",
+      "ruleMatched": "Rezne i brusne ploče#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "dijamantska-testera-za-beton-aeg",
+      "productName": "Dijamantska testera za beton AEG",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Dijam.tes.za beton AEGfi230"
+      ],
+      "currentImgKey": "prod-kruzna-pila",
+      "recommendedImgKey": "prod-dijamantska-ploca",
+      "ruleMatched": "Rezne i brusne ploče#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "disk-za-kamen-p100-geko",
+      "productName": "Disk za kamen p100 GEKO",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Disk za kamen P100 Geko"
+      ],
+      "currentImgKey": "prod-rezna-ploca",
+      "recommendedImgKey": "prod-smirgl",
+      "ruleMatched": "Rezne i brusne ploče#3",
+      "severity": "high"
+    },
+    {
+      "productId": "disk-za-kamen-p40-geko",
+      "productName": "Disk za kamen p40 GEKO",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Disk za kamen P40 Geko"
+      ],
+      "currentImgKey": "prod-rezna-ploca",
+      "recommendedImgKey": "prod-smirgl",
+      "ruleMatched": "Rezne i brusne ploče#3",
+      "severity": "high"
+    },
+    {
+      "productId": "disk-za-kamen-p80-geko",
+      "productName": "Disk za kamen p80 GEKO",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Disk za kamen P80 Geko"
+      ],
+      "currentImgKey": "prod-rezna-ploca",
+      "recommendedImgKey": "prod-smirgl",
+      "ruleMatched": "Rezne i brusne ploče#3",
+      "severity": "high"
+    },
+    {
+      "productId": "drzac-bit-obicni",
+      "productName": "Drzac bit obicni",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "DRZAC BIT OBICNI"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "drzac-bita-za-rigips",
+      "productName": "Drzac bita za rigips",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Drzac bita za rigips"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "drzac-bitova",
+      "productName": "Drzac bitova",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "DRZAC BITOVA 150mm"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "drzac-vodjice",
+      "productName": "Drzac vodjice",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "DRZAC VODJICE"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "drzac-nastavka-za-zavrtanje",
+      "productName": "Držač nastavka za zavrtanje",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Držač nastavka za zavrtanje"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#6",
+      "severity": "critical"
+    },
+    {
+      "productId": "drzac-za-nareznicu-manji",
+      "productName": "Držač za nareznicu manji",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Držač za nareznicu manji"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-ureznica",
+      "ruleMatched": "Bitovi, ureznice i pribor#2",
+      "severity": "critical"
+    },
+    {
+      "productId": "drzac-za-nareznicu-veci",
+      "productName": "Držač za nareznicu veći",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Držač za nareznicu veći"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-ureznica",
+      "ruleMatched": "Bitovi, ureznice i pribor#2",
+      "severity": "critical"
+    },
+    {
+      "productId": "drzac-za-ureznicu",
+      "productName": "Držač za ureznicu",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Držač za ureznicu"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-ureznica",
+      "ruleMatched": "Bitovi, ureznice i pribor#2",
+      "severity": "critical"
+    },
+    {
+      "productId": "freza-za-beton",
+      "productName": "Freza za beton",
+      "catId": "alat-oprema",
+      "subcat": "Burgije, boreri i krune",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Freza za BETON FI120"
+      ],
+      "currentImgKey": "prod-burgija-beton",
+      "recommendedImgKey": "prod-kruna-testera",
+      "ruleMatched": "Burgije, boreri i krune#1",
+      "severity": "high"
+    },
+    {
+      "productId": "glodalo-utor-8",
+      "productName": "Glodalo utor 8",
+      "catId": "alat-oprema",
+      "subcat": "Burgije, boreri i krune",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Glodalo utor 8/90mm"
+      ],
+      "currentImgKey": "prod-burgija-metal",
+      "recommendedImgKey": "prod-burgija-drvo",
+      "ruleMatched": "Burgije, boreri i krune#3",
+      "severity": "high"
+    },
+    {
+      "productId": "glodalo-za-utore",
+      "productName": "Glodalo za utore",
+      "catId": "alat-oprema",
+      "subcat": "Burgije, boreri i krune",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Glodalo za utore 8/120"
+      ],
+      "currentImgKey": "prod-burgija-metal",
+      "recommendedImgKey": "prod-burgija-drvo",
+      "ruleMatched": "Burgije, boreri i krune#3",
+      "severity": "high"
+    },
+    {
+      "productId": "kljuc-4u1",
+      "productName": "Ključ 4u1",
+      "catId": "alat-oprema",
+      "subcat": "Ključevi i gedore",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Kljuc 4u1 10/13/17/19"
+      ],
+      "currentImgKey": "prod-kljuc-gedora",
+      "recommendedImgKey": "prod-gedora-racna",
+      "ruleMatched": "Ključevi i gedore#2",
+      "severity": "high"
+    },
+    {
+      "productId": "kompl-kljuceva-1-2",
+      "productName": "Kompl.kljuceva 1/2",
+      "catId": "alat-oprema",
+      "subcat": "Ključevi i gedore",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "KOMPL.KLJUCEVA 1/2 8-32"
+      ],
+      "currentImgKey": "prod-kljuc-gedora",
+      "recommendedImgKey": "prod-gedora-racna",
+      "ruleMatched": "Ključevi i gedore#2",
+      "severity": "high"
+    },
+    {
+      "productId": "komplet-popravak-nav",
+      "productName": "Komplet popravak nav",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "KOMP.ZA POPRAVAK NAV."
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-ureznica",
+      "ruleMatched": "Bitovi, ureznice i pribor#2",
+      "severity": "critical"
+    },
+    {
+      "productId": "mag-nastavak",
+      "productName": "Mag.nastavak",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "MAG.NASTAVAK 150mm"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "mjesaci-za-maasu",
+      "productName": "Mjesaci za maasu",
+      "catId": "alat-oprema",
+      "subcat": "Kliješta, odvijači i čekići",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "MJESACI ZA MAASU"
+      ],
+      "currentImgKey": "prod-klijesta",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Kliješta, odvijači i čekići#5",
+      "severity": "critical"
+    },
+    {
+      "productId": "nastavak-za-busilicu",
+      "productName": "Nastavak za busilicu",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Nastavak za busilicu M10"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "nastavak-za-kut-bus",
+      "productName": "Nastavak za kut.bus",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "NASTAVAK ZA KUT.BUS.1/4"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "nastavak-za-zavrtanje-vijaka",
+      "productName": "Nastavak za zavrtanje vijaka",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Nastavak za zavrtanje vijaka"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "ph2-bit-rigips",
+      "productName": "PH2 bit rigips",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "PH2 bit rigips"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-bitovi-set",
+      "ruleMatched": "Bitovi, ureznice i pribor#5",
+      "severity": "critical"
+    },
+    {
+      "productId": "pr-sdsmax-sdsplus-prof",
+      "productName": "Pr sdsmax-sdsplus prof",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "PR SDSMAX-SDSPLUS PROF"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "prelaz-sdsmax-sdsplus",
+      "productName": "Prelaz sdsmax-sdsplus",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "PRELAZ SDSMAX-SDSPLUS"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "prihvatnik",
+      "productName": "Prihvatnik",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "PRIHVATNIK 215X30"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-brava-cilindar",
+      "ruleMatched": "crossCategoryRescue#2",
+      "severity": "critical"
+    },
+    {
+      "productId": "produzetak-sds-max",
+      "productName": "Produzetak SDS MAX",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "PRODUZETAK SDS MAX 320"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "quadro-sdd-borer",
+      "productName": "Quadro sdd borer",
+      "catId": "alat-oprema",
+      "subcat": "Burgije, boreri i krune",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Quadro SDD borer 6mm"
+      ],
+      "currentImgKey": "prod-burgija-metal",
+      "recommendedImgKey": "prod-burgija-beton",
+      "ruleMatched": "Burgije, boreri i krune#2",
+      "severity": "high"
+    },
+    {
+      "productId": "rapid-municija-za-heftalicu",
+      "productName": "Rapid municija za heftalicu",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Rapid municija za heftalicu"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-rascjepka-ekser",
+      "ruleMatched": "Bitovi, ureznice i pribor#4",
+      "severity": "critical"
+    },
+    {
+      "productId": "sarafciger-6",
+      "productName": "Sarafciger 6",
+      "catId": "alat-oprema",
+      "subcat": "Kliješta, odvijači i čekići",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "SARAFCIGER 6/3"
+      ],
+      "currentImgKey": "prod-klijesta",
+      "recommendedImgKey": "prod-odvijac",
+      "ruleMatched": "Kliješta, odvijači i čekići#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "sarafcigeri-kompl-7el",
+      "productName": "Sarafcigeri kompl 7el",
+      "catId": "alat-oprema",
+      "subcat": "Kliješta, odvijači i čekići",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "SARAFCIGERI KOMPL 7EL."
+      ],
+      "currentImgKey": "prod-klijesta",
+      "recommendedImgKey": "prod-odvijac",
+      "ruleMatched": "Kliješta, odvijači i čekići#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "sestar-za-keramiku",
+      "productName": "Sestar za keramiku",
+      "catId": "alat-oprema",
+      "subcat": "Burgije, boreri i krune",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "SESTAR ZA KERAMIKU"
+      ],
+      "currentImgKey": "prod-burgija-metal",
+      "recommendedImgKey": "prod-kruna-testera",
+      "ruleMatched": "Burgije, boreri i krune#1",
+      "severity": "high"
+    },
+    {
+      "productId": "set-bitova-box",
+      "productName": "Set bitova box",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Set bitova box 31"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-bitovi-set",
+      "ruleMatched": "Bitovi, ureznice i pribor#5",
+      "severity": "critical"
+    },
+    {
+      "productId": "set-nareznica",
+      "productName": "Set nareznica",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "SET NAREZNICA"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-ureznica",
+      "ruleMatched": "Bitovi, ureznice i pribor#2",
+      "severity": "critical"
+    },
+    {
+      "productId": "set-rucnih-nareznica",
+      "productName": "Set rucnih nareznica",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "SET RUCNIH NAREZNICA"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-ureznica",
+      "ruleMatched": "Bitovi, ureznice i pribor#2",
+      "severity": "critical"
+    },
+    {
+      "productId": "set-sarafciger-2",
+      "productName": "Set sarafciger 2",
+      "catId": "alat-oprema",
+      "subcat": "Kliješta, odvijači i čekići",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Set sarafciger 2-10mm"
+      ],
+      "currentImgKey": "prod-klijesta",
+      "recommendedImgKey": "prod-odvijac",
+      "ruleMatched": "Kliješta, odvijači i čekići#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "set-tvrdi-kljucevi",
+      "productName": "Set tvrdi kljucevi",
+      "catId": "alat-oprema",
+      "subcat": "Ključevi i gedore",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "SET TVRDI KLJUCEVI 1/4"
+      ],
+      "currentImgKey": "prod-kljuc-gedora",
+      "recommendedImgKey": "prod-gedora-racna",
+      "ruleMatched": "Ključevi i gedore#2",
+      "severity": "high"
+    },
+    {
+      "productId": "set-za-ostrenje",
+      "productName": "Set za ostrenje",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "SET ZA OSTRENJE"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-bitovi-set",
+      "ruleMatched": "Bitovi, ureznice i pribor#5",
+      "severity": "critical"
+    },
+    {
+      "productId": "set-za-zalomke-berner",
+      "productName": "Set za zalomke BERNER",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Set za zalomke Berner"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-ureznica",
+      "ruleMatched": "Bitovi, ureznice i pribor#2",
+      "severity": "critical"
+    },
+    {
+      "productId": "test-za-met-ubod5",
+      "productName": "Test za met. ubod5",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "TEST ZA MET. UBOD5/280"
+      ],
+      "currentImgKey": "prod-rezna-ploca",
+      "recommendedImgKey": "prod-kruzna-pila",
+      "ruleMatched": "Rezne i brusne ploče#2",
+      "severity": "high"
+    },
+    {
+      "productId": "test-lm040500",
+      "productName": "Test.lm040500",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Test.LM040500 FI300"
+      ],
+      "currentImgKey": "prod-rezna-ploca",
+      "recommendedImgKey": "prod-kruzna-pila",
+      "ruleMatched": "Rezne i brusne ploče#2",
+      "severity": "high"
+    },
+    {
+      "productId": "tester-za-drvo-300x32x40t",
+      "productName": "Tester za drvo 300x32x40T",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "TESTER za drvo 300x32x40T"
+      ],
+      "currentImgKey": "prod-rezna-ploca",
+      "recommendedImgKey": "prod-kruzna-pila",
+      "ruleMatched": "Rezne i brusne ploče#2",
+      "severity": "high"
+    },
+    {
+      "productId": "testera-dijam-crna",
+      "productName": "Testera Dijam. crna",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Testera Dijam. Fi230 CRNA"
+      ],
+      "currentImgKey": "prod-kruzna-pila",
+      "recommendedImgKey": "prod-dijamantska-ploca",
+      "ruleMatched": "Rezne i brusne ploče#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "testera-dij-115-pelm",
+      "productName": "Testera dij.115 pelm",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "TESTERA DIJ.115 PELM."
+      ],
+      "currentImgKey": "prod-kruzna-pila",
+      "recommendedImgKey": "prod-dijamantska-ploca",
+      "ruleMatched": "Rezne i brusne ploče#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "testera-dij-115-segm",
+      "productName": "Testera dij.115 segm",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "TESTERA DIJ.115 SEGM."
+      ],
+      "currentImgKey": "prod-kruzna-pila",
+      "recommendedImgKey": "prod-dijamantska-ploca",
+      "ruleMatched": "Rezne i brusne ploče#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "testera-dij-115-turb",
+      "productName": "Testera dij.115 turb",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "TESTERA DIJ.115 TURB."
+      ],
+      "currentImgKey": "prod-kruzna-pila",
+      "recommendedImgKey": "prod-dijamantska-ploca",
+      "ruleMatched": "Rezne i brusne ploče#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "testera-za-keramiku",
+      "productName": "Testera za keramiku",
+      "catId": "alat-oprema",
+      "subcat": "Rezne i brusne ploče",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "TESTERA ZA KERAMIKU"
+      ],
+      "currentImgKey": "prod-kruzna-pila",
+      "recommendedImgKey": "prod-dijamantska-ploca",
+      "ruleMatched": "Rezne i brusne ploče#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "trn-mk2-b16",
+      "productName": "Trn mk2-b16",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Trn MK2-B16"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "ugaoni-adapter-za-busilicu",
+      "productName": "Ugaoni adapter za busilicu",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Ugaoni adapter za busilicu"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "zhiwei-ph2x25",
+      "productName": "ZHIWEI PH2x25",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "ZHIWEI PH2x25"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-bitovi-set",
+      "ruleMatched": "Bitovi, ureznice i pribor#5",
+      "severity": "critical"
+    },
+    {
+      "productId": "zhiwei-ph2x50",
+      "productName": "ZHIWEI PH2x50",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Zhiwei PH2x50"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-bitovi-set",
+      "ruleMatched": "Bitovi, ureznice i pribor#5",
+      "severity": "critical"
+    },
+    {
+      "productId": "zhiwei-ph2x70",
+      "productName": "ZHIWEI PH2x70",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Zhiwei PH2x70"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-bitovi-set",
+      "ruleMatched": "Bitovi, ureznice i pribor#5",
+      "severity": "critical"
+    },
+    {
+      "productId": "caure-za-strug-komplet",
+      "productName": "Čaure za strug Komplet",
+      "catId": "alat-oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Čaure za strug komlet"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-adapter-sds",
+      "ruleMatched": "Bitovi, ureznice i pribor#3",
+      "severity": "critical"
+    },
+    {
+      "productId": "pvc-cep-za-cijev",
+      "productName": "PVC čep za cijev",
+      "catId": "okov-galanterija",
+      "subcat": "Vezni limovi, uglovi i čepovi",
+      "standard": null,
+      "material": null,
+      "skuCount": 12,
+      "sampleRawNames": [
+        "PVC čep za cijev 15X15",
+        "PVC čep za cijev 20X20",
+        "PVC čep za cijev 25X25"
+      ],
+      "currentImgKey": "prod-ugaonik-lim",
+      "recommendedImgKey": "prod-pvc-cep",
+      "ruleMatched": "Vezni limovi, uglovi i čepovi#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "cep",
+      "productName": "Cep",
+      "catId": "okov-galanterija",
+      "subcat": "Vezni limovi, uglovi i čepovi",
+      "standard": null,
+      "material": null,
+      "skuCount": 3,
+      "sampleRawNames": [
+        "Cep 18x18",
+        "Cep fi60",
+        "Cep 60x60"
+      ],
+      "currentImgKey": "prod-ugaonik-lim",
+      "recommendedImgKey": "prod-pvc-cep",
+      "ruleMatched": "Vezni limovi, uglovi i čepovi#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "pvc-cep-za-cijev-4",
+      "productName": "PVC čep za cijev /4",
+      "catId": "okov-galanterija",
+      "subcat": "Vezni limovi, uglovi i čepovi",
+      "standard": null,
+      "material": null,
+      "skuCount": 3,
+      "sampleRawNames": [
+        "PVC čep za cijev FI3/4",
+        "PVC čep za cijev FI5/4",
+        "PVC čep za cijev FI6/4"
+      ],
+      "currentImgKey": "prod-ugaonik-lim",
+      "recommendedImgKey": "prod-pvc-cep",
+      "ruleMatched": "Vezni limovi, uglovi i čepovi#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "ceona-ploca-za-bravu",
+      "productName": "Ceona ploča za bravu",
+      "catId": "okov-galanterija",
+      "subcat": "Brave, cilindri i katanci",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "CEONA PLOCA ZA BRAVU"
+      ],
+      "currentImgKey": "prod-brava-katanac",
+      "recommendedImgKey": "prod-brava-cilindar",
+      "ruleMatched": "Brave, cilindri i katanci#2",
+      "severity": "high"
+    },
+    {
+      "productId": "cep-elipsa",
+      "productName": "Cep elipsa",
+      "catId": "okov-galanterija",
+      "subcat": "Vezni limovi, uglovi i čepovi",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "CEP ELIPSA"
+      ],
+      "currentImgKey": "prod-ugaonik-lim",
+      "recommendedImgKey": "prod-pvc-cep",
+      "ruleMatched": "Vezni limovi, uglovi i čepovi#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "mehanizam-za-vrata",
+      "productName": "Mehanizam za vrata",
+      "catId": "okov-galanterija",
+      "subcat": "Brave, cilindri i katanci",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Mehanizam za vrata"
+      ],
+      "currentImgKey": "prod-brava-katanac",
+      "recommendedImgKey": "prod-brava-cilindar",
+      "ruleMatched": "Brave, cilindri i katanci#2",
+      "severity": "high"
+    },
+    {
+      "productId": "odbojnik-za-vrata",
+      "productName": "Odbojnik za vrata",
+      "catId": "okov-galanterija",
+      "subcat": "Brave, cilindri i katanci",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Odbojnik za vrata"
+      ],
+      "currentImgKey": "prod-brava-katanac",
+      "recommendedImgKey": "prod-kvaka-reza",
+      "ruleMatched": "Brave, cilindri i katanci#1",
+      "severity": "high"
+    },
+    {
+      "productId": "plasticna-nogica-mala",
+      "productName": "Plasticna nogica mala",
+      "catId": "okov-galanterija",
+      "subcat": "Vezni limovi, uglovi i čepovi",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Plasticna nogica mala"
+      ],
+      "currentImgKey": "prod-ugaonik-lim",
+      "recommendedImgKey": "prod-pvc-cep",
+      "ruleMatched": "Vezni limovi, uglovi i čepovi#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "plasticna-nogica-meka",
+      "productName": "Plasticna nogica meka",
+      "catId": "okov-galanterija",
+      "subcat": "Vezni limovi, uglovi i čepovi",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Plasticna nogica meka"
+      ],
+      "currentImgKey": "prod-ugaonik-lim",
+      "recommendedImgKey": "prod-pvc-cep",
+      "ruleMatched": "Vezni limovi, uglovi i čepovi#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "pokrivna-kapa",
+      "productName": "Pokrivna kapa",
+      "catId": "okov-galanterija",
+      "subcat": "Vezni limovi, uglovi i čepovi",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "POKRIVNA KAPA"
+      ],
+      "currentImgKey": "prod-ugaonik-lim",
+      "recommendedImgKey": "prod-pvc-cep",
+      "ruleMatched": "Vezni limovi, uglovi i čepovi#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "rucka-za-drvenu-kutiju",
+      "productName": "Rucka za drvenu kutiju",
+      "catId": "okov-galanterija",
+      "subcat": "Vezni limovi, uglovi i čepovi",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Rucka za drvenu kutiju"
+      ],
+      "currentImgKey": "prod-ugaonik-lim",
+      "recommendedImgKey": "prod-kvaka-reza",
+      "ruleMatched": "Vezni limovi, uglovi i čepovi#2",
+      "severity": "critical"
+    },
+    {
+      "productId": "tx-30-kapica-bijela",
+      "productName": "TX 30 kapica bijela",
+      "catId": "okov-galanterija",
+      "subcat": "Vezni limovi, uglovi i čepovi",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "TX 30 kapica bijela"
+      ],
+      "currentImgKey": "prod-ugaonik-lim",
+      "recommendedImgKey": "prod-pvc-cep",
+      "ruleMatched": "Vezni limovi, uglovi i čepovi#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "zastitnik-cilindra",
+      "productName": "Zastitnik cilindra",
+      "catId": "okov-galanterija",
+      "subcat": "Brave, cilindri i katanci",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "ZASTITNIK CILINDRA"
+      ],
+      "currentImgKey": "prod-brava-katanac",
+      "recommendedImgKey": "prod-brava-cilindar",
+      "ruleMatched": "Brave, cilindri i katanci#2",
+      "severity": "high"
+    },
+    {
+      "productId": "dizna",
+      "productName": "Dizna",
+      "catId": "potrosni-materijal",
+      "subcat": "Zavarivanje i lemljenje",
+      "standard": null,
+      "material": null,
+      "skuCount": 2,
+      "sampleRawNames": [
+        "DIZNA 0,8 mm",
+        "DIZNA 1MM"
+      ],
+      "currentImgKey": "prod-pneumatika-spojnica",
+      "recommendedImgKey": "prod-klijesta-varenje",
+      "ruleMatched": "Zavarivanje i lemljenje#7",
+      "severity": "critical"
+    },
+    {
+      "productId": "aut-maska-var-orzel",
+      "productName": "Aut. maska var.orzel",
+      "catId": "potrosni-materijal",
+      "subcat": "Zaštitna HTZ oprema",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "AUT. MASKA VAR.ORZEL"
+      ],
+      "currentImgKey": "prod-htz-rukavice",
+      "recommendedImgKey": "prod-maska-varenje",
+      "ruleMatched": "crossCategoryRescue#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "aut-maska-var-profi-gr",
+      "productName": "Aut. maska var.profi gr",
+      "catId": "potrosni-materijal",
+      "subcat": "Zaštitna HTZ oprema",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "AUT. MASKA VAR.PROFI GR"
+      ],
+      "currentImgKey": "prod-htz-rukavice",
+      "recommendedImgKey": "prod-maska-varenje",
+      "ruleMatched": "crossCategoryRescue#1",
+      "severity": "critical"
+    },
+    {
+      "productId": "bison-1250c-za-kamin",
+      "productName": "Bison 1250c za kamin",
+      "catId": "potrosni-materijal",
+      "subcat": "Lepkovi, silikoni i hemija",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Bison 1250C za kamin"
+      ],
+      "currentImgKey": "prod-lepak-tuba",
+      "recommendedImgKey": "prod-silikon-lepak",
+      "ruleMatched": "Lepkovi, silikoni i hemija#6",
+      "severity": "high"
+    },
+    {
+      "productId": "drzac-elektrode-g",
+      "productName": "Držač elektrode G",
+      "catId": "potrosni-materijal",
+      "subcat": "Zavarivanje i lemljenje",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Držač elektrode G-22"
+      ],
+      "currentImgKey": "prod-klijesta",
+      "recommendedImgKey": "prod-klijesta-varenje",
+      "ruleMatched": "Zavarivanje i lemljenje#7",
+      "severity": "critical"
+    },
+    {
+      "productId": "klijesta-mase-600a",
+      "productName": "Kliješta mase 600a",
+      "catId": "potrosni-materijal",
+      "subcat": "Zavarivanje i lemljenje",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "KLIJESTA MASE 600A"
+      ],
+      "currentImgKey": "prod-klijesta",
+      "recommendedImgKey": "prod-klijesta-varenje",
+      "ruleMatched": "Zavarivanje i lemljenje#7",
+      "severity": "critical"
+    },
+    {
+      "productId": "klijesta-varenje-15ak",
+      "productName": "Kliješta varenje 15AK",
+      "catId": "potrosni-materijal",
+      "subcat": "Zavarivanje i lemljenje",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "KLIJESTA VARENJE 15AK"
+      ],
+      "currentImgKey": "prod-klijesta",
+      "recommendedImgKey": "prod-klijesta-varenje",
+      "ruleMatched": "Zavarivanje i lemljenje#7",
+      "severity": "critical"
+    },
+    {
+      "productId": "klijesta-varenje-24kd",
+      "productName": "Kliješta varenje 24KD",
+      "catId": "potrosni-materijal",
+      "subcat": "Zavarivanje i lemljenje",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "KLIJESTA VARENJE 24KD"
+      ],
+      "currentImgKey": "prod-klijesta",
+      "recommendedImgKey": "prod-klijesta-varenje",
+      "ruleMatched": "Zavarivanje i lemljenje#7",
+      "severity": "critical"
+    },
+    {
+      "productId": "klijesta-za-masu",
+      "productName": "Kliješta za masu",
+      "catId": "potrosni-materijal",
+      "subcat": "Zavarivanje i lemljenje",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Kliješta za masu"
+      ],
+      "currentImgKey": "prod-klijesta",
+      "recommendedImgKey": "prod-klijesta-varenje",
+      "ruleMatched": "Zavarivanje i lemljenje#7",
+      "severity": "critical"
+    },
+    {
+      "productId": "klijesta-za-masu-300-a",
+      "productName": "Kliješta za masu 300 A",
+      "catId": "potrosni-materijal",
+      "subcat": "Zavarivanje i lemljenje",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Klijesta za masu 300 A"
+      ],
+      "currentImgKey": "prod-klijesta",
+      "recommendedImgKey": "prod-klijesta-varenje",
+      "ruleMatched": "Zavarivanje i lemljenje#7",
+      "severity": "critical"
+    },
+    {
+      "productId": "klijesta-za-varenje",
+      "productName": "Kliješta za varenje",
+      "catId": "potrosni-materijal",
+      "subcat": "Zavarivanje i lemljenje",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Kliješta za VARENJE"
+      ],
+      "currentImgKey": "prod-klijesta",
+      "recommendedImgKey": "prod-klijesta-varenje",
+      "ruleMatched": "Zavarivanje i lemljenje#7",
+      "severity": "critical"
+    },
+    {
+      "productId": "klijesta-za-varenje-160a",
+      "productName": "Kliješta za varenje 160a",
+      "catId": "potrosni-materijal",
+      "subcat": "Zavarivanje i lemljenje",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "KLIJESTA ZA VARENJE 160A"
+      ],
+      "currentImgKey": "prod-klijesta",
+      "recommendedImgKey": "prod-klijesta-varenje",
+      "ruleMatched": "Zavarivanje i lemljenje#7",
+      "severity": "critical"
+    },
+    {
+      "productId": "klijesta-za-varenje-300a",
+      "productName": "Kliješta za varenje 300a",
+      "catId": "potrosni-materijal",
+      "subcat": "Zavarivanje i lemljenje",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "KLIJ.ZA VARENJE 300A"
+      ],
+      "currentImgKey": "prod-klijesta",
+      "recommendedImgKey": "prod-klijesta-varenje",
+      "ruleMatched": "Zavarivanje i lemljenje#7",
+      "severity": "critical"
+    },
+    {
+      "productId": "klijesta-za-varenje-400-a",
+      "productName": "Kliješta za varenje 400 A",
+      "catId": "potrosni-materijal",
+      "subcat": "Zavarivanje i lemljenje",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Kliješta za varenje 400 A"
+      ],
+      "currentImgKey": "prod-klijesta",
+      "recommendedImgKey": "prod-klijesta-varenje",
+      "ruleMatched": "Zavarivanje i lemljenje#7",
+      "severity": "critical"
+    },
+    {
+      "productId": "lepak-sofersajbna",
+      "productName": "Lepak sofersajbna",
+      "catId": "potrosni-materijal",
+      "subcat": "Lepkovi, silikoni i hemija",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Lijepak sofersajbna"
+      ],
+      "currentImgKey": "prod-lepak-tuba",
+      "recommendedImgKey": "prod-silikon-lepak",
+      "ruleMatched": "Lepkovi, silikoni i hemija#6",
+      "severity": "high"
+    },
+    {
+      "productId": "magnetni-ugaonik",
+      "productName": "Magnetni ugaonik",
+      "catId": "potrosni-materijal",
+      "subcat": "Zavarivanje i lemljenje",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "MAGNETNI UGAONIK 34,5kg"
+      ],
+      "currentImgKey": "prod-ugaonik-lim",
+      "recommendedImgKey": "prod-magnet-varenje",
+      "ruleMatched": "Zavarivanje i lemljenje#6",
+      "severity": "critical"
+    },
+    {
+      "productId": "perforirana-traka-a2",
+      "productName": "Perforirana traka A2",
+      "catId": "potrosni-materijal",
+      "subcat": "Trake, vezice i šelne",
+      "standard": null,
+      "material": "A2 (Prohrom)",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Perforirana traka A2  104"
+      ],
+      "currentImgKey": "prod-traka-izolir",
+      "recommendedImgKey": "prod-ugaonik-lim",
+      "ruleMatched": "Trake, vezice i šelne#3",
+      "severity": "high"
+    },
+    {
+      "productId": "popklij-pneumats",
+      "productName": "Popklij. pneumats",
+      "catId": "potrosni-materijal",
+      "subcat": "Farbanje i pneumatika",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "POPKLIJ. PNEUMATS.2,4-6,4"
+      ],
+      "currentImgKey": "prod-pneumatika-spojnica",
+      "recommendedImgKey": "prod-klijesta",
+      "ruleMatched": "Farbanje i pneumatika#4",
+      "severity": "critical"
+    },
+    {
+      "productId": "punjac-usb-sa-kablom",
+      "productName": "Punjac USB sa kablom",
+      "catId": "potrosni-materijal",
+      "subcat": "Baterije i osvetljenje",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "PUNJAC USB SA KABLOM"
+      ],
+      "currentImgKey": "prod-reflektor-led",
+      "recommendedImgKey": "prod-lampa-led",
+      "ruleMatched": "Baterije i osvetljenje#2",
+      "severity": "high"
+    },
+    {
+      "productId": "reduktor-gasa-co2-argon",
+      "productName": "Reduktor gasa co2/argon",
+      "catId": "potrosni-materijal",
+      "subcat": "Zavarivanje i lemljenje",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Reduktor gasa CO2/ARGON"
+      ],
+      "currentImgKey": "prod-manometar-gume",
+      "recommendedImgKey": "prod-plinska-boca",
+      "ruleMatched": "Zavarivanje i lemljenje#8",
+      "severity": "critical"
+    },
+    {
+      "productId": "tekapur-m500l",
+      "productName": "Tekapur m500l",
+      "catId": "potrosni-materijal",
+      "subcat": "Lepkovi, silikoni i hemija",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "TEKAPUR M500L"
+      ],
+      "currentImgKey": "prod-lepak-tuba",
+      "recommendedImgKey": "prod-pur-pjena",
+      "ruleMatched": "Lepkovi, silikoni i hemija#4",
+      "severity": "high"
+    },
+    {
+      "productId": "usb-kabal-za-punjac",
+      "productName": "USB kabal za punjac",
+      "catId": "potrosni-materijal",
+      "subcat": "Baterije i osvetljenje",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "USB KABAL ZA PUNJAC"
+      ],
+      "currentImgKey": "prod-reflektor-led",
+      "recommendedImgKey": "prod-lampa-led",
+      "ruleMatched": "Baterije i osvetljenje#2",
+      "severity": "high"
+    },
+    {
+      "productId": "soba",
+      "productName": "Šoba",
+      "catId": "potrosni-materijal",
+      "subcat": "Zavarivanje i lemljenje",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Šoba fi12"
+      ],
+      "currentImgKey": "prod-pneumatika-spojnica",
+      "recommendedImgKey": "prod-klijesta-varenje",
+      "ruleMatched": "Zavarivanje i lemljenje#7",
+      "severity": "critical"
+    },
+    {
+      "productId": "rezna-ploca-za-lanac",
+      "productName": "Rezna ploča za lanac",
+      "catId": "sajle-lanci",
+      "subcat": "Sajle i lanci",
+      "standard": null,
+      "material": null,
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Test. lanac f125"
+      ],
+      "currentImgKey": "prod-sajla-lanac",
+      "recommendedImgKey": "prod-kruzna-pila",
+      "ruleMatched": "crossCategoryRescue#4",
+      "severity": "critical"
+    }
+  ],
+  "misclassifiedProductsAffectingImages": [
+    {
+      "productId": "regips-vijak-samo",
+      "productName": "Regips vijak samo",
+      "currentCategory": "vijcana-roba",
+      "currentSubcategory": "Vijci za lim",
+      "skuCount": 4,
+      "sampleRawNames": [
+        "Regips vijak samo.3.5x25",
+        "Regips vijak samo.3.5x35",
+        "Regips vijak samo.3.5x45"
+      ],
+      "currentImgKey": "prod-vijak-lim",
+      "recommendedImgKey": "prod-vijak-gips",
+      "note": "Rescued via Vijci za lim#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "vijak-ral3009",
+      "productName": "Vijak ral3009",
+      "currentCategory": "vijcana-roba",
+      "currentSubcategory": "Specijalni vijci i rascjepke",
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Vijak 4,8x35 RAL3009",
+        "Vijak 4,8X70 RAL3009"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "note": "Rescued via Specijalni vijci i rascjepke#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "vijak-ral5010",
+      "productName": "Vijak ral5010",
+      "currentCategory": "vijcana-roba",
+      "currentSubcategory": "Specijalni vijci i rascjepke",
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Vijak 4,8x35 RAL5010",
+        "Vijak 4,8X70 RAL5010"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "note": "Rescued via Specijalni vijci i rascjepke#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "vijak-ral6028",
+      "productName": "Vijak ral6028",
+      "currentCategory": "vijcana-roba",
+      "currentSubcategory": "Specijalni vijci i rascjepke",
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Vijak 4,8x35 RAL6028",
+        "Vijak 4,8X70 RAL6028"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "note": "Rescued via Specijalni vijci i rascjepke#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "vijak-ral8019",
+      "productName": "Vijak ral8019",
+      "currentCategory": "vijcana-roba",
+      "currentSubcategory": "Specijalni vijci i rascjepke",
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Vijak 4,8x35 RAL8019",
+        "Vijak 4,8X70 RAL8019"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "note": "Rescued via Specijalni vijci i rascjepke#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "vijak-ral9002",
+      "productName": "Vijak ral9002",
+      "currentCategory": "vijcana-roba",
+      "currentSubcategory": "Specijalni vijci i rascjepke",
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Vijak 4,8x35 RAL9002",
+        "Vijak 4,8X70 RAL9002"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "note": "Rescued via Specijalni vijci i rascjepke#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "vijak-ral9006",
+      "productName": "Vijak ral9006",
+      "currentCategory": "vijcana-roba",
+      "currentSubcategory": "Specijalni vijci i rascjepke",
+      "skuCount": 2,
+      "sampleRawNames": [
+        "Vijak 4,8x35 RAL9006",
+        "Vijak 4,8X70 RAL9006"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "note": "Rescued via Specijalni vijci i rascjepke#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "vijak-ral8014",
+      "productName": "Vijak Ral8014",
+      "currentCategory": "vijcana-roba",
+      "currentSubcategory": "Specijalni vijci i rascjepke",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Vijak Ral8014 4,5x35"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "note": "Rescued via Specijalni vijci i rascjepke#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "vijak-ral7024",
+      "productName": "Vijak ral7024",
+      "currentCategory": "vijcana-roba",
+      "currentSubcategory": "Specijalni vijci i rascjepke",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Vijak 4,8x35 RAL7024"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "note": "Rescued via Specijalni vijci i rascjepke#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "vijak-ral9005",
+      "productName": "Vijak ral9005",
+      "currentCategory": "vijcana-roba",
+      "currentSubcategory": "Specijalni vijci i rascjepke",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Vijak 4,8x35 RAL9005"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-farmer-ral",
+      "note": "Rescued via Specijalni vijci i rascjepke#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "vijaksa-kosuljom",
+      "productName": "Vijaksa kosuljom",
+      "currentCategory": "vijcana-roba",
+      "currentSubcategory": "Specijalni vijci i rascjepke",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "VIJ.SA KOSULJOM 4X38"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-anker",
+      "note": "Rescued via Specijalni vijci i rascjepke#6; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "vijaksamou-siroka-glava",
+      "productName": "Vijaksamou.široka glava",
+      "currentCategory": "vijcana-roba",
+      "currentSubcategory": "Specijalni vijci i rascjepke",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "VIJ.SAMOU.Š.GL.4.2X40"
+      ],
+      "currentImgKey": "prod-vijak-drvo",
+      "recommendedImgKey": "prod-vijak-lim-krstasti",
+      "note": "Rescued via Specijalni vijci i rascjepke#4; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "komplet-popravku",
+      "productName": "Komplet popravku",
+      "currentCategory": "alat-oprema",
+      "currentSubcategory": "Bitovi, ureznice i pribor",
+      "skuCount": 4,
+      "sampleRawNames": [
+        "KOMP.ZA POPRAVKU 0.8",
+        "KOMP.ZA POPRAVKU 1",
+        "KOMP.ZA POPRAVKU 1,4"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-pistolj-lakiranje",
+      "note": "Rescued via crossCategoryRescue#3; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "prihvatnik",
+      "productName": "Prihvatnik",
+      "currentCategory": "alat-oprema",
+      "currentSubcategory": "Bitovi, ureznice i pribor",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "PRIHVATNIK 215X30"
+      ],
+      "currentImgKey": "prod-bitovi-ureznica",
+      "recommendedImgKey": "prod-brava-cilindar",
+      "note": "Rescued via crossCategoryRescue#2; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "aut-maska-var-orzel",
+      "productName": "Aut. maska var.orzel",
+      "currentCategory": "potrosni-materijal",
+      "currentSubcategory": "Zaštitna HTZ oprema",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "AUT. MASKA VAR.ORZEL"
+      ],
+      "currentImgKey": "prod-htz-rukavice",
+      "recommendedImgKey": "prod-maska-varenje",
+      "note": "Rescued via crossCategoryRescue#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "aut-maska-var-profi-gr",
+      "productName": "Aut. maska var.profi gr",
+      "currentCategory": "potrosni-materijal",
+      "currentSubcategory": "Zaštitna HTZ oprema",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "AUT. MASKA VAR.PROFI GR"
+      ],
+      "currentImgKey": "prod-htz-rukavice",
+      "recommendedImgKey": "prod-maska-varenje",
+      "note": "Rescued via crossCategoryRescue#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "aut-maska-varenje",
+      "productName": "Aut.maska varenje",
+      "currentCategory": "potrosni-materijal",
+      "currentSubcategory": "Zavarivanje i lemljenje",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "AUT.MASKA VARENJE"
+      ],
+      "currentImgKey": "prod-maska-varenje",
+      "recommendedImgKey": "prod-maska-varenje",
+      "note": "Rescued via crossCategoryRescue#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "maska-za-var-kartonska",
+      "productName": "Maska za var.kartonska",
+      "currentCategory": "potrosni-materijal",
+      "currentSubcategory": "Zavarivanje i lemljenje",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Maska za var.kartonska"
+      ],
+      "currentImgKey": "prod-maska-varenje",
+      "recommendedImgKey": "prod-maska-varenje",
+      "note": "Rescued via crossCategoryRescue#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "maska-za-var-senzor1503",
+      "productName": "Maska za var.senzor1503",
+      "currentCategory": "potrosni-materijal",
+      "currentSubcategory": "Zavarivanje i lemljenje",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "MASKA ZA VAR.SENZOR1503"
+      ],
+      "currentImgKey": "prod-maska-varenje",
+      "recommendedImgKey": "prod-maska-varenje",
+      "note": "Rescued via crossCategoryRescue#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "maska-za-var-senzor3901",
+      "productName": "Maska za var.senzor3901",
+      "currentCategory": "potrosni-materijal",
+      "currentSubcategory": "Zavarivanje i lemljenje",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "MASKA ZA VAR.SENZOR3901"
+      ],
+      "currentImgKey": "prod-maska-varenje",
+      "recommendedImgKey": "prod-maska-varenje",
+      "note": "Rescued via crossCategoryRescue#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "maska-za-vare-1501nagla",
+      "productName": "Maska za vare.1501nagla",
+      "currentCategory": "potrosni-materijal",
+      "currentSubcategory": "Zavarivanje i lemljenje",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "MASKA ZA VARE.1501NAGLA"
+      ],
+      "currentImgKey": "prod-maska-varenje",
+      "recommendedImgKey": "prod-maska-varenje",
+      "note": "Rescued via crossCategoryRescue#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "maska-za-vare-rucna",
+      "productName": "Maska za vare.rucna",
+      "currentCategory": "potrosni-materijal",
+      "currentSubcategory": "Zavarivanje i lemljenje",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "MASKA ZA VARE.RUCNA"
+      ],
+      "currentImgKey": "prod-maska-varenje",
+      "recommendedImgKey": "prod-maska-varenje",
+      "note": "Rescued via crossCategoryRescue#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "maska-za-varenje-berner",
+      "productName": "Maska za varenje BERNER",
+      "currentCategory": "potrosni-materijal",
+      "currentSubcategory": "Zavarivanje i lemljenje",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Maska za varenje Berner"
+      ],
+      "currentImgKey": "prod-maska-varenje",
+      "recommendedImgKey": "prod-maska-varenje",
+      "note": "Rescued via crossCategoryRescue#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "maska-za-varenje-wurth",
+      "productName": "Maska za varenje Wurth",
+      "currentCategory": "potrosni-materijal",
+      "currentSubcategory": "Zavarivanje i lemljenje",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Maska za varenje Wurth"
+      ],
+      "currentImgKey": "prod-maska-varenje",
+      "recommendedImgKey": "prod-maska-varenje",
+      "note": "Rescued via crossCategoryRescue#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "maska-za-varenje-naglavna",
+      "productName": "Maska za varenje naglavna",
+      "currentCategory": "potrosni-materijal",
+      "currentSubcategory": "Zavarivanje i lemljenje",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Maska za varenje naglavna"
+      ],
+      "currentImgKey": "prod-maska-varenje",
+      "recommendedImgKey": "prod-maska-varenje",
+      "note": "Rescued via crossCategoryRescue#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "maska-za-varenje-sa-fotocelijom",
+      "productName": "Maska za varenje sa fotoćelijom",
+      "currentCategory": "potrosni-materijal",
+      "currentSubcategory": "Zavarivanje i lemljenje",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Maska za varenje sa fotoćelijom"
+      ],
+      "currentImgKey": "prod-maska-varenje",
+      "recommendedImgKey": "prod-maska-varenje",
+      "note": "Rescued via crossCategoryRescue#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "pvc-maska-za-varenje",
+      "productName": "PVC maska za varenje",
+      "currentCategory": "potrosni-materijal",
+      "currentSubcategory": "Zavarivanje i lemljenje",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "PVC maska za varenje"
+      ],
+      "currentImgKey": "prod-maska-varenje",
+      "recommendedImgKey": "prod-maska-varenje",
+      "note": "Rescued via crossCategoryRescue#1; also consider reclassifying in build_catalog.py."
+    },
+    {
+      "productId": "rezna-ploca-za-lanac",
+      "productName": "Rezna ploča za lanac",
+      "currentCategory": "sajle-lanci",
+      "currentSubcategory": "Sajle i lanci",
+      "skuCount": 1,
+      "sampleRawNames": [
+        "Test. lanac f125"
+      ],
+      "currentImgKey": "prod-sajla-lanac",
+      "recommendedImgKey": "prod-kruzna-pila",
+      "note": "Rescued via crossCategoryRescue#4; also consider reclassifying in build_catalog.py."
+    }
+  ],
+  "deterministicMappingRules": {
+    "matchingTextConstruction": "b = ascii_fold(f\"{product_name} {standard} {material} {variation_labels} {raw_name}\").lower(); is_inox = any token in {a2, a4, inox, prohrom, rosvaj} excluding 'nosac krune a4'.",
+    "evaluationOrder": "1) Evaluate crossCategoryRescueRules in ascending priority. 2) Evaluate subcategoryRules[subcat] in ascending priority; first match wins.",
+    "crossCategoryRescueRules": [
+      {
+        "priority": 1,
+        "regex": "\\bmaska\\b.*\\bvar",
+        "imgKey": "prod-maska-varenje",
+        "note": "Rescue welding masks misclassified into Zaštitna HTZ oprema (e.g. Aut. maska var.orzel, Aut. maska var.profi gr)."
+      },
+      {
+        "priority": 2,
+        "regex": "\\bprihvatnik\\b.*\\b215x30\\b",
+        "imgKey": "prod-brava-cilindar",
+        "note": "Rescue door lock strike plate Prihvatnik 215x30 misclassified into Bitovi, ureznice i pribor."
+      },
+      {
+        "priority": 3,
+        "regex": "\\b(?:komplet\\s+popravku|komp\\.za\\s+popravku)\\b",
+        "imgKey": "prod-pistolj-lakiranje",
+        "note": "Rescue spray gun nozzle repair kits (0.8, 1, 1.4, 1.8) misclassified into Bitovi, ureznice i pribor."
+      },
+      {
+        "priority": 4,
+        "regex": "(?:rezna\\s+ploca\\s+za\\s+lanac|test\\.\\s*lanac)",
+        "imgKey": "prod-kruzna-pila",
+        "note": "Rescue chainsaw grinder wheel / chain cutting disc Test. lanac f125 misclassified into Sajle i lanci."
+      }
+    ],
+    "subcategoryRules": {
+      "Mašinski vijci": [
+        {
+          "priority": 1,
+          "din": [
+            "DIN 931",
+            "DIN 960"
+          ],
+          "regex": "delimicn",
+          "imgKey": "prod-vijak-din931",
+          "note": "Partial thread hex bolts"
+        },
+        {
+          "priority": 2,
+          "din": [
+            "DIN 965"
+          ],
+          "regex": "upust|\\b965",
+          "imgKey": "prod-vijak-upusteni",
+          "note": "Countersunk Phillips machine screws"
+        },
+        {
+          "priority": 3,
+          "din": [
+            "DIN 7985",
+            "DIN 84",
+            "DIN 85"
+          ],
+          "regex": "cilindr|\\b(?:130|534)\\b",
+          "imgKey": "prod-vijak-cilindricni",
+          "note": "Cylindrical / pan head machine screws (DIN 7985, DIN 84, JUS 130, 534)"
+        },
+        {
+          "priority": 4,
+          "requireInox": true,
+          "imgKey": "prod-vijak-inox",
+          "note": "Stainless A2/INOX hex machine screws"
+        },
+        {
+          "priority": 5,
+          "default": true,
+          "imgKey": "prod-masinski-vijak",
+          "note": "Standard full-thread hex bolts (DIN 933, DIN 961, JUS 103)"
+        }
+      ],
+      "Imbus vijci": [
+        {
+          "priority": 1,
+          "din": [
+            "DIN 7991"
+          ],
+          "regex": "upust",
+          "imgKey": "prod-imbus-upusteni",
+          "note": "Countersunk socket screws DIN 7991"
+        },
+        {
+          "priority": 2,
+          "din": [
+            "DIN 914",
+            "DIN 913",
+            "DIN 916"
+          ],
+          "regex": "bez\\s+glave|\\bcrv\\b",
+          "imgKey": "prod-imbus-crv",
+          "note": "Headless grub/set screws DIN 914"
+        },
+        {
+          "priority": 3,
+          "default": true,
+          "imgKey": "prod-imbus-vijak",
+          "note": "Cylindrical socket cap screws DIN 912"
+        }
+      ],
+      "Vijci za lim": [
+        {
+          "priority": 1,
+          "regex": "gips|regips",
+          "imgKey": "prod-vijak-gips",
+          "note": "Self-drilling drywall screws (Regips vijak samo.)"
+        },
+        {
+          "priority": 2,
+          "regex": "braon|\\bral\\b",
+          "imgKey": "prod-vijak-farmer-ral",
+          "note": "Color-coated RAL sheet metal/roofing screws"
+        },
+        {
+          "priority": 3,
+          "din": [
+            "DIN 7504 M",
+            "DIN 7504 N",
+            "DIN 7504 O",
+            "DIN 7504 P",
+            "DIN 7981",
+            "DIN 7982"
+          ],
+          "regex": "upust|socivast|cilindr|ravna\\s+glava|siroka\\s+gl|s\\.g|sam\\.p4|vijakph|\\bph\\b",
+          "imgKey": "prod-vijak-lim-krstasti",
+          "note": "Phillips pan/countersunk/wafer head sheet metal & self-drilling screws"
+        },
+        {
+          "priority": 4,
+          "default": true,
+          "imgKey": "prod-vijak-lim",
+          "note": "Hex head self-drilling screws DIN 7504 K"
+        }
+      ],
+      "Vijci za drvo i ivericu": [
+        {
+          "priority": 1,
+          "regex": "\\bkuka\\b|\\boko\\b",
+          "imgKey": "prod-skopac-kuka",
+          "note": "Hook and eye wood/ceiling screws"
+        },
+        {
+          "priority": 2,
+          "regex": "gips|regips",
+          "imgKey": "prod-vijak-gips",
+          "note": "Black phosphate drywall screws"
+        },
+        {
+          "priority": 3,
+          "regex": "salonit",
+          "requireInox": true,
+          "imgKey": "prod-vijak-inox",
+          "note": "Stainless A2 salonit roofing screws"
+        },
+        {
+          "priority": 4,
+          "din": [
+            "DIN 571"
+          ],
+          "regex": "sestougaon|salonit",
+          "imgKey": "prod-vijak-drvo-571",
+          "note": "Hex wood lag screws DIN 571 & salonit roof screws"
+        },
+        {
+          "priority": 5,
+          "regex": "\\btx\\d*\\b|torx|turbo",
+          "imgKey": "prod-vijak-torx-drvo",
+          "note": "Torx wood/chipboard/frame screws"
+        },
+        {
+          "priority": 6,
+          "requireInox": true,
+          "imgKey": "prod-vijak-inox",
+          "note": "Stainless A2 wood/chipboard screws (DIN 7995 A2, Iverica A2)"
+        },
+        {
+          "priority": 7,
+          "default": true,
+          "imgKey": "prod-vijak-drvo",
+          "note": "Standard PZ countersunk wood & chipboard screws"
+        }
+      ],
+      "Torban i hangar vijci": [
+        {
+          "priority": 1,
+          "regex": "hangar",
+          "imgKey": "prod-hangar",
+          "note": "Dual-thread hanger bolts"
+        },
+        {
+          "priority": 2,
+          "default": true,
+          "imgKey": "prod-torban",
+          "note": "Carriage bolts DIN 603"
+        }
+      ],
+      "Matice i navrtke": [
+        {
+          "priority": 1,
+          "din": [
+            "DIN 315"
+          ],
+          "regex": "leptir",
+          "imgKey": "prod-matica-leptir",
+          "note": "Wing nuts DIN 315"
+        },
+        {
+          "priority": 2,
+          "din": [
+            "DIN 1587"
+          ],
+          "regex": "slijep|\\bslep|ukrasn",
+          "imgKey": "prod-matica-slepa",
+          "note": "Domed acorn cap nuts DIN 1587"
+        },
+        {
+          "priority": 3,
+          "din": [
+            "DIN 985"
+          ],
+          "regex": "samokoc",
+          "imgKey": "prod-matica-samokociva",
+          "note": "Nylon-insert lock nuts DIN 985"
+        },
+        {
+          "priority": 4,
+          "din": [
+            "DIN 6923"
+          ],
+          "regex": "prirubnic",
+          "imgKey": "prod-matica-prirubnica",
+          "note": "Hex flange nuts DIN 6923"
+        },
+        {
+          "priority": 5,
+          "din": [
+            "DIN 6334"
+          ],
+          "regex": "produz",
+          "imgKey": "prod-matica-produzena",
+          "note": "Coupling / long hex nuts DIN 6334"
+        },
+        {
+          "priority": 6,
+          "regex": "\\bunit\\b",
+          "imgKey": "prod-matica-unit",
+          "note": "Unit / insert / rivet nuts"
+        },
+        {
+          "priority": 7,
+          "din": [
+            "DIN 439"
+          ],
+          "regex": "\\bnisk[ae]\\b",
+          "imgKey": "prod-matica-niska",
+          "note": "Thin hex jam nuts DIN 439"
+        },
+        {
+          "priority": 8,
+          "default": true,
+          "imgKey": "prod-matica",
+          "note": "Standard hex nuts DIN 934"
+        }
+      ],
+      "Podloške": [
+        {
+          "priority": 1,
+          "din": [
+            "DIN 471",
+            "DIN 472",
+            "DIN 988"
+          ],
+          "regex": "\\bseger\\b|\\bzeger\\b|osigurac",
+          "imgKey": "prod-seger",
+          "note": "Retaining circlips & shim rings (DIN 471/472/988)"
+        },
+        {
+          "priority": 2,
+          "regex": "nazub",
+          "imgKey": "prod-podloska-nazubljena",
+          "note": "Serrated tooth lock washers (DIN 6797/6798)"
+        },
+        {
+          "priority": 3,
+          "din": [
+            "DIN 127",
+            "DIN 128"
+          ],
+          "regex": "feder|opruzn|elasticn",
+          "imgKey": "prod-podloska-feder",
+          "note": "Split spring lock washers DIN 127"
+        },
+        {
+          "priority": 4,
+          "din": [
+            "DIN 9021"
+          ],
+          "regex": "siroka",
+          "imgKey": "prod-podloska-siroka",
+          "note": "Wide fender washers DIN 9021"
+        },
+        {
+          "priority": 5,
+          "regex": "lijepljen|krovna|gumic|epdm",
+          "imgKey": "prod-podloska-epdm",
+          "note": "Bonded EPDM sealing roofing washers"
+        },
+        {
+          "priority": 6,
+          "default": true,
+          "imgKey": "prod-podloska",
+          "note": "Standard flat washers DIN 125"
+        }
+      ],
+      "Navojne šipke": [
+        {
+          "priority": 1,
+          "default": true,
+          "imgKey": "prod-navojna-sipka",
+          "note": "Threaded rods DIN 975/976"
+        }
+      ],
+      "Specijalni vijci i rascjepke": [
+        {
+          "priority": 1,
+          "regex": "\\bral\\d*",
+          "imgKey": "prod-vijak-farmer-ral",
+          "note": "RAL painted roofing farmer screws"
+        },
+        {
+          "priority": 2,
+          "din": [
+            "DIN 1481"
+          ],
+          "regex": "rascjep|ekser|zatik|civij|klobn|\\bklin\\b",
+          "imgKey": "prod-rascjepka-ekser",
+          "note": "Cotter pins, roll pins DIN 1481, nails, cramps/staples"
+        },
+        {
+          "priority": 3,
+          "regex": "\\bu[\\s-]vijak\\b",
+          "imgKey": "prod-skopac-kuka",
+          "note": "U-bolts"
+        },
+        {
+          "priority": 4,
+          "regex": "samou|siroka\\s+glava",
+          "imgKey": "prod-vijak-lim-krstasti",
+          "note": "Wafer-head self-drilling sheet screws"
+        },
+        {
+          "priority": 5,
+          "regex": "ekofix",
+          "imgKey": "prod-vijak-torx-drvo",
+          "note": "Ekofix Torx concrete/frame screws"
+        },
+        {
+          "priority": 6,
+          "regex": "kosuljom",
+          "imgKey": "prod-anker",
+          "note": "Sleeve anchor screw (Vijak sa košuljom)"
+        },
+        {
+          "priority": 7,
+          "regex": "lemes|raonik",
+          "imgKey": "prod-torban",
+          "note": "Plow bolts (round/countersunk with square neck)"
+        },
+        {
+          "priority": 8,
+          "regex": "rucku",
+          "imgKey": "prod-vijak-cilindricni",
+          "note": "M4 furniture handle machine screws"
+        },
+        {
+          "priority": 9,
+          "requireInox": true,
+          "imgKey": "prod-vijak-inox",
+          "note": "Generic INOX / A2 stainless screws"
+        },
+        {
+          "priority": 10,
+          "regex": "10[,.]9|skela|skelu|lamel|poklopac\\s+wc",
+          "imgKey": "prod-masinski-vijak",
+          "note": "Metric machine/scaffold/hub bolts"
+        },
+        {
+          "priority": 11,
+          "default": true,
+          "imgKey": "prod-vijak-drvo",
+          "note": "Hardware wood screws (Vijak za okov)"
+        }
+      ],
+      "Ankeri za beton": [
+        {
+          "priority": 1,
+          "regex": "fis\\s*p300|mungo\\s*mit|inekcioni\\s*malter|dvokomponenta",
+          "imgKey": "prod-hemijski-anker",
+          "note": "Chemical injection mortar anchors"
+        },
+        {
+          "priority": 2,
+          "default": true,
+          "imgKey": "prod-anker",
+          "note": "Mechanical expansion concrete anchors"
+        }
+      ],
+      "Najlonski i udarni tiplovi": [
+        {
+          "priority": 1,
+          "default": true,
+          "imgKey": "prod-tipl",
+          "note": "Nylon & hammer-in wall plugs"
+        }
+      ],
+      "Pop nitne i zakovice": [
+        {
+          "priority": 1,
+          "default": true,
+          "imgKey": "prod-pop-nitna",
+          "note": "Blind pop rivets & rivet nuts"
+        }
+      ],
+      "Burgije, boreri i krune": [
+        {
+          "priority": 1,
+          "regex": "krun|kroner|frezer|cepara|nosac\\s+krune|freza\\s+za\\s+beton|sestar\\s+za\\s+keramiku|\\b55x(?:350|550)\\b",
+          "imgKey": "prod-kruna-testera",
+          "note": "Hole saws, concrete core crowns, tile cutters, 55mm borers"
+        },
+        {
+          "priority": 2,
+          "regex": "\\bsds\\b|\\bsdd\\b|beton|\\bzid\\b|hilti|burgija\\s+y\\b",
+          "imgKey": "prod-burgija-beton",
+          "note": "SDS Plus/Max & masonry concrete drill bits"
+        },
+        {
+          "priority": 3,
+          "regex": "drvo|svrdlo|konfirmat|sarka|glodalo",
+          "imgKey": "prod-burgija-drvo",
+          "note": "Wood drill bits, Forstner hinge bits, wood routers"
+        },
+        {
+          "priority": 4,
+          "default": true,
+          "imgKey": "prod-burgija-metal",
+          "note": "HSS / HSS-Co metal drill bits, step bits & chucks"
+        }
+      ],
+      "Rezne i brusne ploče": [
+        {
+          "priority": 1,
+          "regex": "dijam|\\bdij\\.|keramik",
+          "imgKey": "prod-dijamantska-ploca",
+          "note": "Diamond cutting & grinding blades (matched BEFORE testera!)"
+        },
+        {
+          "priority": 2,
+          "regex": "\\btester[ae]?\\b|\\btest\\.?\\s|\\bkruzna\\s+pila\\b|freud|bonsek|\\blist\\b|ubod|lm040500",
+          "imgKey": "prod-kruzna-pila",
+          "note": "Circular saw blades, hacksaw & jigsaw blades"
+        },
+        {
+          "priority": 3,
+          "regex": "smirg|skoc|scotch|polir|lamel|cicak|\\bp(?:40|80|100)\\b",
+          "imgKey": "prod-smirgl",
+          "note": "Flap discs, hook-and-loop sanding discs, polishing wheels"
+        },
+        {
+          "priority": 4,
+          "default": true,
+          "imgKey": "prod-rezna-ploca",
+          "note": "Abrasive metal/stone cutting & grinding discs"
+        }
+      ],
+      "Ključevi i gedore": [
+        {
+          "priority": 1,
+          "regex": "(?:imbus|toreks|torx|set\\s+tx)(?!.*nasadni)",
+          "excludeRegex": "nasadni",
+          "imgKey": "prod-kljuc-imbus",
+          "note": "Hex/Torx L-key sets (excluding 1/2\" socket bit drives)"
+        },
+        {
+          "priority": 2,
+          "regex": "gedor|racn|nasadn|tvardy|tvrdi|poluga|1/2|4u1",
+          "imgKey": "prod-gedora-racna",
+          "note": "Ratchets, 1/4-1/2-3/4-1\" sockets, ratcheting wrenches"
+        },
+        {
+          "priority": 3,
+          "default": true,
+          "imgKey": "prod-kljuc-gedora",
+          "note": "Combination, open-end, striking & banana spanners"
+        }
+      ],
+      "Kliješta, odvijači i čekići": [
+        {
+          "priority": 1,
+          "regex": "odvijac|sarafciger|brifer|ispitivac",
+          "imgKey": "prod-odvijac",
+          "note": "Screwdrivers (including 'sarafciger') & voltage testers"
+        },
+        {
+          "priority": 2,
+          "regex": "klijest|kombinerke|makaze|skare|stega|skrip|klamerica|skalp|\\bnoz\\b|zumbe|turpija|izvlakac|mazalica",
+          "imgKey": "prod-klijesta",
+          "note": "Pliers (including spicasta/seger/nitne), tin snips, clamps, utility knives"
+        },
+        {
+          "priority": 3,
+          "regex": "cekic|dlijeto|majzlo|\\bspic\\b|izbijac",
+          "imgKey": "prod-cekic",
+          "note": "Hammers, SDS chisels, punches"
+        },
+        {
+          "priority": 4,
+          "regex": "metar|libela|vaservaga|subler|sablon|olovka|konac|ugaonik",
+          "imgKey": "prod-metar-libela",
+          "note": "Measuring tapes, levels, calipers, carpenter squares"
+        },
+        {
+          "priority": 5,
+          "regex": "mjesac",
+          "imgKey": "prod-adapter-sds",
+          "note": "Drill mixing paddle attachment"
+        },
+        {
+          "priority": 6,
+          "default": true,
+          "imgKey": "prod-klijesta",
+          "note": "Fallback hand tools"
+        }
+      ],
+      "Bitovi, ureznice i pribor": [
+        {
+          "priority": 1,
+          "regex": "cetk",
+          "imgKey": "prod-cetka-celicna",
+          "note": "Wire cup & hand brushes"
+        },
+        {
+          "priority": 2,
+          "regex": "ureznic|nareznic|popravak\\s+nav|zalomk|odvrtanje",
+          "imgKey": "prod-ureznica",
+          "note": "Thread taps, dies, tap wrenches & screw extractors"
+        },
+        {
+          "priority": 3,
+          "regex": "adapter|prelaz|pr\\s*sds|produzetak|\\btrn\\b|nastavak|caure|drzac\\s+bit|drzac\\s+vodjice",
+          "imgKey": "prod-adapter-sds",
+          "note": "SDS adapters, extensions, Morse taper arbors, bit holders"
+        },
+        {
+          "priority": 4,
+          "regex": "municija",
+          "imgKey": "prod-rascjepka-ekser",
+          "note": "Staple gun ammo"
+        },
+        {
+          "priority": 5,
+          "regex": "\\bbit|zhiwei|ostrenje",
+          "imgKey": "prod-bitovi-set",
+          "note": "Screwdriver bits & bit sets"
+        },
+        {
+          "priority": 6,
+          "default": true,
+          "imgKey": "prod-adapter-sds",
+          "note": "Fallback bit/adapter accessories"
+        }
+      ],
+      "Brave, cilindri i katanci": [
+        {
+          "priority": 1,
+          "regex": "kvaka|reza|zasun|rajber|rucke|sild|odbojnik",
+          "imgKey": "prod-kvaka-reza",
+          "note": "Door handles, latches, bolts, escutcheons, door stops"
+        },
+        {
+          "priority": 2,
+          "regex": "cilind|ulozak|brav|elzet|mehanizam|ceona\\s+ploca|prihvatnik",
+          "imgKey": "prod-brava-cilindar",
+          "note": "Door locks, Euro cylinders, faceplates, strike plates, cylinder guards"
+        },
+        {
+          "priority": 3,
+          "default": true,
+          "imgKey": "prod-brava-katanac",
+          "note": "Padlocks"
+        }
+      ],
+      "Šarke, baglame i klizači": [
+        {
+          "priority": 1,
+          "regex": "klizac|vodilic|vodjic|tandem",
+          "imgKey": "prod-klizac-vodjica",
+          "note": "Drawer slides & sliding gate/door tracks"
+        },
+        {
+          "priority": 2,
+          "default": true,
+          "imgKey": "prod-sarka-vezni",
+          "note": "Door hinges & bed brackets"
+        }
+      ],
+      "Vezni limovi, uglovi i čepovi": [
+        {
+          "priority": 1,
+          "regex": "\\bcep\\b|kapic|pokrivna\\s+kapa|nogica",
+          "imgKey": "prod-pvc-cep",
+          "note": "PVC ribbed tube caps, screw cover caps, plastic feet"
+        },
+        {
+          "priority": 2,
+          "regex": "rucka",
+          "imgKey": "prod-kvaka-reza",
+          "note": "Wooden chest handle"
+        },
+        {
+          "priority": 3,
+          "default": true,
+          "imgKey": "prod-ugaonik-lim",
+          "note": "Galvanized angle brackets, connector plates, shelf/panel supports"
+        }
+      ],
+      "Točkovi i točkići": [
+        {
+          "priority": 1,
+          "default": true,
+          "imgKey": "prod-tockic",
+          "note": "Swivel/fixed casters, gate wheels, wheelbarrow wheels"
+        }
+      ],
+      "Zavarivanje i lemljenje": [
+        {
+          "priority": 1,
+          "regex": "elektrod",
+          "excludeRegex": "drzac",
+          "imgKey": "prod-elektroda",
+          "note": "Stick welding electrodes"
+        },
+        {
+          "priority": 2,
+          "regex": "zica",
+          "imgKey": "prod-zica-co2",
+          "note": "Copper-coated MIG/MAG CO2 welding wire spools"
+        },
+        {
+          "priority": 3,
+          "regex": "maska|naocar|staklo|filter\\s+zatam",
+          "imgKey": "prod-maska-varenje",
+          "note": "Auto-darkening & hand welding helmets, goggles, shade glass"
+        },
+        {
+          "priority": 4,
+          "regex": "lemilic|tinol|kalaj",
+          "imgKey": "prod-lemilica",
+          "note": "Soldering irons & solder"
+        },
+        {
+          "priority": 5,
+          "regex": "sprej",
+          "imgKey": "prod-sprej-hemija",
+          "note": "Anti-spatter welding spray"
+        },
+        {
+          "priority": 6,
+          "regex": "magnetni",
+          "imgKey": "prod-magnet-varenje",
+          "note": "Magnetic welding angle squares"
+        },
+        {
+          "priority": 7,
+          "regex": "klijest|drzac\\s+elektrode|\\bsoba\\b|\\bdizna\\b",
+          "imgKey": "prod-klijesta-varenje",
+          "note": "Ground clamps, electrode holders, MIG torches/tips/shrouds"
+        },
+        {
+          "priority": 8,
+          "regex": "plinsk|boca|brener|reduktor",
+          "imgKey": "prod-plinska-boca",
+          "note": "Gas cylinders, propane torches, CO2/Argon regulators"
+        },
+        {
+          "priority": 9,
+          "default": true,
+          "imgKey": "prod-elektroda",
+          "note": "Fallback welding consumable"
+        }
+      ],
+      "Lepkovi, silikoni i hemija": [
+        {
+          "priority": 1,
+          "regex": "pistolj\\s+za\\s+pjen",
+          "imgKey": "prod-pistolj-pjena",
+          "note": "PU foam applicator guns"
+        },
+        {
+          "priority": 2,
+          "regex": "cistac|\\bwd\\b",
+          "imgKey": "prod-sprej-hemija",
+          "note": "Foam gun cleaners & WD-40 (evaluated BEFORE pistolj and pjena!)"
+        },
+        {
+          "priority": 3,
+          "regex": "\\bpistolj\\b",
+          "imgKey": "prod-pistolj-silikon",
+          "note": "Caulking guns & hot-melt glue guns (word boundary avoids 'pistoljska')"
+        },
+        {
+          "priority": 4,
+          "regex": "pur\\s*pjen|tekapur|pjena",
+          "imgKey": "prod-pur-pjena",
+          "note": "Polyurethane foam cans (including Pjena sprej, Pjena pistoljska & Tekapur M500L)"
+        },
+        {
+          "priority": 5,
+          "regex": "sprej",
+          "imgKey": "prod-sprej-hemija",
+          "note": "All remaining technical aerosol sprays"
+        },
+        {
+          "priority": 6,
+          "regex": "silikon|diht|tekasil|masa|1250c|sofersajbna",
+          "imgKey": "prod-silikon-lepak",
+          "note": "300/310ml silicone, acrylic, fireplace & windshield cartridges"
+        },
+        {
+          "priority": 7,
+          "default": true,
+          "imgKey": "prod-lepak-tuba",
+          "note": "Tube glues, threadlockers, epoxy, pastes, glue sticks"
+        }
+      ],
+      "Farbanje i pneumatika": [
+        {
+          "priority": 1,
+          "regex": "pistolj\\s+za\\s+lak|pistolj\\s+za\\s+far|hvlp|pistolj\\s+tvardy|pistolj\\s+za\\s+konzerv|casa\\s+pist|komplet\\s+za\\s+pop|valjak|kist",
+          "imgKey": "prod-pistolj-lakiranje",
+          "note": "HVLP paint guns, cups, undercoating guns, nozzle kits"
+        },
+        {
+          "priority": 2,
+          "regex": "crijevo|crevo",
+          "imgKey": "prod-crijevo-vazduh",
+          "note": "Pneumatic air hoses"
+        },
+        {
+          "priority": 3,
+          "regex": "manometar|pistolj\\s+za\\s+gume|pumpanje|sklopka|filter\\s+za\\s+vl|pistolj\\s+mlaznica|pistolj\\s+pneumatski",
+          "imgKey": "prod-manometar-gume",
+          "note": "Tire inflator gauges, pressure regulators, blow/pneumatic guns"
+        },
+        {
+          "priority": 4,
+          "regex": "popklij",
+          "imgKey": "prod-klijesta",
+          "note": "Pneumatic blind rivet gun"
+        },
+        {
+          "priority": 5,
+          "default": true,
+          "imgKey": "prod-pneumatika-spojnica",
+          "note": "Air quick couplings, nipples & fittings"
+        }
+      ],
+      "Zaštitna HTZ oprema": [
+        {
+          "priority": 1,
+          "regex": "naocar|vizir",
+          "imgKey": "prod-htz-naocare",
+          "note": "Safety glasses & visors"
+        },
+        {
+          "priority": 2,
+          "default": true,
+          "imgKey": "prod-htz-rukavice",
+          "note": "Work & protective gloves"
+        }
+      ],
+      "Trake, vezice i šelne": [
+        {
+          "priority": 1,
+          "regex": "seln|obujmic",
+          "imgKey": "prod-selna",
+          "note": "Hose & pipe clamps"
+        },
+        {
+          "priority": 2,
+          "regex": "vezic",
+          "imgKey": "prod-trake-vezice",
+          "note": "Cable zip ties"
+        },
+        {
+          "priority": 3,
+          "regex": "perforirana",
+          "imgKey": "prod-ugaonik-lim",
+          "note": "Perforated A2 steel mounting band"
+        },
+        {
+          "priority": 4,
+          "default": true,
+          "imgKey": "prod-traka-izolir",
+          "note": "Electrical, masking, duct & double-sided tapes"
+        }
+      ],
+      "Baterije i osvetljenje": [
+        {
+          "priority": 1,
+          "regex": "reflektor",
+          "imgKey": "prod-reflektor-led",
+          "note": "Portable LED work floodlights"
+        },
+        {
+          "priority": 2,
+          "default": true,
+          "imgKey": "prod-lampa-led",
+          "note": "LED flashlights, headlamps & USB charging cables"
+        }
+      ],
+      "Ostala oprema i domaćinstvo": [
+        {
+          "priority": 1,
+          "default": true,
+          "imgKey": "prod-domacinstvo",
+          "note": "Valves, pumps, heaters, grease nipples & household gear"
+        }
+      ],
+      "Sajle i lanci": [
+        {
+          "priority": 1,
+          "default": true,
+          "imgKey": "prod-sajla-lanac",
+          "note": "Steel/INOX wire ropes, slings & hand cable winches"
+        }
+      ],
+      "Španeri i karabinjeri": [
+        {
+          "priority": 1,
+          "regex": "traka",
+          "imgKey": "prod-gurtna",
+          "note": "Ratchet cargo tie-down straps (gurtne)"
+        },
+        {
+          "priority": 2,
+          "default": true,
+          "imgKey": "prod-spaner-karabinjer",
+          "note": "Turnbuckles DIN 1480 & carabiners"
+        }
+      ],
+      "Žabice, škopci i kuke": [
+        {
+          "priority": 1,
+          "default": true,
+          "imgKey": "prod-skopac-kuka",
+          "note": "Shackles, wire rope clips, eye bolts/nuts DIN 580/582, hooks"
+        }
+      ]
+    }
+  },
+  "subcategoryDefaultImgRecommendations": [
+    {
+      "catId": "vijcana-roba",
+      "catName": "Vijčana roba",
+      "subcat": "Mašinski vijci",
+      "productCount": 20,
+      "skuCount": 335,
+      "currentDefaultImgKey": "prod-masinski-vijak",
+      "recommendedDefaultImgKey": "prod-masinski-vijak",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-masinski-vijak' is clean on pure #ffffff and accurately represents 'Mašinski vijci'."
+    },
+    {
+      "catId": "vijcana-roba",
+      "catName": "Vijčana roba",
+      "subcat": "Imbus vijci",
+      "productCount": 12,
+      "skuCount": 100,
+      "currentDefaultImgKey": "prod-imbus-vijak",
+      "recommendedDefaultImgKey": "prod-imbus-vijak",
+      "status": "UPGRADE_STUDIO_PHOTO",
+      "reason": "Keep key 'prod-imbus-vijak', which is among the 52 new/replaced studio keys being re-shot onto a pure #ffffff canvas (replacing grey/bin/wood/cropped background)."
+    },
+    {
+      "catId": "vijcana-roba",
+      "catName": "Vijčana roba",
+      "subcat": "Vijci za lim",
+      "productCount": 22,
+      "skuCount": 169,
+      "currentDefaultImgKey": "prod-vijak-lim",
+      "recommendedDefaultImgKey": "prod-vijak-lim",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-vijak-lim' is clean on pure #ffffff and accurately represents 'Vijci za lim'."
+    },
+    {
+      "catId": "vijcana-roba",
+      "catName": "Vijčana roba",
+      "subcat": "Vijci za drvo i ivericu",
+      "productCount": 33,
+      "skuCount": 171,
+      "currentDefaultImgKey": "prod-vijak-drvo",
+      "recommendedDefaultImgKey": "prod-vijak-drvo",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-vijak-drvo' is clean on pure #ffffff and accurately represents 'Vijci za drvo i ivericu'."
+    },
+    {
+      "catId": "vijcana-roba",
+      "catName": "Vijčana roba",
+      "subcat": "Torban i hangar vijci",
+      "productCount": 6,
+      "skuCount": 72,
+      "currentDefaultImgKey": "prod-torban",
+      "recommendedDefaultImgKey": "prod-torban",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-torban' is clean on pure #ffffff and accurately represents 'Torban i hangar vijci'."
+    },
+    {
+      "catId": "vijcana-roba",
+      "catName": "Vijčana roba",
+      "subcat": "Matice i navrtke",
+      "productCount": 21,
+      "skuCount": 78,
+      "currentDefaultImgKey": "prod-matica",
+      "recommendedDefaultImgKey": "prod-matica",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-matica' is clean on pure #ffffff and accurately represents 'Matice i navrtke'."
+    },
+    {
+      "catId": "vijcana-roba",
+      "catName": "Vijčana roba",
+      "subcat": "Podloške",
+      "productCount": 18,
+      "skuCount": 60,
+      "currentDefaultImgKey": "prod-podloska",
+      "recommendedDefaultImgKey": "prod-podloska",
+      "status": "UPGRADE_STUDIO_PHOTO",
+      "reason": "Keep key 'prod-podloska', which is among the 52 new/replaced studio keys being re-shot onto a pure #ffffff canvas (replacing grey/bin/wood/cropped background)."
+    },
+    {
+      "catId": "vijcana-roba",
+      "catName": "Vijčana roba",
+      "subcat": "Navojne šipke",
+      "productCount": 6,
+      "skuCount": 39,
+      "currentDefaultImgKey": "prod-navojna-sipka",
+      "recommendedDefaultImgKey": "prod-navojna-sipka",
+      "status": "UPGRADE_STUDIO_PHOTO",
+      "reason": "Keep key 'prod-navojna-sipka', which is among the 52 new/replaced studio keys being re-shot onto a pure #ffffff canvas (replacing grey/bin/wood/cropped background)."
+    },
+    {
+      "catId": "vijcana-roba",
+      "catName": "Vijčana roba",
+      "subcat": "Specijalni vijci i rascjepke",
+      "productCount": 31,
+      "skuCount": 53,
+      "currentDefaultImgKey": "prod-rascjepka-ekser",
+      "recommendedDefaultImgKey": "prod-rascjepka-ekser",
+      "status": "UPGRADE_STUDIO_PHOTO",
+      "reason": "Keep key 'prod-rascjepka-ekser', which is among the 52 new/replaced studio keys being re-shot onto a pure #ffffff canvas (replacing grey/bin/wood/cropped background)."
+    },
+    {
+      "catId": "ankeri-tiple-nitne",
+      "catName": "Ankeri, tiple i nitne",
+      "subcat": "Ankeri za beton",
+      "productCount": 25,
+      "skuCount": 67,
+      "currentDefaultImgKey": "prod-anker",
+      "recommendedDefaultImgKey": "prod-anker",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-anker' is clean on pure #ffffff and accurately represents 'Ankeri za beton'."
+    },
+    {
+      "catId": "ankeri-tiple-nitne",
+      "catName": "Ankeri, tiple i nitne",
+      "subcat": "Najlonski i udarni tiplovi",
+      "productCount": 22,
+      "skuCount": 55,
+      "currentDefaultImgKey": "prod-tipl",
+      "recommendedDefaultImgKey": "prod-tipl",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-tipl' is clean on pure #ffffff and accurately represents 'Najlonski i udarni tiplovi'."
+    },
+    {
+      "catId": "ankeri-tiple-nitne",
+      "catName": "Ankeri, tiple i nitne",
+      "subcat": "Pop nitne i zakovice",
+      "productCount": 23,
+      "skuCount": 81,
+      "currentDefaultImgKey": "prod-pop-nitna",
+      "recommendedDefaultImgKey": "prod-pop-nitna",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-pop-nitna' is clean on pure #ffffff and accurately represents 'Pop nitne i zakovice'."
+    },
+    {
+      "catId": "alat-oprema",
+      "catName": "Alat i oprema",
+      "subcat": "Burgije, boreri i krune",
+      "productCount": 101,
+      "skuCount": 261,
+      "currentDefaultImgKey": "prod-burgija-metal",
+      "recommendedDefaultImgKey": "prod-burgija-metal",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-burgija-metal' is clean on pure #ffffff and accurately represents 'Burgije, boreri i krune'."
+    },
+    {
+      "catId": "alat-oprema",
+      "catName": "Alat i oprema",
+      "subcat": "Rezne i brusne ploče",
+      "productCount": 108,
+      "skuCount": 177,
+      "currentDefaultImgKey": "prod-rezna-ploca",
+      "recommendedDefaultImgKey": "prod-rezna-ploca",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-rezna-ploca' is clean on pure #ffffff and accurately represents 'Rezne i brusne ploče'."
+    },
+    {
+      "catId": "alat-oprema",
+      "catName": "Alat i oprema",
+      "subcat": "Ključevi i gedore",
+      "productCount": 45,
+      "skuCount": 94,
+      "currentDefaultImgKey": "prod-kljuc-gedora",
+      "recommendedDefaultImgKey": "prod-gedora-racna",
+      "status": "UPGRADE_CLEANER",
+      "reason": "Current prod-kljuc-gedora is a small flat single wrench (2.6 KB); once prod-gedora-racna is upgraded to a pure-white studio ratchet + sockets set, it is far clearer and represents the majority of socket/ratchet SKUs."
+    },
+    {
+      "catId": "alat-oprema",
+      "catName": "Alat i oprema",
+      "subcat": "Kliješta, odvijači i čekići",
+      "productCount": 122,
+      "skuCount": 149,
+      "currentDefaultImgKey": "prod-klijesta",
+      "recommendedDefaultImgKey": "prod-klijesta",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-klijesta' is clean on pure #ffffff and accurately represents 'Kliješta, odvijači i čekići'."
+    },
+    {
+      "catId": "alat-oprema",
+      "catName": "Alat i oprema",
+      "subcat": "Bitovi, ureznice i pribor",
+      "productCount": 53,
+      "skuCount": 71,
+      "currentDefaultImgKey": "prod-bitovi-ureznica",
+      "recommendedDefaultImgKey": "prod-bitovi-set",
+      "status": "REPLACE_DEPRECATED",
+      "reason": "Current prod-bitovi-ureznica is deprecated/removed from the 93 approved keys. Replace with prod-bitovi-set."
+    },
+    {
+      "catId": "okov-galanterija",
+      "catName": "Okov i galanterija",
+      "subcat": "Brave, cilindri i katanci",
+      "productCount": 29,
+      "skuCount": 32,
+      "currentDefaultImgKey": "prod-brava-katanac",
+      "recommendedDefaultImgKey": "prod-brava-cilindar",
+      "status": "UPGRADE_CLEANER",
+      "reason": "Only 3 of 29 products are padlocks while 16+ are door locks & cylinders; once prod-brava-cilindar is upgraded to a pure-white studio Euro cylinder + key, it is cleaner and more representative than prod-brava-katanac."
+    },
+    {
+      "catId": "okov-galanterija",
+      "catName": "Okov i galanterija",
+      "subcat": "Šarke, baglame i klizači",
+      "productCount": 24,
+      "skuCount": 50,
+      "currentDefaultImgKey": "prod-sarka-vezni",
+      "recommendedDefaultImgKey": "prod-sarka-vezni",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-sarka-vezni' is clean on pure #ffffff and accurately represents 'Šarke, baglame i klizači'."
+    },
+    {
+      "catId": "okov-galanterija",
+      "catName": "Okov i galanterija",
+      "subcat": "Vezni limovi, uglovi i čepovi",
+      "productCount": 15,
+      "skuCount": 37,
+      "currentDefaultImgKey": "prod-ugaonik-lim",
+      "recommendedDefaultImgKey": "prod-ugaonik-lim",
+      "status": "UPGRADE_STUDIO_PHOTO",
+      "reason": "Keep key 'prod-ugaonik-lim', which is among the 52 new/replaced studio keys being re-shot onto a pure #ffffff canvas (replacing grey/bin/wood/cropped background)."
+    },
+    {
+      "catId": "okov-galanterija",
+      "catName": "Okov i galanterija",
+      "subcat": "Točkovi i točkići",
+      "productCount": 36,
+      "skuCount": 48,
+      "currentDefaultImgKey": "prod-tockic",
+      "recommendedDefaultImgKey": "prod-tockic",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-tockic' is clean on pure #ffffff and accurately represents 'Točkovi i točkići'."
+    },
+    {
+      "catId": "potrosni-materijal",
+      "catName": "Potrošni materijal i oprema",
+      "subcat": "Zavarivanje i lemljenje",
+      "productCount": 45,
+      "skuCount": 50,
+      "currentDefaultImgKey": "prod-elektroda",
+      "recommendedDefaultImgKey": "prod-elektroda",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-elektroda' is clean on pure #ffffff and accurately represents 'Zavarivanje i lemljenje'."
+    },
+    {
+      "catId": "potrosni-materijal",
+      "catName": "Potrošni materijal i oprema",
+      "subcat": "Lepkovi, silikoni i hemija",
+      "productCount": 72,
+      "skuCount": 78,
+      "currentDefaultImgKey": "prod-silikon-lepak",
+      "recommendedDefaultImgKey": "prod-silikon-lepak",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-silikon-lepak' is clean on pure #ffffff and accurately represents 'Lepkovi, silikoni i hemija'."
+    },
+    {
+      "catId": "potrosni-materijal",
+      "catName": "Potrošni materijal i oprema",
+      "subcat": "Farbanje i pneumatika",
+      "productCount": 35,
+      "skuCount": 41,
+      "currentDefaultImgKey": "prod-pistolj-lakiranje",
+      "recommendedDefaultImgKey": "prod-pistolj-lakiranje",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-pistolj-lakiranje' is clean on pure #ffffff and accurately represents 'Farbanje i pneumatika'."
+    },
+    {
+      "catId": "potrosni-materijal",
+      "catName": "Potrošni materijal i oprema",
+      "subcat": "Zaštitna HTZ oprema",
+      "productCount": 42,
+      "skuCount": 53,
+      "currentDefaultImgKey": "prod-htz-rukavice",
+      "recommendedDefaultImgKey": "prod-htz-rukavice",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-htz-rukavice' is clean on pure #ffffff and accurately represents 'Zaštitna HTZ oprema'."
+    },
+    {
+      "catId": "potrosni-materijal",
+      "catName": "Potrošni materijal i oprema",
+      "subcat": "Trake, vezice i šelne",
+      "productCount": 14,
+      "skuCount": 28,
+      "currentDefaultImgKey": "prod-trake-vezice",
+      "recommendedDefaultImgKey": "prod-trake-vezice",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-trake-vezice' is clean on pure #ffffff and accurately represents 'Trake, vezice i šelne'."
+    },
+    {
+      "catId": "potrosni-materijal",
+      "catName": "Potrošni materijal i oprema",
+      "subcat": "Baterije i osvetljenje",
+      "productCount": 13,
+      "skuCount": 13,
+      "currentDefaultImgKey": "prod-lampa-led",
+      "recommendedDefaultImgKey": "prod-lampa-led",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-lampa-led' is clean on pure #ffffff and accurately represents 'Baterije i osvetljenje'."
+    },
+    {
+      "catId": "potrosni-materijal",
+      "catName": "Potrošni materijal i oprema",
+      "subcat": "Ostala oprema i domaćinstvo",
+      "productCount": 11,
+      "skuCount": 11,
+      "currentDefaultImgKey": "prod-domacinstvo",
+      "recommendedDefaultImgKey": "prod-domacinstvo",
+      "status": "UPGRADE_STUDIO_PHOTO",
+      "reason": "Keep key 'prod-domacinstvo', which is among the 52 new/replaced studio keys being re-shot onto a pure #ffffff canvas (replacing grey/bin/wood/cropped background)."
+    },
+    {
+      "catId": "sajle-lanci",
+      "catName": "Sajle, lanci i teretni pribor",
+      "subcat": "Sajle i lanci",
+      "productCount": 4,
+      "skuCount": 5,
+      "currentDefaultImgKey": "prod-sajla-lanac",
+      "recommendedDefaultImgKey": "prod-sajla-lanac",
+      "status": "UPGRADE_STUDIO_PHOTO",
+      "reason": "Keep key 'prod-sajla-lanac', which is among the 52 new/replaced studio keys being re-shot onto a pure #ffffff canvas (replacing grey/bin/wood/cropped background)."
+    },
+    {
+      "catId": "sajle-lanci",
+      "catName": "Sajle, lanci i teretni pribor",
+      "subcat": "Španeri i karabinjeri",
+      "productCount": 7,
+      "skuCount": 17,
+      "currentDefaultImgKey": "prod-spaner-karabinjer",
+      "recommendedDefaultImgKey": "prod-spaner-karabinjer",
+      "status": "KEEP",
+      "reason": "Current studio photo 'prod-spaner-karabinjer' is clean on pure #ffffff and accurately represents 'Španeri i karabinjeri'."
+    },
+    {
+      "catId": "sajle-lanci",
+      "catName": "Sajle, lanci i teretni pribor",
+      "subcat": "Žabice, škopci i kuke",
+      "productCount": 18,
+      "skuCount": 54,
+      "currentDefaultImgKey": "prod-skopac-kuka",
+      "recommendedDefaultImgKey": "prod-skopac-kuka",
+      "status": "UPGRADE_STUDIO_PHOTO",
+      "reason": "Keep key 'prod-skopac-kuka', which is among the 52 new/replaced studio keys being re-shot onto a pure #ffffff canvas (replacing grey/bin/wood/cropped background)."
+    }
+  ],
+  "verifiedPostFixCoverage": {
+    "uniqueKeysUsed": 92,
+    "productsPerImgKey": {
+      "prod-klijesta": 69,
+      "prod-burgija-metal": 46,
+      "prod-kruzna-pila": 40,
+      "prod-htz-rukavice": 39,
+      "prod-tockic": 36,
+      "prod-kruna-testera": 33,
+      "prod-dijamantska-ploca": 32,
+      "prod-gedora-racna": 28,
+      "prod-odvijac": 26,
+      "prod-silikon-lepak": 24,
+      "prod-anker": 23,
+      "prod-pop-nitna": 23,
+      "prod-adapter-sds": 23,
+      "prod-skopac-kuka": 22,
+      "prod-tipl": 22,
+      "prod-rezna-ploca": 20,
+      "prod-vijak-lim-krstasti": 18,
+      "prod-maska-varenje": 18,
+      "prod-vijak-torx-drvo": 17,
+      "prod-cekic": 17,
+      "prod-smirgl": 17,
+      "prod-brava-cilindar": 17,
+      "prod-lepak-tuba": 17,
+      "prod-sprej-hemija": 15,
+      "prod-masinski-vijak": 12,
+      "prod-burgija-drvo": 12,
+      "prod-pistolj-lakiranje": 12,
+      "prod-sarka-vezni": 12,
+      "prod-klizac-vodjica": 12,
+      "prod-klijesta-varenje": 12,
+      "prod-lampa-led": 12,
+      "prod-kvaka-reza": 11,
+      "prod-domacinstvo": 11,
+      "prod-matica": 10,
+      "prod-vijak-farmer-ral": 10,
+      "prod-burgija-beton": 10,
+      "prod-metar-libela": 10,
+      "prod-cetka-celicna": 10,
+      "prod-manometar-gume": 10,
+      "prod-rascjepka-ekser": 9,
+      "prod-ureznica": 9,
+      "prod-kljuc-gedora": 9,
+      "prod-pneumatika-spojnica": 9,
+      "prod-pur-pjena": 9,
+      "prod-bitovi-set": 8,
+      "prod-kljuc-imbus": 8,
+      "prod-pvc-cep": 8,
+      "prod-traka-izolir": 8,
+      "prod-imbus-vijak": 7,
+      "prod-vijak-drvo": 7,
+      "prod-vijak-inox": 7,
+      "prod-ugaonik-lim": 7,
+      "prod-zica-co2": 7,
+      "prod-torban": 6,
+      "prod-vijak-cilindricni": 6,
+      "prod-navojna-sipka": 6,
+      "prod-podloska": 6,
+      "prod-spaner-karabinjer": 6,
+      "prod-pistolj-silikon": 5,
+      "prod-elektroda": 5,
+      "prod-imbus-upusteni": 4,
+      "prod-podloska-epdm": 4,
+      "prod-crijevo-vazduh": 4,
+      "prod-vijak-lim": 3,
+      "prod-vijak-drvo-571": 3,
+      "prod-vijak-din931": 3,
+      "prod-podloska-siroka": 3,
+      "prod-podloska-feder": 3,
+      "prod-matica-samokociva": 3,
+      "prod-matica-slepa": 3,
+      "prod-vijak-upusteni": 3,
+      "prod-vijak-gips": 3,
+      "prod-hemijski-anker": 3,
+      "prod-brava-katanac": 3,
+      "prod-pistolj-pjena": 3,
+      "prod-trake-vezice": 3,
+      "prod-sajla-lanac": 3,
+      "prod-hangar": 2,
+      "prod-podloska-nazubljena": 2,
+      "prod-selna": 2,
+      "prod-plinska-boca": 2,
+      "prod-matica-produzena": 1,
+      "prod-imbus-crv": 1,
+      "prod-matica-leptir": 1,
+      "prod-matica-prirubnica": 1,
+      "prod-matica-unit": 1,
+      "prod-matica-niska": 1,
+      "prod-reflektor-led": 1,
+      "prod-lemilica": 1,
+      "prod-magnet-varenje": 1,
+      "prod-htz-naocare": 1,
+      "prod-gurtna": 1
+    },
+    "skusPerImgKey": {
+      "prod-masinski-vijak": 253,
+      "prod-vijak-lim-krstasti": 123,
+      "prod-burgija-metal": 113,
+      "prod-kruzna-pila": 82,
+      "prod-klijesta": 82,
+      "prod-pop-nitna": 81,
+      "prod-imbus-vijak": 77,
+      "prod-vijak-drvo": 75,
+      "prod-gedora-racna": 69,
+      "prod-anker": 65,
+      "prod-skopac-kuka": 61,
+      "prod-torban": 60,
+      "prod-kruna-testera": 60,
+      "prod-tipl": 55,
+      "prod-htz-rukavice": 50,
+      "prod-tockic": 48,
+      "prod-vijak-torx-drvo": 46,
+      "prod-burgija-beton": 46,
+      "prod-vijak-din931": 42,
+      "prod-burgija-drvo": 42,
+      "prod-dijamantska-ploca": 42,
+      "prod-vijak-lim": 41,
+      "prod-navojna-sipka": 39,
+      "prod-vijak-drvo-571": 38,
+      "prod-matica": 36,
+      "prod-sarka-vezni": 35,
+      "prod-vijak-cilindricni": 34,
+      "prod-odvijac": 31,
+      "prod-rezna-ploca": 31,
+      "prod-adapter-sds": 27,
+      "prod-silikon-lepak": 25,
+      "prod-podloska": 23,
+      "prod-smirgl": 23,
+      "prod-pvc-cep": 23,
+      "prod-vijak-inox": 21,
+      "prod-cekic": 21,
+      "prod-brava-cilindar": 20,
+      "prod-imbus-upusteni": 18,
+      "prod-ureznica": 18,
+      "prod-maska-varenje": 18,
+      "prod-vijak-farmer-ral": 17,
+      "prod-kljuc-gedora": 17,
+      "prod-pistolj-lakiranje": 17,
+      "prod-lepak-tuba": 17,
+      "prod-hangar": 16,
+      "prod-spaner-karabinjer": 16,
+      "prod-metar-libela": 15,
+      "prod-klizac-vodjica": 15,
+      "prod-sprej-hemija": 15,
+      "prod-rascjepka-ekser": 14,
+      "prod-ugaonik-lim": 14,
+      "prod-podloska-siroka": 13,
+      "prod-selna": 13,
+      "prod-pneumatika-spojnica": 13,
+      "prod-klijesta-varenje": 13,
+      "prod-matica-samokociva": 12,
+      "prod-lampa-led": 12,
+      "prod-podloska-feder": 11,
+      "prod-kvaka-reza": 11,
+      "prod-domacinstvo": 11,
+      "prod-cetka-celicna": 10,
+      "prod-manometar-gume": 10,
+      "prod-matica-slepa": 9,
+      "prod-vijak-gips": 9,
+      "prod-bitovi-set": 9,
+      "prod-pur-pjena": 9,
+      "prod-matica-produzena": 8,
+      "prod-kljuc-imbus": 8,
+      "prod-pistolj-silikon": 8,
+      "prod-elektroda": 8,
+      "prod-zica-co2": 8,
+      "prod-traka-izolir": 8,
+      "prod-podloska-epdm": 7,
+      "prod-podloska-nazubljena": 6,
+      "prod-vijak-upusteni": 6,
+      "prod-trake-vezice": 6,
+      "prod-imbus-crv": 5,
+      "prod-matica-leptir": 5,
+      "prod-pistolj-pjena": 5,
+      "prod-matica-prirubnica": 4,
+      "prod-crijevo-vazduh": 4,
+      "prod-sajla-lanac": 4,
+      "prod-matica-unit": 3,
+      "prod-hemijski-anker": 3,
+      "prod-brava-katanac": 3,
+      "prod-plinska-boca": 2,
+      "prod-matica-niska": 1,
+      "prod-reflektor-led": 1,
+      "prod-lemilica": 1,
+      "prod-magnet-varenje": 1,
+      "prod-htz-naocare": 1,
+      "prod-gurtna": 1
+    }
+  }
+}
