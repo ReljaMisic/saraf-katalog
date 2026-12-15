@@ -533,7 +533,9 @@ def consolidate_non_fastener(cat_id: str, subcat: str, old_base_name: str, parse
 
         # B. Rezne i brusne ploče
         if subcat == "Rezne i brusne ploče":
-            if "biax" in bn or "bijaks" in bn or "brusilica b+d" in bn:
+            if "brusilica b+d" in bn or ("brusilica" in bn and "b+d" in rn):
+                return "Ugaona brusilica Black+Decker (710W / 900W)", "Rezne i brusne ploče", _var_label(raw_name, parsed_dim)
+            if "biax" in bn or "bijaks" in bn:
                 return "Rotaciono glodalo (biax) za metal", "Rezne i brusne ploče", _var_label(raw_name, parsed_dim)
             if "stalak za brusilicu" in bn:
                 return "Stalak za ugaonu brusilicu", "Rezne i brusne ploče", _var_label(raw_name, parsed_dim)
@@ -592,10 +594,10 @@ def consolidate_non_fastener(cat_id: str, subcat: str, old_base_name: str, parse
                 return "Ručna žičana četka (čelik / mesing)", "Bitovi, ureznice i pribor", _var_label(raw_name, parsed_dim)
             if "set bitova" in bn:
                 return "Set bitova u kutiji", "Bitovi, ureznice i pribor", _var_label(raw_name, parsed_dim)
+            if ("drzac" in bn and ("bit" in bn or "nastavka" in bn)) or ("mag" in bn and "nastavak" in bn) or "nastavak za zavrtanje" in bn:
+                return "Magnetni držač bitova za bušilicu", "Bitovi, ureznice i pribor", _var_label(raw_name, parsed_dim)
             if "bit" in bn or "zhiwei ph2" in bn:
                 return "Bit za zavrtanje (PH2 / TX)", "Bitovi, ureznice i pribor", _var_label(raw_name, parsed_dim)
-            if "drzac" in bn and ("bit" in bn or "nastavka" in bn) or "mag" in bn and "nastavak" in bn or "nastavak za zavrtanje" in bn:
-                return "Magnetni držač bitova za bušilicu", "Bitovi, ureznice i pribor", _var_label(raw_name, parsed_dim)
             if "nareznic" in bn and "drzac" not in bn:
                 return "Set ručnih nareznica za navoj", "Bitovi, ureznice i pribor", _var_label(raw_name, parsed_dim)
             if "drzac za nareznicu" in bn or "drzac za ureznicu" in bn:
@@ -672,6 +674,8 @@ def consolidate_non_fastener(cat_id: str, subcat: str, old_base_name: str, parse
                 return "Stega za stezanje (stolarska / automatska)", "Kliješta, odvijači i čekići", _var_label(raw_name, parsed_dim)
             if "dlijeto" in bn or "majzlo" in bn:
                 return "Dlijeto (majzlo) za beton SDS-Plus / SDS-Max", "Kliješta, odvijači i čekići", _var_label(raw_name, parsed_dim)
+            if "spicasta" in bn or ("klijest" in bn and "spic" in bn):
+                return "Špicasta kliješta", "Kliješta, odvijači i čekići", _var_label(raw_name, parsed_dim)
             if "spic" in bn:
                 return "Špic za beton SDS-Plus / SDS-Max", "Kliješta, odvijači i čekići", _var_label(raw_name, parsed_dim)
             if "zumbe" in bn:

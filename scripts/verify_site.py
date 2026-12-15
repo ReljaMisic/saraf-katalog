@@ -698,7 +698,7 @@ def verify_browser_e2e(v: Verifier):
 
             # 5. Friendly Serbian fallback on catalog.json HTTP 500
             err_page = context.new_page()
-            err_page.route("**/data/catalog.json", lambda route: route.fulfill(status=500, body="Error"))
+            err_page.route("**/data/catalog.json*", lambda route: route.fulfill(status=500, body="Error"))
             err_page.goto(base_url, wait_until="networkidle")
             retry_visible = err_page.locator("#home-cat-grid [data-catalog-retry]").is_visible()
             err_page.close()

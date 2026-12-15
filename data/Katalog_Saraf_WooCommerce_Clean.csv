@@ -2452,17 +2452,6 @@ variation,SAR-2373,Okasto-vilasti ključ sa račnom - Kljuc racna 22mm,,Dimenzij
 variation,SAR-1981,Okasto-vilasti ključ sa račnom - KLJUC O-V RACNA 24mm,,Dimenzija,KLJUC O-V RACNA 24mm,1,1,1,VAR-OKASTO-VILASTI-KLJUC-SA-RACNOM,1,visible,
 variation,SAR-2374,Okasto-vilasti ključ sa račnom - Kljuc racna 24mm,,Dimenzija,Kljuc racna 24mm,1,1,1,VAR-OKASTO-VILASTI-KLJUC-SA-RACNOM,1,visible,
 variation,SAR-1982,Okasto-vilasti ključ sa račnom - KLJUC O-V RACNA 27mm,,Dimenzija,KLJUC O-V RACNA 27mm,1,1,1,VAR-OKASTO-VILASTI-KLJUC-SA-RACNOM,1,visible,
-variable,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,Bit za zavrtanje (PH2 / TX),"Alat i oprema > Bitovi, ureznice i pribor",Dimenzija,"Bit 10mm T30 30mm, BIT ZAVRTANJE 100mm, BIT ZAVRTANJE 150mm, DRZAC BITOVA 150mm, DRZAC BIT OBICNI, Drzac bita za rigips, PH2 bit rigips, ZHIWEI PH2x25, Zhiwei PH2x50, Zhiwei PH2x70",1,1,1,,1,visible,Ojačani bitovi za aku-odvijače sa preciznom geometrijom vrha za dug radni vijek.
-variation,SAR-2587,Bit za zavrtanje (PH2 / TX) - Bit 10mm T30 30mm,,Dimenzija,Bit 10mm T30 30mm,1,1,1,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,1,visible,
-variation,SAR-2028,Bit za zavrtanje (PH2 / TX) - BIT ZAVRTANJE 100mm,,Dimenzija,BIT ZAVRTANJE 100mm,1,1,1,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,1,visible,
-variation,SAR-2029,Bit za zavrtanje (PH2 / TX) - BIT ZAVRTANJE 150mm,,Dimenzija,BIT ZAVRTANJE 150mm,1,1,1,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,1,visible,
-variation,SAR-1949,Bit za zavrtanje (PH2 / TX) - DRZAC BITOVA 150mm,,Dimenzija,DRZAC BITOVA 150mm,1,1,1,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,1,visible,
-variation,SAR-2031,Bit za zavrtanje (PH2 / TX) - DRZAC BIT OBICNI,,Dimenzija,DRZAC BIT OBICNI,1,1,1,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,1,visible,
-variation,SAR-2360,Bit za zavrtanje (PH2 / TX) - Drzac bita za rigips,,Dimenzija,Drzac bita za rigips,1,1,1,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,1,visible,
-variation,SAR-2357,Bit za zavrtanje (PH2 / TX) - PH2 bit rigips,,Dimenzija,PH2 bit rigips,1,1,1,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,1,visible,
-variation,SAR-2445,Bit za zavrtanje (PH2 / TX) - ZHIWEI PH2x25,,Dimenzija,ZHIWEI PH2x25,1,1,1,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,1,visible,
-variation,SAR-2528,Bit za zavrtanje (PH2 / TX) - Zhiwei PH2x50,,Dimenzija,Zhiwei PH2x50,1,1,1,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,1,visible,
-variation,SAR-2529,Bit za zavrtanje (PH2 / TX) - Zhiwei PH2x70,,Dimenzija,Zhiwei PH2x70,1,1,1,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,1,visible,
 variable,VAR-KLIJESTA-ZA-POP-NITNE-I-POP-MATICE,Kliješta za pop-nitne i pop-matice,"Alat i oprema > Kliješta, odvijači i čekići",Dimenzija,"pop-kliješta ESTA 2\,4/6\,4, KLIJESTA ZA NITNU PREM 4\,8, Klijesta za nitne 101, Klijesta za nitne B-150, KLIJES. ZA NITNE SA NAVOJ, KLIJESTA ZA POPMATICU, KLIJESTA pop-nitne premium, Klijesta za NITOVANJE, Kliješta za pop-nitne e, pop-kliješta esta",1,1,1,,1,visible,Izdržljiv ručni alat od kaljenog čelika za svakodnevne bravarske i servisne zahvate.
 variation,SAR-1882,"Kliješta za pop-nitne i pop-matice - pop-kliješta ESTA 2,4/6,4",,Dimenzija,"pop-kliješta ESTA 2,4/6,4",1,1,1,VAR-KLIJESTA-ZA-POP-NITNE-I-POP-MATICE,1,visible,
 variation,SAR-2136,"Kliješta za pop-nitne i pop-matice - KLIJESTA ZA NITNU PREM 4,8",,Dimenzija,"KLIJESTA ZA NITNU PREM 4,8",1,1,1,VAR-KLIJESTA-ZA-POP-NITNE-I-POP-MATICE,1,visible,
@@ -2517,6 +2506,15 @@ variation,SAR-1484,T-odvijač i L-odvijač (TX / Imbus) - T odvijac TX20,,Dimenz
 variation,SAR-1483,T-odvijač i L-odvijač (TX / Imbus) - T odvijac TX25,,Dimenzija,T odvijac TX25,1,1,1,VAR-T-ODVIJAC-I-L-ODVIJAC-TX-IMBUS,1,visible,
 variation,SAR-1485,T-odvijač i L-odvijač (TX / Imbus) - T odvijac TX27,,Dimenzija,T odvijac TX27,1,1,1,VAR-T-ODVIJAC-I-L-ODVIJAC-TX-IMBUS,1,visible,
 variation,SAR-1486,T-odvijač i L-odvijač (TX / Imbus) - T odvijac TX30,,Dimenzija,T odvijac TX30,1,1,1,VAR-T-ODVIJAC-I-L-ODVIJAC-TX-IMBUS,1,visible,
+variable,VAR-MAGNETNI-DRZAC-BITOVA-ZA-BUSILICU,Magnetni držač bitova za bušilicu,"Alat i oprema > Bitovi, ureznice i pribor",Dimenzija,"MAGNETNI NASTAVAK 8mm, MAGNETNI NASTAVAK 13mm, DRZAC BITOVA 150mm, MAG.NASTAVAK 150mm, DRZAC BIT OBICNI, Drzac bita za rigips, Držač nastavka za zavrtanje, Nastavak za zavrtanje vijaka",1,1,1,,1,visible,"Čelični prihvat i nastavak za siguran prenos momenta između bušilice, bitova i kruna."
+variation,SAR-1680,Magnetni držač bitova za bušilicu - MAGNETNI NASTAVAK 8mm,,Dimenzija,MAGNETNI NASTAVAK 8mm,1,1,1,VAR-MAGNETNI-DRZAC-BITOVA-ZA-BUSILICU,1,visible,
+variation,SAR-1679,Magnetni držač bitova za bušilicu - MAGNETNI NASTAVAK 13mm,,Dimenzija,MAGNETNI NASTAVAK 13mm,1,1,1,VAR-MAGNETNI-DRZAC-BITOVA-ZA-BUSILICU,1,visible,
+variation,SAR-1949,Magnetni držač bitova za bušilicu - DRZAC BITOVA 150mm,,Dimenzija,DRZAC BITOVA 150mm,1,1,1,VAR-MAGNETNI-DRZAC-BITOVA-ZA-BUSILICU,1,visible,
+variation,SAR-2030,Magnetni držač bitova za bušilicu - MAG.NASTAVAK 150mm,,Dimenzija,MAG.NASTAVAK 150mm,1,1,1,VAR-MAGNETNI-DRZAC-BITOVA-ZA-BUSILICU,1,visible,
+variation,SAR-2031,Magnetni držač bitova za bušilicu - DRZAC BIT OBICNI,,Dimenzija,DRZAC BIT OBICNI,1,1,1,VAR-MAGNETNI-DRZAC-BITOVA-ZA-BUSILICU,1,visible,
+variation,SAR-2360,Magnetni držač bitova za bušilicu - Drzac bita za rigips,,Dimenzija,Drzac bita za rigips,1,1,1,VAR-MAGNETNI-DRZAC-BITOVA-ZA-BUSILICU,1,visible,
+variation,SAR-0982,Magnetni držač bitova za bušilicu - Držač nastavka za zavrtanje,,Dimenzija,Držač nastavka za zavrtanje,1,1,1,VAR-MAGNETNI-DRZAC-BITOVA-ZA-BUSILICU,1,visible,
+variation,SAR-0855,Magnetni držač bitova za bušilicu - Nastavak za zavrtanje vijaka,,Dimenzija,Nastavak za zavrtanje vijaka,1,1,1,VAR-MAGNETNI-DRZAC-BITOVA-ZA-BUSILICU,1,visible,
 variable,VAR-NASADNI-KLJUC-GEDORA-TORX-IMBUS-ZVIJEZDA-1-2,"Nasadni ključ (gedora) Torx / Imbus / Zvijezda 1/2""",Alat i oprema > Ključevi i gedore,Dimenzija,"NASADNI IMBUS 1/2 8-120, NASADNI IMBUS 1/2 8-55, NASADNI ZVEZD.1/2 8-100, Nasadni zvjezdasti 1/2 8-100, NASADNI IMBUS 1/2 12-55, NASADNI ZV.1/2 14-110, NASADNI ZVEZD.1/2 14-55, NASADNI ZV.1/2 16-55",1,1,1,,1,visible,Nasadni alat i račna od hrom-vanadijum čelika za brz rad i visok obrtni moment.
 variation,SAR-1791,"Nasadni ključ (gedora) Torx / Imbus / Zvijezda 1/2"" - NASADNI IMBUS 1/2 8-120",,Dimenzija,NASADNI IMBUS 1/2 8-120,1,1,1,VAR-NASADNI-KLJUC-GEDORA-TORX-IMBUS-ZVIJEZDA-1-2,1,visible,
 variation,SAR-1790,"Nasadni ključ (gedora) Torx / Imbus / Zvijezda 1/2"" - NASADNI IMBUS 1/2 8-55",,Dimenzija,NASADNI IMBUS 1/2 8-55,1,1,1,VAR-NASADNI-KLJUC-GEDORA-TORX-IMBUS-ZVIJEZDA-1-2,1,visible,
@@ -2561,6 +2559,14 @@ variation,SAR-0818,Adapter i produžetak SDS-Plus / SDS-Max - Adapter SDS MAX,,D
 variation,SAR-1317,Adapter i produžetak SDS-Plus / SDS-Max - Adapter SDS plus,,Dimenzija,Adapter SDS plus,1,1,1,VAR-ADAPTER-I-PRODUZETAK-SDS-PLUS-SDS-MAX,1,visible,
 variation,SAR-1698,Adapter i produžetak SDS-Plus / SDS-Max - PR SDSMAX-SDSPLUS PROF,,Dimenzija,PR SDSMAX-SDSPLUS PROF,1,1,1,VAR-ADAPTER-I-PRODUZETAK-SDS-PLUS-SDS-MAX,1,visible,
 variation,SAR-1697,Adapter i produžetak SDS-Plus / SDS-Max - PRELAZ SDSMAX-SDSPLUS,,Dimenzija,PRELAZ SDSMAX-SDSPLUS,1,1,1,VAR-ADAPTER-I-PRODUZETAK-SDS-PLUS-SDS-MAX,1,visible,
+variable,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,Bit za zavrtanje (PH2 / TX),"Alat i oprema > Bitovi, ureznice i pribor",Dimenzija,"Bit 10mm T30 30mm, BIT ZAVRTANJE 100mm, BIT ZAVRTANJE 150mm, PH2 bit rigips, ZHIWEI PH2x25, Zhiwei PH2x50, Zhiwei PH2x70",1,1,1,,1,visible,Ojačani bitovi za aku-odvijače sa preciznom geometrijom vrha za dug radni vijek.
+variation,SAR-2587,Bit za zavrtanje (PH2 / TX) - Bit 10mm T30 30mm,,Dimenzija,Bit 10mm T30 30mm,1,1,1,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,1,visible,
+variation,SAR-2028,Bit za zavrtanje (PH2 / TX) - BIT ZAVRTANJE 100mm,,Dimenzija,BIT ZAVRTANJE 100mm,1,1,1,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,1,visible,
+variation,SAR-2029,Bit za zavrtanje (PH2 / TX) - BIT ZAVRTANJE 150mm,,Dimenzija,BIT ZAVRTANJE 150mm,1,1,1,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,1,visible,
+variation,SAR-2357,Bit za zavrtanje (PH2 / TX) - PH2 bit rigips,,Dimenzija,PH2 bit rigips,1,1,1,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,1,visible,
+variation,SAR-2445,Bit za zavrtanje (PH2 / TX) - ZHIWEI PH2x25,,Dimenzija,ZHIWEI PH2x25,1,1,1,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,1,visible,
+variation,SAR-2528,Bit za zavrtanje (PH2 / TX) - Zhiwei PH2x50,,Dimenzija,Zhiwei PH2x50,1,1,1,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,1,visible,
+variation,SAR-2529,Bit za zavrtanje (PH2 / TX) - Zhiwei PH2x70,,Dimenzija,Zhiwei PH2x70,1,1,1,VAR-BIT-ZA-ZAVRTANJE-PH2-TX,1,visible,
 variable,VAR-BRUSNI-KAMEN-ZA-TOCILO-I-OSTRENJE,Brusni kamen za tocilo i oštrenje,Alat i oprema > Rezne i brusne ploče,Dimenzija,"Brusni kamen set 6mm, Disk za ostrenje vidije f125, BRUSNI KAMEN 150 G36, BRUSNI KAMEN 150 G60, BRUSNI KAMEN 200 G36, BRUSNI KAMEN 200 G60, KAMEN ZA OSTRENJE",1,1,1,,1,visible,"Ojačana brusna ploča za grubu obradu varova, ivica i čeličnih površina ugaonom brusilicom."
 variation,SAR-2377,Brusni kamen za tocilo i oštrenje - Brusni kamen set 6mm,,Dimenzija,Brusni kamen set 6mm,1,1,1,VAR-BRUSNI-KAMEN-ZA-TOCILO-I-OSTRENJE,1,visible,
 variation,SAR-2378,Brusni kamen za tocilo i oštrenje - Disk za ostrenje vidije f125,,Dimenzija,Disk za ostrenje vidije f125,1,1,1,VAR-BRUSNI-KAMEN-ZA-TOCILO-I-OSTRENJE,1,visible,
@@ -2624,12 +2630,6 @@ variation,SAR-2502,List za ubodnu testeru - List ubodna drvo 75mm,,Dimenzija,Lis
 variation,SAR-1989,List za ubodnu testeru - testera ZA metal UBOD 5/280,,Dimenzija,testera ZA metal UBOD 5/280,1,1,1,VAR-LIST-ZA-UBODNU-TESTERU,1,visible,
 variation,SAR-1734,List za ubodnu testeru - Test.LM040500 FI300,,Dimenzija,Test.LM040500 FI300,1,1,1,VAR-LIST-ZA-UBODNU-TESTERU,1,visible,
 variation,SAR-0862,List za ubodnu testeru - Testera za ubodnu pilu,,Dimenzija,Testera za ubodnu pilu,1,1,1,VAR-LIST-ZA-UBODNU-TESTERU,1,visible,
-variable,VAR-MAGNETNI-DRZAC-BITOVA-ZA-BUSILICU,Magnetni držač bitova za bušilicu,"Alat i oprema > Bitovi, ureznice i pribor",Dimenzija,"MAGNETNI NASTAVAK 8mm, MAGNETNI NASTAVAK 13mm, MAG.NASTAVAK 150mm, Držač nastavka za zavrtanje, Nastavak za zavrtanje vijaka",1,1,1,,1,visible,"Čelični prihvat i nastavak za siguran prenos momenta između bušilice, bitova i kruna."
-variation,SAR-1680,Magnetni držač bitova za bušilicu - MAGNETNI NASTAVAK 8mm,,Dimenzija,MAGNETNI NASTAVAK 8mm,1,1,1,VAR-MAGNETNI-DRZAC-BITOVA-ZA-BUSILICU,1,visible,
-variation,SAR-1679,Magnetni držač bitova za bušilicu - MAGNETNI NASTAVAK 13mm,,Dimenzija,MAGNETNI NASTAVAK 13mm,1,1,1,VAR-MAGNETNI-DRZAC-BITOVA-ZA-BUSILICU,1,visible,
-variation,SAR-2030,Magnetni držač bitova za bušilicu - MAG.NASTAVAK 150mm,,Dimenzija,MAG.NASTAVAK 150mm,1,1,1,VAR-MAGNETNI-DRZAC-BITOVA-ZA-BUSILICU,1,visible,
-variation,SAR-0982,Magnetni držač bitova za bušilicu - Držač nastavka za zavrtanje,,Dimenzija,Držač nastavka za zavrtanje,1,1,1,VAR-MAGNETNI-DRZAC-BITOVA-ZA-BUSILICU,1,visible,
-variation,SAR-0855,Magnetni držač bitova za bušilicu - Nastavak za zavrtanje vijaka,,Dimenzija,Nastavak za zavrtanje vijaka,1,1,1,VAR-MAGNETNI-DRZAC-BITOVA-ZA-BUSILICU,1,visible,
 variable,VAR-ODVIJAC-RAVNI-SARAFCIGER,Odvijač ravni (šarafciger),"Alat i oprema > Kliješta, odvijači i čekići",Dimenzija,"Odvijac ravni 3mm, odvijač 6/3, Odvijac ravni 4mm, Odvijac ravni 5mm, Odvijac ravni 8mm",1,1,1,,1,visible,Ergonomski odvijač sa kaljenim vrhom za precizan zahvat bez proklizavanja u glavi vijka.
 variation,SAR-1553,Odvijač ravni (šarafciger) - Odvijac ravni 3mm,,Dimenzija,Odvijac ravni 3mm,1,1,1,VAR-ODVIJAC-RAVNI-SARAFCIGER,1,visible,
 variation,SAR-1678,Odvijač ravni (šarafciger) - odvijač 6/3,,Dimenzija,odvijač 6/3,1,1,1,VAR-ODVIJAC-RAVNI-SARAFCIGER,1,visible,
@@ -2666,12 +2666,6 @@ variation,SAR-2118,Čekić bravarski - CEKIC BRAVARSKI 300G,,Dimenzija,CEKIC BRA
 variation,SAR-2117,Čekić bravarski - CEKIC BRAVARSKI 400G,,Dimenzija,CEKIC BRAVARSKI 400G,1,1,1,VAR-CEKIC-BRAVARSKI,1,visible,
 variation,SAR-2116,Čekić bravarski - CEKIC BRAVARSKI 1000G,,Dimenzija,CEKIC BRAVARSKI 1000G,1,1,1,VAR-CEKIC-BRAVARSKI,1,visible,
 variation,SAR-2115,Čekić bravarski - CEKIC BRAVARSKI 2000G,,Dimenzija,CEKIC BRAVARSKI 2000G,1,1,1,VAR-CEKIC-BRAVARSKI,1,visible,
-variable,VAR-SPIC-ZA-BETON-SDS-PLUS-SDS-MAX,Špic za beton SDS-Plus / SDS-Max,"Alat i oprema > Kliješta, odvijači i čekići",Dimenzija,"KLIJESTA SPICASTA 160mm, KLIJESTA SPICASTA 200mm, SPIC SDS PLUS, ŠPIC za beton SDS MAX, ŠPIC za beton SDS plus",1,1,1,,1,visible,"Kaljeno čelično dlijeto i izbijač za štemovanje betona, sječenje i izbijanje zatika."
-variation,SAR-1875,Špic za beton SDS-Plus / SDS-Max - KLIJESTA SPICASTA 160mm,,Dimenzija,KLIJESTA SPICASTA 160mm,1,1,1,VAR-SPIC-ZA-BETON-SDS-PLUS-SDS-MAX,1,visible,
-variation,SAR-1884,Špic za beton SDS-Plus / SDS-Max - KLIJESTA SPICASTA 200mm,,Dimenzija,KLIJESTA SPICASTA 200mm,1,1,1,VAR-SPIC-ZA-BETON-SDS-PLUS-SDS-MAX,1,visible,
-variation,SAR-2128,Špic za beton SDS-Plus / SDS-Max - SPIC SDS PLUS,,Dimenzija,SPIC SDS PLUS,1,1,1,VAR-SPIC-ZA-BETON-SDS-PLUS-SDS-MAX,1,visible,
-variation,SAR-0815,Špic za beton SDS-Plus / SDS-Max - ŠPIC za beton SDS MAX,,Dimenzija,ŠPIC za beton SDS MAX,1,1,1,VAR-SPIC-ZA-BETON-SDS-PLUS-SDS-MAX,1,visible,
-variation,SAR-0814,Špic za beton SDS-Plus / SDS-Max - ŠPIC za beton SDS plus,,Dimenzija,ŠPIC za beton SDS plus,1,1,1,VAR-SPIC-ZA-BETON-SDS-PLUS-SDS-MAX,1,visible,
 variable,VAR-BRUSNA-PLOCA-ZA-METAL,Brusna ploča za metal,Alat i oprema > Rezne i brusne ploče,Dimenzija,"Brusna ploča za met\,fi115, BRUSNI DISK METAL FI125, Brusna ploča za met\,fi178, Brusna ploča za met\,fi 230",1,1,1,,1,visible,"Ojačana brusna ploča za grubu obradu varova, ivica i čeličnih površina ugaonom brusilicom."
 variation,SAR-0918,"Brusna ploča za metal - Brusna ploča za met,fi115",,Dimenzija,"Brusna ploča za met,fi115",1,1,1,VAR-BRUSNA-PLOCA-ZA-METAL,1,visible,
 variation,SAR-1681,Brusna ploča za metal - BRUSNI DISK METAL FI125,,Dimenzija,BRUSNI DISK METAL FI125,1,1,1,VAR-BRUSNA-PLOCA-ZA-METAL,1,visible,
@@ -2722,11 +2716,6 @@ variation,SAR-1622,Papagaj kliješta za cijevi i vodu - KLIJESTA za vodu PREM.25
 variation,SAR-1624,Papagaj kliješta za cijevi i vodu - KLIJESTA za vodu PREM.300,,Dimenzija,KLIJESTA za vodu PREM.300,1,1,1,VAR-PAPAGAJ-KLIJESTA-ZA-CIJEVI-I-VODU,1,visible,
 variation,SAR-1625,Papagaj kliješta za cijevi i vodu - Klijesta za vodu QUICK 250,,Dimenzija,Klijesta za vodu QUICK 250,1,1,1,VAR-PAPAGAJ-KLIJESTA-ZA-CIJEVI-I-VODU,1,visible,
 variation,SAR-1626,Papagaj kliješta za cijevi i vodu - Klijesta za vodu QUICK 300,,Dimenzija,Klijesta za vodu QUICK 300,1,1,1,VAR-PAPAGAJ-KLIJESTA-ZA-CIJEVI-I-VODU,1,visible,
-variable,VAR-ROTACIONO-GLODALO-BIAX-ZA-METAL,Rotaciono glodalo (biax) za metal,Alat i oprema > Rezne i brusne ploče,Dimenzija,"Biax metal 12x25, Brusilica 710W B+D, Brusilica 900W B+D, Bijaks za metal",1,1,1,,1,visible,"Tanka i precizna rezna ploča za brzo sječenje čeličnih profila, cijevi i prohroma."
-variation,SAR-2389,Rotaciono glodalo (biax) za metal - Biax metal 12x25,,Dimenzija,Biax metal 12x25,1,1,1,VAR-ROTACIONO-GLODALO-BIAX-ZA-METAL,1,visible,
-variation,SAR-2423,Rotaciono glodalo (biax) za metal - Brusilica 710W B+D,,Dimenzija,Brusilica 710W B+D,1,1,1,VAR-ROTACIONO-GLODALO-BIAX-ZA-METAL,1,visible,
-variation,SAR-2424,Rotaciono glodalo (biax) za metal - Brusilica 900W B+D,,Dimenzija,Brusilica 900W B+D,1,1,1,VAR-ROTACIONO-GLODALO-BIAX-ZA-METAL,1,visible,
-variation,SAR-1037,Rotaciono glodalo (biax) za metal - Bijaks za metal,,Dimenzija,Bijaks za metal,1,1,1,VAR-ROTACIONO-GLODALO-BIAX-ZA-METAL,1,visible,
 variable,VAR-SAMOSTEZUCA-GLAVA-FUTER-ZA-BUSILICU,Samostežuća glava (futer) za bušilicu,"Alat i oprema > Burgije, boreri i krune",Dimenzija,"Futer samostezujući 2-13, Futer samo 1\,5-13 metal 1/2, Futer samostezujućiB 16, Futer samostezujućiB 18",1,1,1,,1,visible,Stezna glava i pribor za stabilno prihvatanje burgija na ručnim i stubnim bušilicama.
 variation,SAR-1001,Samostežuća glava (futer) za bušilicu - Futer samostezujući 2-13,,Dimenzija,Futer samostezujući 2-13,1,1,1,VAR-SAMOSTEZUCA-GLAVA-FUTER-ZA-BUSILICU,1,visible,
 variation,SAR-1002,"Samostežuća glava (futer) za bušilicu - Futer samo 1,5-13 metal 1/2",,Dimenzija,"Futer samo 1,5-13 metal 1/2",1,1,1,VAR-SAMOSTEZUCA-GLAVA-FUTER-ZA-BUSILICU,1,visible,
@@ -2849,12 +2838,19 @@ variable,VAR-CEKIC-STOLARSKI-TESARSKI-ZIDARSKI,Čekić stolarski / tesarski / zi
 variation,SAR-2416,Čekić stolarski / tesarski / zidarski - Tesarski cekic 600g,,Dimenzija,Tesarski cekic 600g,1,1,1,VAR-CEKIC-STOLARSKI-TESARSKI-ZIDARSKI,1,visible,
 variation,SAR-1675,Čekić stolarski / tesarski / zidarski - CEKIC STOLARSKI,,Dimenzija,CEKIC STOLARSKI,1,1,1,VAR-CEKIC-STOLARSKI-TESARSKI-ZIDARSKI,1,visible,
 variation,SAR-2158,Čekić stolarski / tesarski / zidarski - CEKIC ZIDARSKI MEISTER,,Dimenzija,CEKIC ZIDARSKI MEISTER,1,1,1,VAR-CEKIC-STOLARSKI-TESARSKI-ZIDARSKI,1,visible,
+variable,VAR-SPIC-ZA-BETON-SDS-PLUS-SDS-MAX,Špic za beton SDS-Plus / SDS-Max,"Alat i oprema > Kliješta, odvijači i čekići",Dimenzija,"SPIC SDS PLUS, ŠPIC za beton SDS MAX, ŠPIC za beton SDS plus",1,1,1,,1,visible,"Kaljeno čelično dlijeto i izbijač za štemovanje betona, sječenje i izbijanje zatika."
+variation,SAR-2128,Špic za beton SDS-Plus / SDS-Max - SPIC SDS PLUS,,Dimenzija,SPIC SDS PLUS,1,1,1,VAR-SPIC-ZA-BETON-SDS-PLUS-SDS-MAX,1,visible,
+variation,SAR-0815,Špic za beton SDS-Plus / SDS-Max - ŠPIC za beton SDS MAX,,Dimenzija,ŠPIC za beton SDS MAX,1,1,1,VAR-SPIC-ZA-BETON-SDS-PLUS-SDS-MAX,1,visible,
+variation,SAR-0814,Špic za beton SDS-Plus / SDS-Max - ŠPIC za beton SDS plus,,Dimenzija,ŠPIC za beton SDS plus,1,1,1,VAR-SPIC-ZA-BETON-SDS-PLUS-SDS-MAX,1,visible,
 variable,VAR-GRIP-STEZNA-KLIJESTA,Grip (stezna) kliješta,"Alat i oprema > Kliješta, odvijači i čekići",Dimenzija,"KLIJESTA QVATRO GRIP, KLIJESTA ZA STEZANJE",1,1,1,,1,visible,Izdržljiv ručni alat od kaljenog čelika za svakodnevne bravarske i servisne zahvate.
 variation,SAR-1623,Grip (stezna) kliješta - KLIJESTA QVATRO GRIP,,Dimenzija,KLIJESTA QVATRO GRIP,1,1,1,VAR-GRIP-STEZNA-KLIJESTA,1,visible,
 variation,SAR-1827,Grip (stezna) kliješta - KLIJESTA ZA STEZANJE,,Dimenzija,KLIJESTA ZA STEZANJE,1,1,1,VAR-GRIP-STEZNA-KLIJESTA,1,visible,
 variable,VAR-NASTAVAK-1-2,Nastavak 1/2,"Alat i oprema > Bitovi, ureznice i pribor",Dimenzija,"Nastavak 1/2 125mm, Nastavak 1/2 250mm",1,1,1,,1,visible,"Čelični prihvat i nastavak za siguran prenos momenta između bušilice, bitova i kruna."
 variation,SAR-2449,Nastavak 1/2 - Nastavak 1/2 125mm,,Dimenzija,Nastavak 1/2 125mm,1,1,1,VAR-NASTAVAK-1-2,1,visible,
 variation,SAR-2450,Nastavak 1/2 - Nastavak 1/2 250mm,,Dimenzija,Nastavak 1/2 250mm,1,1,1,VAR-NASTAVAK-1-2,1,visible,
+variable,VAR-ROTACIONO-GLODALO-BIAX-ZA-METAL,Rotaciono glodalo (biax) za metal,Alat i oprema > Rezne i brusne ploče,Dimenzija,"Biax metal 12x25, Bijaks za metal",1,1,1,,1,visible,"Tanka i precizna rezna ploča za brzo sječenje čeličnih profila, cijevi i prohroma."
+variation,SAR-2389,Rotaciono glodalo (biax) za metal - Biax metal 12x25,,Dimenzija,Biax metal 12x25,1,1,1,VAR-ROTACIONO-GLODALO-BIAX-ZA-METAL,1,visible,
+variation,SAR-1037,Rotaciono glodalo (biax) za metal - Bijaks za metal,,Dimenzija,Bijaks za metal,1,1,1,VAR-ROTACIONO-GLODALO-BIAX-ZA-METAL,1,visible,
 variable,VAR-RUCNA-MAZALICA-ZA-PODMAZIVANJE,Ručna mazalica za podmazivanje,"Alat i oprema > Kliješta, odvijači i čekići",Dimenzija,"Mazalica Berner, Mazalica komplet",1,1,1,,1,visible,Izdržljiv ručni alat od kaljenog čelika za svakodnevne bravarske i servisne zahvate.
 variation,SAR-2577,Ručna mazalica za podmazivanje - Mazalica Berner,,Dimenzija,Mazalica Berner,1,1,1,VAR-RUCNA-MAZALICA-ZA-PODMAZIVANJE,1,visible,
 variation,SAR-1198,Ručna mazalica za podmazivanje - Mazalica komplet,,Dimenzija,Mazalica komplet,1,1,1,VAR-RUCNA-MAZALICA-ZA-PODMAZIVANJE,1,visible,
@@ -2867,6 +2863,9 @@ variation,SAR-1966,Set ručnih nareznica za navoj - SET RUCNIH NAREZNICA,,Dimenz
 variable,VAR-UDARNI-VILASTI-KLJUC,Udarni vilasti ključ,Alat i oprema > Ključevi i gedore,Dimenzija,"UDARNI KLJUC VILASTI 30, UDARNI KLJUC VILASTI 36",1,1,1,,1,visible,Kovani radionički ključ od legiranog čelika za pouzdano pritezanje matica i vijaka.
 variation,SAR-2084,Udarni vilasti ključ - UDARNI KLJUC VILASTI 30,,Dimenzija,UDARNI KLJUC VILASTI 30,1,1,1,VAR-UDARNI-VILASTI-KLJUC,1,visible,
 variation,SAR-2085,Udarni vilasti ključ - UDARNI KLJUC VILASTI 36,,Dimenzija,UDARNI KLJUC VILASTI 36,1,1,1,VAR-UDARNI-VILASTI-KLJUC,1,visible,
+variable,VAR-UGAONA-BRUSILICA-BLACK-DECKER-710W-900W,Ugaona brusilica Black+Decker (710W / 900W),Alat i oprema > Rezne i brusne ploče,Dimenzija,"Brusilica 710W B+D, Brusilica 900W B+D",1,1,1,,1,visible,"Tanka i precizna rezna ploča za brzo sječenje čeličnih profila, cijevi i prohroma."
+variation,SAR-2423,Ugaona brusilica Black+Decker (710W / 900W) - Brusilica 710W B+D,,Dimenzija,Brusilica 710W B+D,1,1,1,VAR-UGAONA-BRUSILICA-BLACK-DECKER-710W-900W,1,visible,
+variation,SAR-2424,Ugaona brusilica Black+Decker (710W / 900W) - Brusilica 900W B+D,,Dimenzija,Brusilica 900W B+D,1,1,1,VAR-UGAONA-BRUSILICA-BLACK-DECKER-710W-900W,1,visible,
 variable,VAR-VDE-IZOLOVANA-ELEKTRICARSKA-KLIJESTA,VDE izolovana električarska kliješta,"Alat i oprema > Kliješta, odvijači i čekići",Dimenzija,"KLIJESTA VDE 160mm, Klijesta VDE 205mm",1,1,1,,1,visible,Izdržljiv ručni alat od kaljenog čelika za svakodnevne bravarske i servisne zahvate.
 variation,SAR-1619,VDE izolovana električarska kliješta - KLIJESTA VDE 160mm,,Dimenzija,KLIJESTA VDE 160mm,1,1,1,VAR-VDE-IZOLOVANA-ELEKTRICARSKA-KLIJESTA,1,visible,
 variation,SAR-2487,VDE izolovana električarska kliješta - Klijesta VDE 205mm,,Dimenzija,Klijesta VDE 205mm,1,1,1,VAR-VDE-IZOLOVANA-ELEKTRICARSKA-KLIJESTA,1,visible,
@@ -2876,6 +2875,9 @@ variation,SAR-2358,Zumbe za probijanje rupa (set 6–15 el.) - Zumbe vece 15el,,
 variable,VAR-CEPARA-ZA-DRVO,Čepara za drvo,"Alat i oprema > Burgije, boreri i krune",Dimenzija,"Čepara za drvo mala, Čepara za drvo velika",1,1,1,,1,visible,"Oštro svrdlo za čisto bušenje masivnog drveta, iverice i greda bez krzanja ivica."
 variation,SAR-1010,Čepara za drvo - Čepara za drvo mala,,Dimenzija,Čepara za drvo mala,1,1,1,VAR-CEPARA-ZA-DRVO,1,visible,
 variation,SAR-1011,Čepara za drvo - Čepara za drvo velika,,Dimenzija,Čepara za drvo velika,1,1,1,VAR-CEPARA-ZA-DRVO,1,visible,
+variable,VAR-SPICASTA-KLIJESTA,Špicasta kliješta,"Alat i oprema > Kliješta, odvijači i čekići",Dimenzija,"KLIJESTA SPICASTA 160mm, KLIJESTA SPICASTA 200mm",1,1,1,,1,visible,"Kaljeno čelično dlijeto i izbijač za štemovanje betona, sječenje i izbijanje zatika."
+variation,SAR-1875,Špicasta kliješta - KLIJESTA SPICASTA 160mm,,Dimenzija,KLIJESTA SPICASTA 160mm,1,1,1,VAR-SPICASTA-KLIJESTA,1,visible,
+variation,SAR-1884,Špicasta kliješta - KLIJESTA SPICASTA 200mm,,Dimenzija,KLIJESTA SPICASTA 200mm,1,1,1,VAR-SPICASTA-KLIJESTA,1,visible,
 simple,SAR-2225,Adapter za nitovanje,"Alat i oprema > Bitovi, ureznice i pribor",,,,,,,1,visible,"Čelični prihvat i nastavak za siguran prenos momenta između bušilice, bitova i kruna."
 simple,SAR-1779,Alat za skidanje tapacirunga (set) KOMPL.ZA TAPACIRUNGE,"Alat i oprema > Kliješta, odvijači i čekići",,,,,,,1,visible,Izdržljiv ručni alat od kaljenog čelika za svakodnevne bravarske i servisne zahvate.
 simple,SAR-2199,Bravarski škrip (mengele) SKRIP MENGELE F150,"Alat i oprema > Kliješta, odvijači i čekići",,,,,,,1,visible,"Čvrsta stega za stabilno fiksiranje radnih komada pri bušenju, lijepljenju i zavarivanju."

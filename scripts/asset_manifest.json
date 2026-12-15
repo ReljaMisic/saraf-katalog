@@ -3310,5 +3310,23 @@
     "width": 440,
     "height": 330,
     "pure_white_corners": true
+  },
+  "prod-spicasta-klijesta": {
+    "path": "assets/prod-spicasta-klijesta.webp",
+    "label": "Špicasta kliješta",
+    "source_url": "https://www.wobyhaus.co.rs/files/thumbs/files/images/slike_proizvoda/thumbs_1200/0534422_1200_900px.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-ugaona-brusilica-black-decker-710w-900w": {
+    "path": "assets/prod-ugaona-brusilica-black-decker-710w-900w.webp",
+    "label": "Ugaona brusilica Black+Decker (710W / 900W)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/brusilica-ugaona-900w-kg901-black-decker-153585-905789.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
   }
 }

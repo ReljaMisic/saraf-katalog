@@ -2,11 +2,11 @@
 
 - **Izvorni Excel redovi (očišćeni od zaglavlja i zbirova):** 2581
 - **Spojeni globalni duplikati (popis):** 51
-- **Ukupno grupisanih proizvoda (roditelji + pojedinačni):** 426
+- **Ukupno grupisanih proizvoda (roditelji + pojedinačni):** 428
 - **Vijčana roba — konsolidovane porodice:** 109
 - **Ukupno jedinstvenih šifri / varijacija (SKU):** 3239 (`2530` popis `SAR-` + `709` dopunjeni komercijalni standard `SAR-STD-`)
-- **Jedinstvenih studijskih slika u upotrebi:** 350 / 403 odobrenih
-- **Proizvoda sa preciznim preporukama (cross-sell):** 405 / 426
+- **Jedinstvenih studijskih slika u upotrebi:** 352 / 405 odobrenih
+- **Proizvoda sa preciznim preporukama (cross-sell):** 407 / 428
 
 ## Raspodela po kategorijama
 
@@ -14,7 +14,7 @@
 | :--- | ---: | ---: |
 | Vijčana roba | 109 | 1767 |
 | Ankeri, tiple i nitne | 21 | 204 |
-| Alat i oprema | 124 | 746 |
+| Alat i oprema | 126 | 746 |
 | Okov i galanterija | 62 | 168 |
 | Potrošni materijal i oprema | 96 | 279 |
 | Sajle, lanci i teretni pribor | 14 | 75 |

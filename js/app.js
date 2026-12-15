@@ -2,6 +2,7 @@
   "use strict";
 
   const STORAGE_KEY = "saraf_inquiry_v1";
+  const ASSET_VERSION = "20261215v2";
   const PER_PAGE = 24;
   const MAX_SEARCH_LEN = 120;
   const MAX_HASH_LEN = 256;
@@ -9,7 +10,7 @@
   const MAX_ITEM_QTY = 99999;
   const SEARCH_DEBOUNCE_MS = 130;
   const BLANK_IMG_URI = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
-  const SAFE_IMG_PATH_RE = /^assets\/[a-zA-Z0-9._-]+\.(?:webp|png|jpe?g)$/i;
+  const SAFE_IMG_PATH_RE = /^assets\/[a-zA-Z0-9._-]+\.(?:webp|png|jpe?g)(?:\?v=[a-zA-Z0-9._-]+)?$/i;
   const ALLOWED_FACETS = new Set(["diams", "lenRanges", "standards", "strengths", "materials"]);
   const SR_COLLATOR = new Intl.Collator("sr", { sensitivity: "base", numeric: true });
   const VERIFIED_DIN_SET = new Set([
@@ -708,9 +709,9 @@
   function getImgSrc(imgKey) {
     const raw = (catalog && catalog.imageMap && catalog.imageMap[imgKey]) || "";
     if (typeof raw === "string" && SAFE_IMG_PATH_RE.test(raw)) {
-      return raw;
+      return raw.includes("?") ? raw : `${raw}?v=${ASSET_VERSION}`;
     }
-    return "assets/prod-masinski-vijak.webp";
+    return `assets/prod-masinski-vijak.webp?v=${ASSET_VERSION}`;
   }
 
   function isInoxProduct(p) {
@@ -893,7 +894,7 @@
     updateInquiryBadge();
 
     try {
-      const res = await fetch("data/catalog.json");
+      const res = await fetch(`data/catalog.json?v=${ASSET_VERSION}`, { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const parsed = await res.json();
       if (!parsed || !Array.isArray(parsed.categories) || !Array.isArray(parsed.products)) {
@@ -2267,21 +2268,25 @@
 
     // Diameter-aware precision cross-sells
     const crossList = (p.crossSells || []).map((id) => productMap.get(id)).filter(Boolean);
+    const crossWithMatch = crossList.map((cp) => ({
+      cp,
+      match: getCrossSellMatch(p, v, driveSpec, cp),
+    }));
+    const hasAnyMatch = crossWithMatch.some((x) => Boolean(x.match));
     const crossHtml =
-      crossList.length > 0
+      crossWithMatch.length > 0
         ? `<div class="cross-sells-section">
             <div class="cross-sells-head">
               <h3 class="cross-sells-title">Preporučena prateća oprema</h3>
               ${
-                v && v.d != null
+                hasAnyMatch && v && v.d != null
                   ? `<span class="cross-sells-sub">Usklađeno sa dimenzijom <strong>${esc(v.label)}</strong></span>`
                   : ""
               }
             </div>
             <div class="cross-sells-grid">
-              ${crossList
-                .map((cp) => {
-                  const match = getCrossSellMatch(p, v, driveSpec, cp);
+              ${crossWithMatch
+                .map(({ cp, match }) => {
                   const preselectAttr = match ? `data-preselect-d="${esc(match.preselectD)}"` : "";
                   const badgeHtml = match
                     ? `<span class="cross-match-badge">${esc(match.badge)}</span>`
@@ -2300,15 +2305,25 @@
           </div>`
         : "";
 
+    const isMultiVar = p.variations.length > 1;
+    const varPickerLabelText = isMultiVar ? "Odaberite dimenziju / varijantu" : "Dostupna varijanta";
+    const varCountChip = isMultiVar
+      ? `<span class="var-count-chip">${p.variations.length} opcija</span>`
+      : "";
+
     body.innerHTML = `
       <div class="modal-grid">
-        <div>
+        <div class="modal-media-col">
           <div class="modal-media-box">${mediaMainHtml}</div>
           ${photoDisclaimerHtml}
           ${mediaTabsHtml}
         </div>
-        <div>
-          <div class="modal-kicker">${esc(cat ? cat.name : "")} · ${esc(p.subcat)}</div>
+        <div class="modal-info-col">
+          <div class="modal-kicker">
+            <span class="modal-kicker-cat">${esc(cat ? cat.name : "")}</span>
+            <span class="modal-kicker-sep" aria-hidden="true">›</span>
+            <span>${esc(p.subcat)}</span>
+          </div>
           <h2 class="modal-title" id="modal-product-title">${esc(p.name)}</h2>
           <div class="product-badges">
             ${p.standard ? `<span class="spec-badge is-std">${esc(p.standard)}</span>` : ""}
@@ -2317,9 +2332,12 @@
           </div>
           <p class="modal-desc">${esc(p.shortDesc)}</p>
 
-          <div class="var-picker-block">
+          <div class="var-picker-block ${isMultiVar ? "" : "is-single"}">
             <div class="var-picker-head">
-              <span class="var-picker-label">Odaberite dimenziju / varijantu (${p.variations.length} dostupno):</span>
+              <div class="var-picker-title-row">
+                <span class="var-picker-label">${varPickerLabelText}</span>
+                ${varCountChip}
+              </div>
               ${drivePillHtml}
             </div>
             ${diamHtml}
@@ -2327,17 +2345,26 @@
           </div>
 
           <div class="selected-spec-row">
-            <div><span>Šifra artikla (SKU)</span><strong>${esc(v.sku)}</strong></div>
-            <div><span>Odabrana dimenzija</span><strong>${esc(v.label)}</strong></div>
-            <div><span>Jedinica mjere</span><strong>${esc(v.unit || "kom")}</strong></div>
-            <div><span>${driveSpec ? esc(driveSpec.label) : "Standard / Grupa"}</span><strong>${esc(driveSpec ? driveSpec.value : (p.standard || p.subcat))}</strong></div>
+            <div><span>Šifra (SKU)</span><strong class="spec-sku">${esc(v.sku)}</strong></div>
+            <div><span>Varijanta</span><strong>${esc(v.label)}</strong></div>
+            <div><span>Jedinica</span><strong>${esc(v.unit || "kom")}</strong></div>
+            <div><span>${driveSpec ? esc(driveSpec.label) : (p.standard ? "Standard" : "Grupa")}</span><strong>${esc(driveSpec ? driveSpec.value : (p.standard || p.subcat))}</strong></div>
           </div>
 
           <div class="modal-actions-row">
-            <input type="number" class="qty-input" id="modal-qty" value="1" min="1" max="${MAX_ITEM_QTY}" aria-label="Količina za upit" />
-            <button type="button" class="btn btn-primary btn-lg modal-add-btn" id="modal-add-inquiry">
-              + Dodaj u listu za upit
+            <div class="qty-stepper" aria-label="Odabir količine">
+              <button type="button" class="qty-step-btn" data-modal-qty-dec="1" aria-label="Smanji količinu">−</button>
+              <input type="number" class="qty-input" id="modal-qty" value="1" min="1" max="${MAX_ITEM_QTY}" aria-label="Količina za upit" />
+              <button type="button" class="qty-step-btn" data-modal-qty-inc="1" aria-label="Povećaj količinu">+</button>
+            </div>
+            <button type="button" class="btn btn-warm btn-lg modal-add-btn" id="modal-add-inquiry">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+              <span>Dodaj u listu za upit</span>
             </button>
+          </div>
+          <div class="modal-shop-note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Pregled i lično preuzimanje u radnji <strong>TR. Šaraf</strong> (ATC Hala „A“ br. 58, Bijeljina) — za posebne mjere pitajte na pultu.</span>
           </div>
         </div>
       </div>
@@ -2711,6 +2738,22 @@
       if (varPill) {
         modalState.varIndex = Number(varPill.dataset.varIdx);
         renderModalContent();
+        return;
+      }
+      if (target.closest("[data-modal-qty-dec]")) {
+        const inp = $("#modal-qty");
+        if (inp) {
+          const cur = parseInt(inp.value || "1", 10) || 1;
+          inp.value = String(Math.max(1, cur - 1));
+        }
+        return;
+      }
+      if (target.closest("[data-modal-qty-inc]")) {
+        const inp = $("#modal-qty");
+        if (inp) {
+          const cur = parseInt(inp.value || "1", 10) || 1;
+          inp.value = String(Math.min(MAX_ITEM_QTY, cur + 1));
+        }
         return;
       }
       if (target.closest("#modal-add-inquiry")) {
