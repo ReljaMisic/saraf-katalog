@@ -2,7 +2,8 @@
   "use strict";
 
   const STORAGE_KEY = "saraf_inquiry_v1";
-  const ASSET_VERSION = "20261215v3";
+  const CUSTOMER_STORAGE_KEY = "saraf_inquiry_customer_v1";
+  const ASSET_VERSION = "20261215v4";
   const PER_PAGE = 24;
   const MAX_SEARCH_LEN = 120;
   const MAX_HASH_LEN = 256;
@@ -14,10 +15,11 @@
   const ALLOWED_FACETS = new Set(["diams", "lenRanges", "standards", "strengths", "materials"]);
   const SR_COLLATOR = new Intl.Collator("sr", { sensitivity: "base", numeric: true });
   const SHOP_CONTACT = {
-    phoneDisplay: "",
-    phoneHref: "",
-    whatsappNumber: "",
-    email: "",
+    phoneDisplay: "+381 61 73 16 178",
+    phoneHref: "+381617316178",
+    whatsappNumber: "381617316178",
+    viberNumber: "+381617316178",
+    email: "relja.ftn@gmail.com",
   };
   const VERIFIED_DIN_SET = new Set([
     "DIN 933", "DIN 931", "DIN 912", "DIN 7991", "DIN 965",
@@ -898,6 +900,7 @@
   async function init() {
     bindGlobalEvents();
     updateInquiryBadge();
+    hydrateInquiryCustomer();
 
     try {
       const res = await fetch(`data/catalog.json?v=${ASSET_VERSION}`, { cache: "no-store" });
@@ -1384,7 +1387,7 @@
     }
     mount.hidden = false;
 
-    const modeBtnLabel = state.navigatorMode === "all" ? "Kompaktan prikaz" : "Prikaži sve porodice (7)";
+    const modeBtnLabel = state.navigatorMode === "all" ? "Kompaktan prikaz" : "Prikaži sve kategorije (7)";
     const toggleLabel = state.navigatorOpen ? "Sakrij navigator" : "Otvori DIN & INOX navigator";
 
     let bodyHtml = "";
@@ -1420,7 +1423,7 @@
 
         bodyHtml = `
           <div class="din-nav-body">
-            <div class="din-family-bar" role="tablist" aria-label="Porodice vijčane robe">
+            <div class="din-family-bar" role="tablist" aria-label="Kategorije vijčane robe">
               ${familyPillsHtml}
             </div>
             <div class="din-strip-card ${currentFam.isInox ? "is-inox-strip" : ""}">
@@ -2574,26 +2577,138 @@
     showToast(`Dodano u listu: ${name} (${label})`);
   }
 
-  function buildInquiryText() {
-    const lines = ["TR. ŠARAF BIJELJINA — SPISAK ARTIKALA ZA UPIT", "=".repeat(44)];
-    inquiryItems.forEach((it, i) => {
-      lines.push(`${i + 1}. [${it.sku}] ${it.name} | Dim: ${it.label} | Kol: ${it.qty} (${it.unit})`);
+  function loadInquiryCustomer() {
+    try {
+      const raw = localStorage.getItem(CUSTOMER_STORAGE_KEY);
+      if (!raw || raw.length > 4096) return null;
+      const obj = JSON.parse(raw);
+      if (!obj || typeof obj !== "object" || Array.isArray(obj)) return null;
+      return {
+        name: sanitizeText(obj.name, 100),
+        phone: sanitizeText(obj.phone, 40),
+        city: sanitizeText(obj.city, 80),
+        email: sanitizeText(obj.email, 120),
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  function saveInquiryCustomer(customer) {
+    try {
+      localStorage.setItem(CUSTOMER_STORAGE_KEY, JSON.stringify(customer));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  function hydrateInquiryCustomer() {
+    const saved = loadInquiryCustomer();
+    if (!saved) return;
+    if ($("#inq-name") && saved.name) $("#inq-name").value = saved.name;
+    if ($("#inq-phone") && saved.phone) $("#inq-phone").value = saved.phone;
+    if ($("#inq-city") && saved.city) $("#inq-city").value = saved.city;
+    if ($("#inq-email") && saved.email) $("#inq-email").value = saved.email;
+  }
+
+  function readAndValidateInquiryCustomer() {
+    const nameEl = $("#inq-name");
+    const phoneEl = $("#inq-phone");
+    const cityEl = $("#inq-city");
+    const emailEl = $("#inq-email");
+    const errEl = $("#inquiry-form-error");
+
+    const name = sanitizeText(nameEl ? nameEl.value : "", 100);
+    const phone = sanitizeText(phoneEl ? phoneEl.value : "", 40);
+    const city = sanitizeText(cityEl ? cityEl.value : "", 80);
+    const email = sanitizeText(emailEl ? emailEl.value : "", 120);
+
+    [nameEl, phoneEl, cityEl].forEach((el) => {
+      if (el) el.classList.remove("is-invalid");
     });
-    lines.push("", "Lokacija: ATC Hala A br. 58, Stefana Dečanskog, Bijeljina");
+    if (errEl) {
+      errEl.textContent = "";
+      errEl.hidden = true;
+    }
+
+    const missingLabels = [];
+    let firstInvalid = null;
+    if (!name) {
+      missingLabels.push("Ime i prezime");
+      if (nameEl) {
+        nameEl.classList.add("is-invalid");
+        firstInvalid = firstInvalid || nameEl;
+      }
+    }
+    if (!phone) {
+      missingLabels.push("Broj telefona");
+      if (phoneEl) {
+        phoneEl.classList.add("is-invalid");
+        firstInvalid = firstInvalid || phoneEl;
+      }
+    }
+    if (!city) {
+      missingLabels.push("Mesto");
+      if (cityEl) {
+        cityEl.classList.add("is-invalid");
+        firstInvalid = firstInvalid || cityEl;
+      }
+    }
+
+    if (missingLabels.length > 0) {
+      if (errEl) {
+        errEl.textContent = `Molimo popunite obavezna polja: ${missingLabels.join(", ")}.`;
+        errEl.hidden = false;
+        errEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+      if (firstInvalid) firstInvalid.focus();
+      return null;
+    }
+
+    const customer = { name, phone, city, email };
+    saveInquiryCustomer(customer);
+    return customer;
+  }
+
+  function buildInquiryText(customer) {
+    const lines = [
+      "UPIT ZA PONUDU — TR. ŠARAF BIJELJINA",
+      "------------------------------------",
+    ];
+    if (customer) {
+      lines.push(`Kupac: ${customer.name}`);
+      lines.push(`Telefon: ${customer.phone}`);
+      lines.push(`Mesto: ${customer.city}`);
+      if (customer.email) lines.push(`E-mail: ${customer.email}`);
+      lines.push("");
+    }
+    lines.push("SPISAK ARTIKALA:");
+    inquiryItems.forEach((it, i) => {
+      lines.push(`${i + 1}. ${it.name} — ${it.label} | Količina: ${it.qty} (${it.unit}) [${it.sku}]`);
+    });
     return lines.join("\n");
   }
 
   function renderInquiryDrawer() {
     const body = $("#inquiry-list-body");
     const foot = $("#inquiry-foot");
+    const form = $("#inquiry-customer-form");
+    const errEl = $("#inquiry-form-error");
     if (!body) return;
+
+    if (errEl) {
+      errEl.textContent = "";
+      errEl.hidden = true;
+    }
 
     if (inquiryItems.length === 0) {
       body.innerHTML = `<div class="empty-state"><p>Vaša lista za upit je trenutno prazna.</p><p class="muted-note">Odaberite artikle iz kataloga i kliknite „Dodaj u listu za upit“.</p></div>`;
+      if (form) form.hidden = true;
       if (foot) foot.hidden = true;
       return;
     }
 
+    if (form) form.hidden = false;
     if (foot) foot.hidden = false;
     body.innerHTML = inquiryItems
       .map(
@@ -3012,7 +3127,9 @@
       }
       if (target.closest("#inquiry-copy-btn")) {
         if (inquiryItems.length === 0) return;
-        const text = buildInquiryText();
+        const customer = readAndValidateInquiryCustomer();
+        if (!customer) return;
+        const text = buildInquiryText(customer);
         const fallbackCopy = () => {
           const ta = document.createElement("textarea");
           ta.value = text;
@@ -3035,7 +3152,9 @@
       }
       if (target.closest("#inquiry-wa-btn")) {
         if (inquiryItems.length === 0) return;
-        const text = buildInquiryText();
+        const customer = readAndValidateInquiryCustomer();
+        if (!customer) return;
+        const text = buildInquiryText(customer);
         const waNum = sanitizeText(SHOP_CONTACT.whatsappNumber, 24).replace(/[^\d]/g, "");
         const waUrl = waNum
           ? `https://wa.me/${waNum}?text=${encodeURIComponent(text)}`
@@ -3045,14 +3164,26 @@
       }
       if (target.closest("#inquiry-viber-btn")) {
         if (inquiryItems.length === 0) return;
-        const text = buildInquiryText();
-        window.location.href = `viber://forward?text=${encodeURIComponent(text)}`;
+        const customer = readAndValidateInquiryCustomer();
+        if (!customer) return;
+        const text = buildInquiryText(customer);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        const viberNum = sanitizeText(SHOP_CONTACT.viberNumber, 24);
+        const viberUrl = viberNum
+          ? `viber://chat?number=${encodeURIComponent(viberNum)}&draft=${encodeURIComponent(text)}`
+          : `viber://forward?text=${encodeURIComponent(text)}`;
+        showToast(`Viber poruka je spremna za ${SHOP_CONTACT.phoneDisplay || "radnju"} (spisak je i kopiran).`);
+        window.location.href = viberUrl;
         return;
       }
       if (target.closest("#inquiry-email-btn")) {
         if (inquiryItems.length === 0) return;
-        const text = buildInquiryText();
-        const subject = "Upit za ponudu — TR. Šaraf Bijeljina";
+        const customer = readAndValidateInquiryCustomer();
+        if (!customer) return;
+        const text = buildInquiryText(customer);
+        const subject = `Upit za ponudu (${customer.name}, ${customer.city}) — TR. Šaraf Bijeljina`;
         const emailTo = sanitizeText(SHOP_CONTACT.email, 120);
         const mailTarget = emailTo ? encodeURIComponent(emailTo) : "";
         window.location.href = `mailto:${mailTarget}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
@@ -3155,6 +3286,20 @@
         state.sort = e.target.value;
         state.page = 1;
         renderCatalogView();
+      }
+    });
+
+    // Clear validation state as customer edits required inquiry inputs
+    document.addEventListener("input", (e) => {
+      const inp = e.target.closest(".inq-input");
+      if (!inp) return;
+      if (sanitizeText(inp.value, 120)) {
+        inp.classList.remove("is-invalid");
+      }
+      const errEl = $("#inquiry-form-error");
+      if (errEl && !document.querySelector(".inq-input.is-invalid")) {
+        errEl.textContent = "";
+        errEl.hidden = true;
       }
     });
 

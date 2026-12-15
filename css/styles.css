@@ -152,6 +152,40 @@ button {
 .utility-link:hover {
   color: #ffffff;
 }
+.utility-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.utility-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.utility-phone:hover {
+  text-decoration: underline;
+}
+.contact-inline-link {
+  color: var(--cobalt);
+  font-weight: 600;
+  text-decoration: none;
+}
+.contact-inline-link:hover {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-contact-link {
+  color: #f6c478;
+  font-weight: 600;
+  text-decoration: none;
+}
+.footer-contact-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
 
 /* ==================== STICKY HEADER ==================== */
 .site-header {
@@ -2808,7 +2842,50 @@ button {
   align-items: center;
   justify-content: center;
 }
-.inquiry-body, .mobile-nav-body {
+.inquiry-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.inquiry-call-banner {
+  margin: 14px 20px 2px;
+  padding: 12px 14px;
+  background: var(--warm-paper);
+  border: 1px solid var(--warm-border);
+  border-left: 4px solid var(--brass);
+  border-radius: var(--radius-md);
+}
+.inquiry-call-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.4;
+  margin-bottom: 5px;
+}
+.inquiry-phone-link {
+  display: inline-block;
+  color: var(--brass-deep);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.inquiry-phone-link:hover {
+  color: var(--navy);
+}
+.inquiry-call-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--warm-muted);
+}
+.inquiry-body {
+  flex: 0 0 auto;
+  padding: 14px 20px;
+}
+.mobile-nav-body {
   flex: 1 1 auto;
   overflow-y: auto;
   padding: 16px 20px;
@@ -2837,26 +2914,116 @@ button {
   align-items: center;
   gap: 6px;
 }
+.inquiry-customer-form {
+  margin: 0 20px 18px;
+  padding: 14px;
+  background: #fdfbf7;
+  border: 1px solid var(--warm-border);
+  border-radius: var(--radius-md);
+}
+.inquiry-form-head {
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.inq-field-grid {
+  display: grid;
+  gap: 10px;
+}
+.inq-field {
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.inq-field abbr {
+  color: #b91c1c;
+  text-decoration: none;
+}
+.inq-field small {
+  font-weight: 500;
+  color: var(--warm-muted);
+}
+.inq-input {
+  width: 100%;
+  height: 38px;
+  padding: 6px 10px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  font-size: 13.5px;
+  color: var(--text);
+  transition: border-color 0.16s, box-shadow 0.16s;
+}
+.inq-input:focus {
+  outline: none;
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(18, 84, 136, 0.14);
+}
+.inq-input.is-invalid {
+  border-color: #dc2626;
+  background: #fef2f2;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+.inquiry-form-error {
+  margin: 10px 0 0;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.38;
+}
 .inquiry-foot {
-  padding: 16px 20px;
+  padding: 14px 20px;
   border-top: 1px solid var(--border);
+  background: #ffffff;
   display: grid;
   gap: 8px;
 }
 .inquiry-share-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  gap: 7px;
+}
+.inquiry-foot-secondary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.btn-wa {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: #15803d;
+}
+.btn-wa:hover {
+  background: #15803d;
+  color: #ffffff;
+}
+.btn-viber {
+  background: #7360f2;
+  color: #ffffff;
+  border-color: #5e4cd8;
+}
+.btn-viber:hover {
+  background: #5e4cd8;
+  color: #ffffff;
 }
 .inquiry-foot-note {
-  margin: 2px 0;
-  font-size: 11.5px;
-  line-height: 1.42;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.38;
   color: var(--warm-muted);
   background: var(--warm-paper);
   border: 1px solid var(--warm-border);
   border-radius: var(--radius-sm);
-  padding: 7px 10px;
+  padding: 6px 9px;
 }
 .mobile-nav-link {
   display: flex;
