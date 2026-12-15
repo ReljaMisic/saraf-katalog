@@ -1,18 +1,9 @@
 {
-  "prod-adapter-sds": {
-    "path": "assets/prod-adapter-sds.webp",
-    "label": "Adapter SDS-Plus / SDS-Max i magnetni nastavak",
-    "source_url": "https://image.made-in-china.com/2f0j00BVhUGYRJsWbf/SDS-Plus-Drill-Chuck-Adaptor-for-Keyless-Chuck.jpg",
-    "license": "Manufacturer Product Photo",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
   "prod-anker": {
     "path": "assets/prod-anker.webp",
     "label": "Ekspanzioni anker vijak za beton",
-    "source_url": "local://scripts/build_assets.py#prod-anker",
-    "license": "Project Studio Asset",
+    "source_url": "user://clipboard-or-upload/prod-anker",
+    "license": "User Supplied Asset",
     "width": 440,
     "height": 330,
     "pure_white_corners": true
@@ -35,74 +26,11 @@
     "height": 330,
     "pure_white_corners": true
   },
-  "prod-brava-katanac": {
-    "path": "assets/prod-brava-katanac.webp",
-    "label": "Katanac sigurnosni",
-    "source_url": "local://scripts/build_assets.py#prod-brava-katanac",
-    "license": "Project Studio Asset",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-burgija-beton": {
-    "path": "assets/prod-burgija-beton.webp",
-    "label": "Burgija za beton SDS Plus / SDS Max",
-    "source_url": "local://scripts/build_assets.py#prod-burgija-beton",
-    "license": "Project Studio Asset",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-burgija-drvo": {
-    "path": "assets/prod-burgija-drvo.webp",
-    "label": "Burgija / svrdlo za drvo",
-    "source_url": "https://image.made-in-china.com/2f0j00wtasIWDFfeoM/HSS-Fully-Ground-Wood-Brad-Point-Drill-Bit-in-Plastic-Box.webp",
-    "license": "Manufacturer Product Photo",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
   "prod-burgija-metal": {
     "path": "assets/prod-burgija-metal.webp",
     "label": "Burgija za metal HSS / HSS-Co",
     "source_url": "local://scripts/build_assets.py#prod-burgija-metal",
     "license": "Project Studio Asset",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-cekic": {
-    "path": "assets/prod-cekic.webp",
-    "label": "Bravarski čekić i dlijeto",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Claw-hammer.jpg",
-    "license": "Public domain",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-cetka-celicna": {
-    "path": "assets/prod-cetka-celicna.webp",
-    "label": "Čelična lončasta, kružna i ručna četka",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Pinsel-_Topf-_und_Kegelscheibenb%C3%BCrsten.jpg",
-    "license": "CC BY-SA 2.0 de",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-crijevo-vazduh": {
-    "path": "assets/prod-crijevo-vazduh.webp",
-    "label": "Spiralno pneumatsko crijevo za vazduh",
-    "source_url": "https://image.made-in-china.com/2f0j00nptscWqEbCkH/PU-12-8-Spiral-Recoil-Pneumatic-Air-Hose12m-Length-with-Quick-Couplers-for-Assembly-Line-Equipment.jpg",
-    "license": "Manufacturer Product Photo",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-dijamantska-ploca": {
-    "path": "assets/prod-dijamantska-ploca.webp",
-    "label": "Dijamantska rezna ploča za beton i keramiku",
-    "source_url": "https://image.made-in-china.com/2f0j00MHsKAIwRrzkT/Segmented-Diamond-Cutting-Disc-Saw-Blade-Disk-for-Masonry-Brick-Block-and-Concrete-Pavers.jpg",
-    "license": "Manufacturer Product Photo",
     "width": 440,
     "height": 330,
     "pure_white_corners": true
@@ -134,37 +62,10 @@
     "height": 330,
     "pure_white_corners": true
   },
-  "prod-gurtna": {
-    "path": "assets/prod-gurtna.webp",
-    "label": "Španer traka (gurtna) za teret",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Custom_made_tie_down_strap.jpg",
-    "license": "CC BY-SA 4.0",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
   "prod-hangar": {
     "path": "assets/prod-hangar.webp",
     "label": "Hangar vijak sa dvostrukim navojem (drvo/metrički)",
     "source_url": "https://commons.wikimedia.org/wiki/File:Hanger_bolt.jpg",
-    "license": "CC BY-SA 4.0",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-hemijski-anker": {
-    "path": "assets/prod-hemijski-anker.webp",
-    "label": "Hemijski anker (injekcioni malter)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:FIS300.JPG",
-    "license": "Public domain",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-htz-naocare": {
-    "path": "assets/prod-htz-naocare.webp",
-    "label": "Zaštitne HTZ naočare",
-    "source_url": "https://commons.wikimedia.org/wiki/File:2023_Okulary_ochronne_(1).jpg",
     "license": "CC BY-SA 4.0",
     "width": 440,
     "height": 330,
@@ -215,69 +116,6 @@
     "height": 330,
     "pure_white_corners": true
   },
-  "prod-klijesta-varenje": {
-    "path": "assets/prod-klijesta-varenje.webp",
-    "label": "Kliješta za masu i držač elektrode za zavarivanje",
-    "source_url": "https://image.made-in-china.com/202f0j00tpksCQrWgjbl/Industrial-Grade-Brass-Jaw-Grounding-Earth-Clamp-with-Reinforced-Spring-for-Welding.webp",
-    "license": "Manufacturer Product Photo",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-klizac-vodjica": {
-    "path": "assets/prod-klizac-vodjica.webp",
-    "label": "Klizač za ladice i vođica za kliznu kapiju",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Telescopic_Rail.jpg",
-    "license": "CC BY-SA 3.0",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-kljuc-gedora": {
-    "path": "assets/prod-kljuc-gedora.webp",
-    "label": "Kombinovani viljuškasto-okasti ključ",
-    "source_url": "https://image.made-in-china.com/2f0j00SsEaAvidfVUW/Kendo-DIN-3113-Standard-CRV-11mm-15-Degree-Combination-Wrench-Spanner.jpg",
-    "license": "Manufacturer Product Photo",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-kljuc-imbus": {
-    "path": "assets/prod-kljuc-imbus.webp",
-    "label": "Set imbus / torx L-ključeva",
-    "source_url": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%BC%D0%B1%D1%83%D1%81%D0%BE%D0%B2%D1%8B%D0%B5_%D0%93-%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BD%D1%8B%D0%B5_%D0%BA%D0%BB%D1%8E%D1%87%D0%B8.jpg",
-    "license": "CC BY-SA 4.0",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-kruna-testera": {
-    "path": "assets/prod-kruna-testera.webp",
-    "label": "Kruna za bušenje / krunska testera",
-    "source_url": "https://image.made-in-china.com/2f0j00KCpirjAhAvfU/13PCS-Hole-Saw-Kit-Diamond-Concrete-Tile-HSS-Bi-Metal-Hole-Saw-Drill.jpg",
-    "license": "Manufacturer Product Photo",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-kruzna-pila": {
-    "path": "assets/prod-kruzna-pila.webp",
-    "label": "Kružna vidija testera za drvo i aluminijum",
-    "source_url": "https://image.made-in-china.com/202f0j00TYbcBqUzIvua/Efficient-254mm-Tct-Circular-Saw-Blade-for-Hard-Wood-Cutting-Disc-Diamond-Saw-Blade-with-2-4mm-Cutting-Tool-Carbide-Tipped-Band-Diamond-Blade-Cutting-Blade.webp",
-    "license": "Manufacturer Product Photo",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-kvaka-reza": {
-    "path": "assets/prod-kvaka-reza.webp",
-    "label": "Kvaka, reza i zasun za vrata",
-    "source_url": "https://image.made-in-china.com/2f0j00GzmZQwuFCIcE/Modern-European-Zinc-Alloy-Interior-Lever-Handle-Door-Lock-Hardware-Set.jpg",
-    "license": "Manufacturer Product Photo",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
   "prod-lampa-led": {
     "path": "assets/prod-lampa-led.webp",
     "label": "Ručna i naglavna LED baterijska lampa",
@@ -287,56 +125,11 @@
     "height": 330,
     "pure_white_corners": true
   },
-  "prod-lemilica": {
-    "path": "assets/prod-lemilica.webp",
-    "label": "Električna lemilica i pribor",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Soldering_iron_(UK_Plug).jpg",
-    "license": "CC BY-SA 2.0",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-lepak-tuba": {
-    "path": "assets/prod-lepak-tuba.webp",
-    "label": "Lepak u tubi, kontaktni i epoksidni lepak",
-    "source_url": "https://image.made-in-china.com/2f0j00cVikBDFrLSbh/Quick-Dry-Waterproof-Heat-Resistant-Flexible-Non-Toxic-Industrial-Cyanoacrylate-Adhesive-Rapid-Super-Fix-Adhesive.jpg",
-    "license": "Manufacturer Product Photo",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-magnet-varenje": {
-    "path": "assets/prod-magnet-varenje.webp",
-    "label": "Magnetni ugaonik za zavarivanje (45°/90°/135°)",
-    "source_url": "https://image.made-in-china.com/202f0j00cMiCPyfBrjkU/Inwelt-3-4-5-Arrow-Welding-Magnet-Strong-Magnetic-Welding-Holder.jpg",
-    "license": "Manufacturer Product Photo",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-manometar-gume": {
-    "path": "assets/prod-manometar-gume.webp",
-    "label": "Pištolj za duvanje guma sa manometrom",
-    "source_url": "https://image.made-in-china.com/202f0j00ApnKHtLRnmcY/Tyre-Air-Inflator-Gun-With-Analog-Dial-Tire-Pressure-Gauge-Tester-220-Psi-Measuring-Tools.webp",
-    "license": "Manufacturer Product Photo",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
   "prod-masinski-vijak": {
     "path": "assets/prod-masinski-vijak.webp",
     "label": "Mašinski vijak (puni navoj DIN 933)",
     "source_url": "local://scripts/build_assets.py#prod_masinski_vijak",
     "license": "Project Studio Asset",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-maska-varenje": {
-    "path": "assets/prod-maska-varenje.webp",
-    "label": "Automatska maska za zavarivanje",
-    "source_url": "https://image.made-in-china.com/2f0j00AYjKcRTEaoqa/Solar-Charging-Safety-True-Color-Large-View-Auto-Darkening-Welding-Helmet.webp",
-    "license": "Manufacturer Product Photo",
     "width": 440,
     "height": 330,
     "pure_white_corners": true
@@ -413,15 +206,6 @@
     "height": 330,
     "pure_white_corners": true
   },
-  "prod-metar-libela": {
-    "path": "assets/prod-metar-libela.webp",
-    "label": "Metar, libela (vaservaga) i šubler",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Measuring-tape.jpg",
-    "license": "Public domain",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
   "prod-navojna-sipka": {
     "path": "assets/prod-navojna-sipka.webp",
     "label": "Navojna šipka pocinkovana / INOX (DIN 975)",
@@ -434,8 +218,8 @@
   "prod-odvijac": {
     "path": "assets/prod-odvijac.webp",
     "label": "Odvijači i ispitivač napona",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Black_screwdriver.png",
-    "license": "CC BY 4.0",
+    "source_url": "user://clipboard-or-upload/prod-odvijac",
+    "license": "User Supplied Asset",
     "width": 440,
     "height": 330,
     "pure_white_corners": true
@@ -449,38 +233,11 @@
     "height": 330,
     "pure_white_corners": true
   },
-  "prod-pistolj-pjena": {
-    "path": "assets/prod-pistolj-pjena.webp",
-    "label": "Pištolj za pur (montažnu) pjenu",
-    "source_url": "https://image.made-in-china.com/2f0j00biykTnfGOPuU/Aluminum-Material-Foam-Expanding-Spray-Gun-Sealant-Dispensing-PU-Insulating-Applicator-Tool.jpg",
-    "license": "Manufacturer Product Photo",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-pistolj-silikon": {
-    "path": "assets/prod-pistolj-silikon.webp",
-    "label": "Pištolj za silikon",
-    "source_url": "https://www.flickr.com/photos/66958833@N05/17306987816",
-    "license": "CC BY 2.0",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
   "prod-plinska-boca": {
     "path": "assets/prod-plinska-boca.webp",
-    "label": "Plinska boca / kartuša i reduktor gasa",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Campingaz_C206_pierceable_gas_cylinder.jpg",
-    "license": "CC BY-SA 3.0",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-pneumatika-spojnica": {
-    "path": "assets/prod-pneumatika-spojnica.webp",
-    "label": "Pneumatska spojnica (brzi kuplung)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Rtc-serie-171.08-gruppe.jpg",
-    "license": "CC BY-SA 4.0",
+    "label": "Plinska boca",
+    "source_url": "https://uradi-sam.rs/images/thumbs/0143670_640111040.png_1000.png",
+    "license": "Verified Store / Web (store)",
     "width": 440,
     "height": 330,
     "pure_white_corners": true
@@ -539,24 +296,6 @@
     "height": 330,
     "pure_white_corners": true
   },
-  "prod-pur-pjena": {
-    "path": "assets/prod-pur-pjena.webp",
-    "label": "Pur (montažna) pjena 750ml",
-    "source_url": "https://image.made-in-china.com/2f0j00qtwBpvJcrWkU/Eco-Friendly-PU-Foam-Insulation-Spray-Can-for-Windows-and-Doors.jpg",
-    "license": "Manufacturer Product Photo",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-pvc-cep": {
-    "path": "assets/prod-pvc-cep.webp",
-    "label": "PVC čep za kvadratne i okrugle cijevi",
-    "source_url": "https://image.made-in-china.com/202f0j00lItZhbkdfRcF/Black-Plastic-Square-Sled-Glide-Square-Pipe-Polyethylene-Plugs-for-Square-Tube-Furniture-Tubing-End-Cap-Chair-Leg-Plug.webp",
-    "license": "Manufacturer Product Photo",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
   "prod-rascjepka-ekser": {
     "path": "assets/prod-rascjepka-ekser.webp",
     "label": "Rascjepka (DIN 94), elastični zatik i ekser",
@@ -566,20 +305,11 @@
     "height": 330,
     "pure_white_corners": true
   },
-  "prod-reflektor-led": {
-    "path": "assets/prod-reflektor-led.webp",
-    "label": "Prenosni radni LED reflektor",
-    "source_url": "https://image.made-in-china.com/202f0j00rIjZzNeLlKoh/Rechargeable-LED-Floodlight-Stand-for-Portable-Outdoor-Work-Lighting.webp",
-    "license": "Manufacturer Product Photo",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
   "prod-rezna-ploca": {
     "path": "assets/prod-rezna-ploca.webp",
     "label": "Rezna i brusna ploča za metal i kamen",
-    "source_url": "local://scripts/build_assets.py#prod-rezna-ploca",
-    "license": "Project Studio Asset",
+    "source_url": "user://clipboard-or-upload/prod-rezna-ploca",
+    "license": "User Supplied Asset",
     "width": 440,
     "height": 330,
     "pure_white_corners": true
@@ -602,24 +332,6 @@
     "height": 330,
     "pure_white_corners": true
   },
-  "prod-seger": {
-    "path": "assets/prod-seger.webp",
-    "label": "Seger osigurač / uskočnik (DIN 471 / DIN 472)",
-    "source_url": "https://i.ebayimg.com/images/g/M-QAAOSwrSNnPZ1j/s-l1200.jpg",
-    "license": "Manufacturer Product Photo",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-selna": {
-    "path": "assets/prod-selna.webp",
-    "label": "Šelna (obujmica) za crijevo",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Abrazadera_Asfa_%E2%80%9CS%E2%80%9D_Titanio.jpg",
-    "license": "CC BY-SA 4.0",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
   "prod-silikon-lepak": {
     "path": "assets/prod-silikon-lepak.webp",
     "label": "Silikon i diht masa u kartuši",
@@ -638,15 +350,6 @@
     "height": 330,
     "pure_white_corners": true
   },
-  "prod-smirgl": {
-    "path": "assets/prod-smirgl.webp",
-    "label": "Brusni disk / lamelasti šmirgl",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Klingspor_SMT324_flap_disc_1.jpg",
-    "license": "CC BY-SA 4.0",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
   "prod-spaner-karabinjer": {
     "path": "assets/prod-spaner-karabinjer.webp",
     "label": "Španer (DIN 1480) i karabinjer (DIN 5299)",
@@ -659,8 +362,8 @@
   "prod-sprej-hemija": {
     "path": "assets/prod-sprej-hemija.webp",
     "label": "Tehnički sprej (mazivo, cink, čistač)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:WD-40_in_Can.jpg",
-    "license": "CC BY-SA 3.0",
+    "source_url": "user://clipboard-or-upload/prod-sprej-hemija",
+    "license": "User Supplied Asset",
     "width": 440,
     "height": 330,
     "pure_white_corners": true
@@ -668,8 +371,8 @@
   "prod-tipl": {
     "path": "assets/prod-tipl.webp",
     "label": "Najlonski i udarni tipl",
-    "source_url": "https://image.made-in-china.com/2f0j00ZEsjBwvCkaqr/Nylon-Fish-Shaped-Plastic-Expansion-Bolts-Yellow-Green-Gray-White-5mm-Rubber-Wall-Plug-Anchors.webp",
-    "license": "Manufacturer Product Photo",
+    "source_url": "user://clipboard-or-upload/prod-tipl",
+    "license": "User Supplied Asset",
     "width": 440,
     "height": 330,
     "pure_white_corners": true
@@ -688,15 +391,6 @@
     "label": "Torban vijak sa oblim vrhom i kvadratnim vratom (DIN 603)",
     "source_url": "https://image.made-in-china.com/202f0j00FIUvrnBzrpkJ/High-Strength-DIN-603-Zinc-Steel-Carriage-Bolts-Square-Neck-Round-Head.webp",
     "license": "Manufacturer Product Photo",
-    "width": 440,
-    "height": 330,
-    "pure_white_corners": true
-  },
-  "prod-traka-izolir": {
-    "path": "assets/prod-traka-izolir.webp",
-    "label": "Izolir i krep (molerska) traka",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Electrical-tape_black.jpg",
-    "license": "Public domain",
     "width": 440,
     "height": 330,
     "pure_white_corners": true
@@ -721,9 +415,9 @@
   },
   "prod-ureznica": {
     "path": "assets/prod-ureznica.webp",
-    "label": "Ureznica i nareznica za navoj (HSS DIN 352)",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Gewindeschneider_01_KMJ.jpg",
-    "license": "CC BY-SA 3.0",
+    "label": "Ureznica",
+    "source_url": "user://clipboard-or-upload/prod-ureznica",
+    "license": "User Supplied Asset",
     "width": 440,
     "height": 330,
     "pure_white_corners": true
@@ -827,11 +521,2792 @@
     "height": 330,
     "pure_white_corners": true
   },
-  "prod-zica-co2": {
-    "path": "assets/prod-zica-co2.webp",
-    "label": "Bakrena CO2 žica za zavarivanje na koturu (MIG/MAG)",
-    "source_url": "https://i.ebayimg.com/images/g/hhQAAeSwJmhqh-Rm/s-l1200.webp",
-    "license": "Manufacturer Product Photo",
+  "prod-spaner-zatezac": {
+    "path": "assets/prod-spaner-zatezac.webp",
+    "label": "Španer / zatezač za sajlu i ogradu (DIN 1480)",
+    "source_url": "user://clipboard-or-upload/prod-spaner-zatezac",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-okasti-vijak": {
+    "path": "assets/prod-okasti-vijak.webp",
+    "label": "Okasti vijak i matica (DIN 580 / DIN 582)",
+    "source_url": "user://clipboard-or-upload/prod-okasti-vijak",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kuka-luster": {
+    "path": "assets/prod-kuka-luster.webp",
+    "label": "Kuke sa navojem, luster i ljulja kuke",
+    "source_url": "user://clipboard-or-upload/prod-kuka-luster",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-lanac-cekic": {
+    "path": "assets/prod-lanac-cekic.webp",
+    "label": "Užad za terete, lanci i ručni čekrk",
+    "source_url": "user://clipboard-or-upload/prod-lanac-cekic",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-skalper": {
+    "path": "assets/prod-skalper.webp",
+    "label": "Skalperi i rezervni nožići",
+    "source_url": "user://clipboard-or-upload/prod-skalper",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-stega": {
+    "path": "assets/prod-stega.webp",
+    "label": "Stege (stolarske F-stege i automatske)",
+    "source_url": "user://clipboard-or-upload/prod-stega",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-dlijeto-sds": {
+    "path": "assets/prod-dlijeto-sds.webp",
+    "label": "Dlijeta, majzla i izbijači (SDS / bravarska)",
+    "source_url": "user://clipboard-or-upload/prod-dlijeto-sds",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-libela": {
+    "path": "assets/prod-libela.webp",
+    "label": "Vaservage (libele) i stolarski ugaonici",
+    "source_url": "user://clipboard-or-upload/prod-libela",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-subler": {
+    "path": "assets/prod-subler.webp",
+    "label": "Šubler (pomično merilo — analogni i digitalni)",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/2020_Suwmiarka_cyfrowa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-bonsek-testera": {
+    "path": "assets/prod-bonsek-testera.webp",
+    "label": "Bonsek testere i listovi ubodne testere",
+    "source_url": "user://clipboard-or-upload/prod-bonsek-testera",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-futer": {
+    "path": "assets/prod-futer.webp",
+    "label": "Stezne glave (futeri) i ključevi za futer",
+    "source_url": "user://clipboard-or-upload/prod-futer",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-klamerica": {
+    "path": "assets/prod-klamerica.webp",
+    "label": "Klamerice, heftalice i kliješta za pop nitne",
+    "source_url": "user://clipboard-or-upload/prod-klamerica",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-makaze-lim": {
+    "path": "assets/prod-makaze-lim.webp",
+    "label": "Makaze za lim, armaturu i sečice",
+    "source_url": "user://clipboard-or-upload/prod-makaze-lim",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-brusilica-biax": {
+    "path": "assets/prod-brusilica-biax.webp",
+    "label": "Bijaks glodala (biax), brusne glave i pribor",
+    "source_url": "user://clipboard-or-upload/prod-brusilica-biax",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kljuc-t": {
+    "path": "assets/prod-kljuc-t.webp",
+    "label": "T-ključevi, cevasti i specijalni ključevi",
+    "source_url": "user://clipboard-or-upload/prod-kljuc-t",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-ispitivac-napona": {
+    "path": "assets/prod-ispitivac-napona.webp",
+    "label": "Ispitivači napona (briferi / fazomeri)",
+    "source_url": "user://clipboard-or-upload/prod-ispitivac-napona",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-turpija-glodalo": {
+    "path": "assets/prod-turpija-glodalo.webp",
+    "label": "Turpije, rašpe i glodala",
+    "source_url": "user://clipboard-or-upload/prod-turpija-glodalo",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-reza-rajber": {
+    "path": "assets/prod-reza-rajber.webp",
+    "label": "Reze, rajberi, zasuni i odbojnici za vrata",
+    "source_url": "user://clipboard-or-upload/prod-reza-rajber",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pistolj-izduvavanje": {
+    "path": "assets/prod-pistolj-izduvavanje.webp",
+    "label": "Pneumatski pištolji za izduvavanje i mlaznice",
+    "source_url": "user://clipboard-or-upload/prod-pistolj-izduvavanje",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-filter-vazduha": {
+    "path": "assets/prod-filter-vazduha.webp",
+    "label": "Filteri vlage za kompresor / vazduh",
+    "source_url": "user://clipboard-or-upload/prod-filter-vazduha",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-ceona-lampa": {
+    "path": "assets/prod-ceona-lampa.webp",
+    "label": "Čeone i mehaničarske radioničke LED lampe",
+    "source_url": "user://clipboard-or-upload/prod-ceona-lampa",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-krep-traka": {
+    "path": "assets/prod-krep-traka.webp",
+    "label": "Krep, papirne i armirane (duct) trake",
+    "source_url": "user://clipboard-or-upload/prod-krep-traka",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-gedora-kratka-6k-1-2": {
+    "path": "assets/prod-gedora-kratka-6k-1-2.webp",
+    "label": "Gedora kratka 6k 1/2",
+    "source_url": "user://clipboard-or-upload/prod-gedora-kratka-6k-1-2",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-gedora-duga-12k-1-2": {
+    "path": "assets/prod-gedora-duga-12k-1-2.webp",
+    "label": "Gedora duga 12k 1/2",
+    "source_url": "user://clipboard-or-upload/prod-gedora-duga-12k-1-2",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-burgija-za-drvo-spiralni": {
+    "path": "assets/prod-burgija-za-drvo-spiralni.webp",
+    "label": "Burgija za drvo spiralni",
+    "source_url": "user://clipboard-or-upload/prod-burgija-za-drvo-spiralni",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-burgija-konusni-hss": {
+    "path": "assets/prod-burgija-konusni-hss.webp",
+    "label": "Burgija konusni HSS",
+    "source_url": "user://clipboard-or-upload/prod-burgija-konusni-hss",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kljuc-racna": {
+    "path": "assets/prod-kljuc-racna.webp",
+    "label": "Ključ racna",
+    "source_url": "user://clipboard-or-upload/prod-kljuc-racna",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kljuc-banana": {
+    "path": "assets/prod-kljuc-banana.webp",
+    "label": "Ključ banana",
+    "source_url": "user://clipboard-or-upload/prod-kljuc-banana",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kljuc-o-v-racna": {
+    "path": "assets/prod-kljuc-o-v-racna.webp",
+    "label": "Ključ o-v racna",
+    "source_url": "user://clipboard-or-upload/prod-kljuc-o-v-racna",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-baglama": {
+    "path": "assets/prod-baglama.webp",
+    "label": "Baglama",
+    "source_url": "user://clipboard-or-upload/prod-baglama",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sarka": {
+    "path": "assets/prod-sarka.webp",
+    "label": "Šarka",
+    "source_url": "user://clipboard-or-upload/prod-sarka",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sarka-za-drvo-d": {
+    "path": "assets/prod-sarka-za-drvo-d.webp",
+    "label": "Šarka za drvo D",
+    "source_url": "user://clipboard-or-upload/prod-sarka-za-drvo-d",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-plasticni-tocak-s": {
+    "path": "assets/prod-plasticni-tocak-s.webp",
+    "label": "Plasticni Točak S",
+    "source_url": "user://clipboard-or-upload/prod-plasticni-tocak-s",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-tocak-60-y-s": {
+    "path": "assets/prod-tocak-60-y-s.webp",
+    "label": "Točak 60 Y S",
+    "source_url": "user://clipboard-or-upload/prod-tocak-60-y-s",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-tocak-dupli": {
+    "path": "assets/prod-tocak-dupli.webp",
+    "label": "Točak dupli",
+    "source_url": "user://clipboard-or-upload/prod-tocak-dupli",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-tocak-fix": {
+    "path": "assets/prod-tocak-fix.webp",
+    "label": "Točak fix",
+    "source_url": "user://clipboard-or-upload/prod-tocak-fix",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-tocak-koc": {
+    "path": "assets/prod-tocak-koc.webp",
+    "label": "Točak koc",
+    "source_url": "user://clipboard-or-upload/prod-tocak-koc",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-tocak-okretni": {
+    "path": "assets/prod-tocak-okretni.webp",
+    "label": "Točak okretni",
+    "source_url": "user://clipboard-or-upload/prod-tocak-okretni",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-tocak-za-kolica": {
+    "path": "assets/prod-tocak-za-kolica.webp",
+    "label": "Točak za kolica",
+    "source_url": "user://clipboard-or-upload/prod-tocak-za-kolica",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-tockic-klizni-met": {
+    "path": "assets/prod-tockic-klizni-met.webp",
+    "label": "Točkić klizni met",
+    "source_url": "user://clipboard-or-upload/prod-tockic-klizni-met",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-ulozak-za-bravu": {
+    "path": "assets/prod-ulozak-za-bravu.webp",
+    "label": "Uložak za bravu",
+    "source_url": "user://clipboard-or-upload/prod-ulozak-za-bravu",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-baglama-sa-plocicom": {
+    "path": "assets/prod-baglama-sa-plocicom.webp",
+    "label": "Baglama sa plocicom",
+    "source_url": "user://clipboard-or-upload/prod-baglama-sa-plocicom",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-brava-za-aluminijumsku-stolariju": {
+    "path": "assets/prod-brava-za-aluminijumsku-stolariju.webp",
+    "label": "Brava za aluminijumsku stolariju",
+    "source_url": "user://clipboard-or-upload/prod-brava-za-aluminijumsku-stolariju",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-brava-za-drvena-vrata": {
+    "path": "assets/prod-brava-za-drvena-vrata.webp",
+    "label": "Brava za drvena vrata",
+    "source_url": "user://clipboard-or-upload/prod-brava-za-drvena-vrata",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-brava-za-kliznu-kapiju": {
+    "path": "assets/prod-brava-za-kliznu-kapiju.webp",
+    "label": "Brava za kliznu kapiju",
+    "source_url": "user://clipboard-or-upload/prod-brava-za-kliznu-kapiju",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-brava-za-metalna-vrata": {
+    "path": "assets/prod-brava-za-metalna-vrata.webp",
+    "label": "Brava za metalna vrata",
+    "source_url": "user://clipboard-or-upload/prod-brava-za-metalna-vrata",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-brava-za-vrata-isea": {
+    "path": "assets/prod-brava-za-vrata-isea.webp",
+    "label": "Brava za vrata isea",
+    "source_url": "user://clipboard-or-upload/prod-brava-za-vrata-isea",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-ceona-ploca-za-bravu": {
+    "path": "assets/prod-ceona-ploca-za-bravu.webp",
+    "label": "Ceona ploča za bravu",
+    "source_url": "user://clipboard-or-upload/prod-ceona-ploca-za-bravu",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-cep-elipsa": {
+    "path": "assets/prod-cep-elipsa.webp",
+    "label": "Cep elipsa",
+    "source_url": "user://clipboard-or-upload/prod-cep-elipsa",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-cilindar": {
+    "path": "assets/prod-cilindar.webp",
+    "label": "Cilindar",
+    "source_url": "user://clipboard-or-upload/prod-cilindar",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-elzet-kodirani": {
+    "path": "assets/prod-elzet-kodirani.webp",
+    "label": "Elzet kodirani",
+    "source_url": "user://clipboard-or-upload/prod-elzet-kodirani",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kotur-314008-2": {
+    "path": "assets/prod-kotur-314008-2.webp",
+    "label": "Kotur 314008-2",
+    "source_url": "user://clipboard-or-upload/prod-kotur-314008-2",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kvaka-povuka": {
+    "path": "assets/prod-kvaka-povuka.webp",
+    "label": "Kvaka povuka",
+    "source_url": "user://clipboard-or-upload/prod-kvaka-povuka",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-makaze-za-krevet": {
+    "path": "assets/prod-makaze-za-krevet.webp",
+    "label": "Makaze za krevet",
+    "source_url": "user://clipboard-or-upload/prod-makaze-za-krevet",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-mehanizam-za-vrata": {
+    "path": "assets/prod-mehanizam-za-vrata.webp",
+    "label": "Mehanizam za vrata",
+    "source_url": "user://clipboard-or-upload/prod-mehanizam-za-vrata",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-montazni-tocak-za-kosacicu": {
+    "path": "assets/prod-montazni-tocak-za-kosacicu.webp",
+    "label": "Montažni točak za kosačicu",
+    "source_url": "user://clipboard-or-upload/prod-montazni-tocak-za-kosacicu",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-nosac-panela": {
+    "path": "assets/prod-nosac-panela.webp",
+    "label": "Nosac panela",
+    "source_url": "user://clipboard-or-upload/prod-nosac-panela",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-nosac-police-plasticni": {
+    "path": "assets/prod-nosac-police-plasticni.webp",
+    "label": "Nosač police plastični",
+    "source_url": "user://clipboard-or-upload/prod-nosac-police-plasticni",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-nosac-za-zicu": {
+    "path": "assets/prod-nosac-za-zicu.webp",
+    "label": "Nosač za žicu",
+    "source_url": "user://clipboard-or-upload/prod-nosac-za-zicu",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-odbojnik-za-vrata": {
+    "path": "assets/prod-odbojnik-za-vrata.webp",
+    "label": "Odbojnik za vrata",
+    "source_url": "user://clipboard-or-upload/prod-odbojnik-za-vrata",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-plasticna-nogica-mala": {
+    "path": "assets/prod-plasticna-nogica-mala.webp",
+    "label": "Plasticna nogica mala",
+    "source_url": "user://clipboard-or-upload/prod-plasticna-nogica-mala",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pokrivna-kapa": {
+    "path": "assets/prod-pokrivna-kapa.webp",
+    "label": "Pokrivna kapa",
+    "source_url": "user://clipboard-or-upload/prod-pokrivna-kapa",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-prihvatnik": {
+    "path": "assets/prod-prihvatnik.webp",
+    "label": "Prihvatnik",
+    "source_url": "user://clipboard-or-upload/prod-prihvatnik",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-rajber-sa-dva-vijka": {
+    "path": "assets/prod-rajber-sa-dva-vijka.webp",
+    "label": "Rajber sa dva vijka",
+    "source_url": "user://clipboard-or-upload/prod-rajber-sa-dva-vijka",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-rucka-za-drvenu-kutiju": {
+    "path": "assets/prod-rucka-za-drvenu-kutiju.webp",
+    "label": "Rucka za drvenu kutiju",
+    "source_url": "user://clipboard-or-upload/prod-rucka-za-drvenu-kutiju",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-rucke-za-bravu-obicne": {
+    "path": "assets/prod-rucke-za-bravu-obicne.webp",
+    "label": "Ručke za bravu obične",
+    "source_url": "user://clipboard-or-upload/prod-rucke-za-bravu-obicne",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-rucke-za-bravu-okrugle-kugla": {
+    "path": "assets/prod-rucke-za-bravu-okrugle-kugla.webp",
+    "label": "Ručke za bravu okrugle kugla",
+    "source_url": "user://clipboard-or-upload/prod-rucke-za-bravu-okrugle-kugla",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-spojka-za-tandem-desna": {
+    "path": "assets/prod-spojka-za-tandem-desna.webp",
+    "label": "Spojka za tandem desna",
+    "source_url": "user://clipboard-or-upload/prod-spojka-za-tandem-desna",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-spojnica": {
+    "path": "assets/prod-spojnica.webp",
+    "label": "Spojnica",
+    "source_url": "user://clipboard-or-upload/prod-spojnica",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-tx-30-kapica-bijela": {
+    "path": "assets/prod-tx-30-kapica-bijela.webp",
+    "label": "TX 30 kapica bijela",
+    "source_url": "user://clipboard-or-upload/prod-tx-30-kapica-bijela",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-tokarena-ukrasna-sarka": {
+    "path": "assets/prod-tokarena-ukrasna-sarka.webp",
+    "label": "Tokarena ukrasna šarka",
+    "source_url": "user://clipboard-or-upload/prod-tokarena-ukrasna-sarka",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-tocak-viseca-vodjica": {
+    "path": "assets/prod-tocak-viseca-vodjica.webp",
+    "label": "Točak viseca vodjica",
+    "source_url": "user://clipboard-or-upload/prod-tocak-viseca-vodjica",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-tockovi-za-kapiju-sa-nosacem": {
+    "path": "assets/prod-tockovi-za-kapiju-sa-nosacem.webp",
+    "label": "Točkovi za kapiju sa nosačem",
+    "source_url": "user://clipboard-or-upload/prod-tockovi-za-kapiju-sa-nosacem",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vodilica-set-2-1-manja": {
+    "path": "assets/prod-vodilica-set-2-1-manja.webp",
+    "label": "Vodilica set 2/1 manja",
+    "source_url": "user://clipboard-or-upload/prod-vodilica-set-2-1-manja",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vodilica-za-klizna-vrata": {
+    "path": "assets/prod-vodilica-za-klizna-vrata.webp",
+    "label": "Vodilica za klizna vrata",
+    "source_url": "user://clipboard-or-upload/prod-vodilica-za-klizna-vrata",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-zastitnik-cilindra": {
+    "path": "assets/prod-zastitnik-cilindra.webp",
+    "label": "Zastitnik cilindra",
+    "source_url": "user://clipboard-or-upload/prod-zastitnik-cilindra",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sarka-1701-inox": {
+    "path": "assets/prod-sarka-1701-inox.webp",
+    "label": "Šarka 1701 INOX",
+    "source_url": "user://clipboard-or-upload/prod-sarka-1701-inox",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sarka-ravna": {
+    "path": "assets/prod-sarka-ravna.webp",
+    "label": "Šarka ravna",
+    "source_url": "user://clipboard-or-upload/prod-sarka-ravna",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sild-eloksirani": {
+    "path": "assets/prod-sild-eloksirani.webp",
+    "label": "Šild eloksirani",
+    "source_url": "user://clipboard-or-upload/prod-sild-eloksirani",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sild-za-vrata": {
+    "path": "assets/prod-sild-za-vrata.webp",
+    "label": "Šild za vrata",
+    "source_url": "user://clipboard-or-upload/prod-sild-za-vrata",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-zabica-za-oplatu": {
+    "path": "assets/prod-zabica-za-oplatu.webp",
+    "label": "Žabica za oplatu",
+    "source_url": "user://clipboard-or-upload/prod-zabica-za-oplatu",
+    "license": "User Supplied Asset",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pop-nitna-aluminijum-al-celik": {
+    "path": "assets/prod-pop-nitna-aluminijum-al-celik.webp",
+    "label": "Pop nitna (Aluminijum / Al-Čelik)",
+    "source_url": "https://prodaja-alata.rs/wp-content/uploads/2021/09/43E301.jpg",
+    "license": "Verified Hardware Store / Public Web (prodajaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-celicna-zakovica-i-pop-nitna": {
+    "path": "assets/prod-celicna-zakovica-i-pop-nitna.webp",
+    "label": "Čelična zakovica i pop nitna",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/NOVUS%20slike/pop_nitne_eli_ne_s4_x_10mm_20kom_novus.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-anker-sa-kosuljom": {
+    "path": "assets/prod-anker-sa-kosuljom.webp",
+    "label": "Anker sa košuljom",
+    "source_url": "https://www.svezamajstore.rs/media/catalog/product/cache/a1b8741bb6402ed9086ee4fce5f80eb0/0/4/04-18363_anker-sa-kosuljicom-matica-kt-anker_5d0bc923394dd_1.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-ukucavajuci-tipl-sa-vijkom": {
+    "path": "assets/prod-ukucavajuci-tipl-sa-vijkom.webp",
+    "label": "Ukucavajući tipl sa vijkom",
+    "source_url": "https://api.ami.rs/storage/images/products/tipli-ukucavajuci-8x60-medium--5cc62aa5843b3a47b01857675acb3814.webp",
+    "license": "Verified Hardware Store / Public Web (ami)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-celicni-tipl-za-beton": {
+    "path": "assets/prod-celicni-tipl-za-beton.webp",
+    "label": "Čelični tipl za beton",
+    "source_url": "https://api.ami.rs/storage/images/products/tipli-metalni-m8-medium--3ebfc4f3b712bddb05cc604d0cdbf1b9.webp",
+    "license": "Verified Hardware Store / Public Web (ami)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-cekic-bravarski": {
+    "path": "assets/prod-cekic-bravarski.webp",
+    "label": "Čekić bravarski",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Unior%20slike/601796.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sprej-cistac-kocnica": {
+    "path": "assets/prod-sprej-cistac-kocnica.webp",
+    "label": "Sprej čistač kočnica",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/6244/3E%201187298.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pumpa-za-gorivo": {
+    "path": "assets/prod-pumpa-za-gorivo.webp",
+    "label": "Pumpa za gorivo",
+    "source_url": "https://masterprofi.rs/wp-content/uploads/2023/04/Pumpa-za-pretakanje-goriva-12-V.jpg.webp",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-fischer-najlonski-tipl-sx-plus": {
+    "path": "assets/prod-fischer-najlonski-tipl-sx-plus.webp",
+    "label": "Fischer najlonski tipl (SX / Plus)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/tipl-fischer-sx-8-500-kom-155640-895126.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-anker-vijak-inox-a4": {
+    "path": "assets/prod-anker-vijak-inox-a4.webp",
+    "label": "Anker vijak INOX (A4)",
+    "source_url": "https://api.ami.rs/storage/images/products/anker-vijak-20x300-medium--b73acd90a487c69e0814a211e62ceece.webp",
+    "license": "Verified Hardware Store / Public Web (ami)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vijak-kuka-sa-tiplom-l-o": {
+    "path": "assets/prod-vijak-kuka-sa-tiplom-l-o.webp",
+    "label": "Vijak kuka sa tiplom (L / O)",
+    "source_url": "https://www.wobyhaus.co.rs/files/images/slike_proizvoda/0290892.jpg",
+    "license": "Verified Hardware Store / Public Web (wobyhaus)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pop-nitna-sa-sirokom-glavom": {
+    "path": "assets/prod-pop-nitna-sa-sirokom-glavom.webp",
+    "label": "Pop nitna sa širokom glavom",
+    "source_url": "https://entuziast.rs/wp-content/uploads/2023/04/pop-nitna-siroka-glava_2.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-tipl-za-gips-karton-i-izolaciju-pvc-isodril": {
+    "path": "assets/prod-tipl-za-gips-karton-i-izolaciju-pvc-isodril.webp",
+    "label": "Tipl za gips-karton i izolaciju (PVC / Isodril)",
+    "source_url": "https://api.ami.rs/storage/images/products/pvc-tipli-8-medium--ee30b317f9dde4f713f68be07eeb9978.webp",
+    "license": "Verified Hardware Store / Public Web (ami)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-nitna-sa-navojem-pop-matica": {
+    "path": "assets/prod-nitna-sa-navojem-pop-matica.webp",
+    "label": "Nitna sa navojem (pop-matica)",
+    "source_url": "https://www.reca.co.at/pictures/cmi24/scaled/www/10653/0948_1.eps_Eshop.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-ukucavajuci-anker-za-beton": {
+    "path": "assets/prod-ukucavajuci-anker-za-beton.webp",
+    "label": "Ukucavajući anker za beton",
+    "source_url": "https://uradi-sam.rs/images/thumbs/0162383_640141324.jpg_1000.jpeg",
+    "license": "Verified Hardware Store / Public Web (uradisam)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-anker-vijak-za-gips": {
+    "path": "assets/prod-anker-vijak-za-gips.webp",
+    "label": "Anker vijak za gips",
+    "source_url": "https://www.svezamajstore.rs/media/catalog/product/cache/a1b8741bb6402ed9086ee4fce5f80eb0/0/4/04-29855_tipl-metalni-sa-srafom-tmc-tmc_58c558bde2ca0_1_k91.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-bx-fix-pricvrsni-set": {
+    "path": "assets/prod-bx-fix-pricvrsni-set.webp",
+    "label": "BX-Fix pričvrsni set",
+    "source_url": "https://media.fischer.group/v7/_pim-media-prod_/Product%20Pictures/Product%20Pictures%20Big%20fischer/W1_P_G_BO_F_SALL_APR_V1.jpg?trim=5&func=fit&bg_colour=fff&org_if_sml=0&w=638&h=448.875",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pricvrsni-set-za-wc-solju": {
+    "path": "assets/prod-pricvrsni-set-za-wc-solju.webp",
+    "label": "Pričvrsni set za WC šolju",
+    "source_url": "https://www.svezamajstore.rs/media/catalog/product/cache/a1b8741bb6402ed9086ee4fce5f80eb0/2/0/20-60561_1.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kruzna-testera-cirkular-za-drvo": {
+    "path": "assets/prod-kruzna-testera-cirkular-za-drvo.webp",
+    "label": "Kružna testera (cirkular) za drvo",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/89056/6650000.jpg.webp",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-burgija-za-metal-i-inox-kobalt-hss-co": {
+    "path": "assets/prod-burgija-za-metal-i-inox-kobalt-hss-co.webp",
+    "label": "Burgija za metal i inox kobalt (HSS-Co)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Makita%20slike/P-62985-5.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-dijamantska-rezna-ploca-za-beton-i-kamen": {
+    "path": "assets/prod-dijamantska-rezna-ploca-za-beton-i-kamen.webp",
+    "label": "Dijamantska rezna ploča za beton i kamen",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/KWB%20slike/723840-100.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-burgija-za-metal-hss-pojedinacna-i-set": {
+    "path": "assets/prod-burgija-za-metal-hss-pojedinacna-i-set.webp",
+    "label": "Burgija za metal HSS (pojedinačna i set)",
+    "source_url": "https://www.wobyhaus.co.rs/files/images/slike_proizvoda/0566117.jpg",
+    "license": "Verified Hardware Store / Public Web (wobyhaus)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-burgija-za-beton-sds-plus": {
+    "path": "assets/prod-burgija-za-beton-sds-plus.webp",
+    "label": "Burgija za beton SDS-Plus",
+    "source_url": "https://www.wobyhaus.co.rs/files/images/slike_proizvoda/0566598.jpg",
+    "license": "Verified Hardware Store / Public Web (wobyhaus)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-bimetalna-krunska-testera-hss-sa-nosacem": {
+    "path": "assets/prod-bimetalna-krunska-testera-hss-sa-nosacem.webp",
+    "label": "Bimetalna krunska testera HSS (sa nosačem)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/85012/1.jpeg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kroner-kruna-za-beton-sds-plus-sds-max": {
+    "path": "assets/prod-kroner-kruna-za-beton-sds-plus-sds-max.webp",
+    "label": "Kroner (kruna) za beton SDS-Plus / SDS-Max",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/83414/81I3rhp1WIL._AC_SY355_.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-burgija-za-beton-sds-max": {
+    "path": "assets/prod-burgija-za-beton-sds-max.webp",
+    "label": "Burgija za beton SDS-Max",
+    "source_url": "https://www.wobyhaus.co.rs/files/images/slike_proizvoda/0566650.jpg",
+    "license": "Verified Hardware Store / Public Web (wobyhaus)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-dijamantska-kruna-za-keramiku-i-porculan": {
+    "path": "assets/prod-dijamantska-kruna-za-keramiku-i-porculan.webp",
+    "label": "Dijamantska kruna za keramiku i porculan",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/dij-kruna-za-keramiku-22-5922000-wolfcraft-155734-995789.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-bit-za-zavrtanje-ph2-tx": {
+    "path": "assets/prod-bit-za-zavrtanje-ph2-tx.webp",
+    "label": "Bit za zavrtanje (PH2 / TX)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/57956/Wiha%2041230%20odvija%C4%8D%20sa%20izmenljivim%20nastavcima,%20SlimVario%C2%AE,%204%20dela.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-nasadni-kljuc-gedora-torx-imbus-zvijezda-1-2": {
+    "path": "assets/prod-nasadni-kljuc-gedora-torx-imbus-zvijezda-1-2.webp",
+    "label": "Nasadni ključ (gedora) Torx / Imbus / Zvijezda 1/2\"",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Unior%20slike/615227.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-okrugli-brusni-papir-smirgl-cicak": {
+    "path": "assets/prod-okrugli-brusni-papir-smirgl-cicak.webp",
+    "label": "Okrugli brusni papir (šmirgl čičak)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/KWB%20slike/488300-300.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-zicana-cetka-za-brusilicu-loncasta-bocna": {
+    "path": "assets/prod-zicana-cetka-za-brusilicu-loncasta-bocna.webp",
+    "label": "Žičana četka za brusilicu (lončasta / bočna)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/100462/1781545257-SG%20TOOLS%20lon%C4%8Dasta%20upletena%20%C4%8Detka%20za%20brusilicu%2075mm.%20%C4%8Deli%C4%8Dna%20%C5%BEica%200.5mm.%20SG12008.png",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-adapter-i-produzetak-sds-plus-sds-max": {
+    "path": "assets/prod-adapter-i-produzetak-sds-plus-sds-max.webp",
+    "label": "Adapter i produžetak SDS-Plus / SDS-Max",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Metabo%20slike/metabo_adapter_burgija_sds_max_sds_623371000.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-brusni-kamen-za-tocilo-i-ostrenje": {
+    "path": "assets/prod-brusni-kamen-za-tocilo-i-ostrenje.webp",
+    "label": "Brusni kamen za tocilo i oštrenje",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/KWB%20slike/493800-100.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-filc-i-nastavak-za-poliranje": {
+    "path": "assets/prod-filc-i-nastavak-za-poliranje.webp",
+    "label": "Filc i nastavak za poliranje",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/alati/media/3165140018784.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-odvijac-krstasti-ph-pz": {
+    "path": "assets/prod-odvijac-krstasti-ph-pz.webp",
+    "label": "Odvijač krstasti (PH / PZ)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Proxxon%20slike/proxxon-krizni-odvijac-ph-1x80mm-22052-slika-72721705.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kombinovana-klijesta-kombinerke-3k": {
+    "path": "assets/prod-kombinovana-klijesta-kombinerke-3k.webp",
+    "label": "Kombinovana kliješta (kombinerke 3K)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/kombinovana-klesta-inomic-w-33260-wiha-157349-598329.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-udarni-nasadni-kljuc-gedora-3-4-i-1": {
+    "path": "assets/prod-udarni-nasadni-kljuc-gedora-3-4-i-1.webp",
+    "label": "Udarni nasadni ključ (gedora 3/4\" i 1\")",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/96581/Hogert%20HT4R081%20udarni%20nasadni%20klju%C4%8D,%201-2,%2032mm.png",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vde-izolovani-elektricarski-odvijac-pojedinacni-i-set": {
+    "path": "assets/prod-vde-izolovani-elektricarski-odvijac-pojedinacni-i-set.webp",
+    "label": "VDE izolovani električarski odvijač (pojedinačni i set)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Proxxon%20slike/22300.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-izvlakac-radapciger-za-lezajeve-i-brisace": {
+    "path": "assets/prod-izvlakac-radapciger-za-lezajeve-i-brisace.webp",
+    "label": "Izvlakač (radapciger) za ležajeve i brisače",
+    "source_url": "https://prodaja-alata.rs/wp-content/uploads/2023/10/BHT7572-1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodajaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-lamelni-lepezasti-brusni-disk-smirgl": {
+    "path": "assets/prod-lamelni-lepezasti-brusni-disk-smirgl.webp",
+    "label": "Lamelni (lepezasti) brusni disk (šmirgl)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/alati/media/3165140590846.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-magnetni-drzac-bitova-za-busilicu": {
+    "path": "assets/prod-magnetni-drzac-bitova-za-busilicu.webp",
+    "label": "Magnetni držač bitova za bušilicu",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/WIHA%20Slike/U71441_Bithalter_magnetisch_250mm.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-racna-cegrtaljka-nasadni-kljuc-1-4-1-2": {
+    "path": "assets/prod-racna-cegrtaljka-nasadni-kljuc-1-4-1-2.webp",
+    "label": "Račna (čegrtaljka) nasadni ključ (1/4\" / 1/2\")",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Proxxon%20slike/23082.png",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-set-imbus-kljuceva-1-510mm-t-rucka": {
+    "path": "assets/prod-set-imbus-kljuceva-1-510mm-t-rucka.webp",
+    "label": "Set imbus ključeva (1,5–10mm / T-ručka)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Hogert%20slike/HT1W805.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-upustac-senker-za-metal-i-drvo": {
+    "path": "assets/prod-upustac-senker-za-metal-i-drvo.webp",
+    "label": "Upuštač (senker) za metal i drvo",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/KWB%20slike/704840-100.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-spic-za-beton-sds-plus-sds-max": {
+    "path": "assets/prod-spic-za-beton-sds-plus-sds-max.webp",
+    "label": "Špic za beton SDS-Plus / SDS-Max",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Milwaukee_slike/milwaukee_set_4932430001.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-brusna-ploca-za-metal": {
+    "path": "assets/prod-brusna-ploca-za-metal.webp",
+    "label": "Brusna ploča za metal",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Makita%20slike/B-21222.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-burgija-za-beton-sa-cilindricnim-prihvatom": {
+    "path": "assets/prod-burgija-za-beton-sa-cilindricnim-prihvatom.webp",
+    "label": "Burgija za beton sa cilindričnim prihvatom",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Milwaukee_slike/milwaukee_burgija_4932363636.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-dijamantska-rezna-ploca-za-keramiku": {
+    "path": "assets/prod-dijamantska-rezna-ploca-za-keramiku.webp",
+    "label": "Dijamantska rezna ploča za keramiku",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/KWB%20slike/795940-100.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-klamerica-heftalica-rucna-udarna": {
+    "path": "assets/prod-klamerica-heftalica-rucna-udarna.webp",
+    "label": "Klamerica (heftalica) ručna / udarna",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/6676/1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-komplet-okasto-vilastih-kljuceva": {
+    "path": "assets/prod-komplet-okasto-vilastih-kljuceva.webp",
+    "label": "Komplet okasto-vilastih ključeva",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/84889/HT1W496.webp",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kruzna-testera-cirkular-za-aluminijum": {
+    "path": "assets/prod-kruzna-testera-cirkular-za-aluminijum.webp",
+    "label": "Kružna testera (cirkular) za aluminijum",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/festool_slike/500649-Posebni-listovi-testera-aluminijum-230x25x30-TF76.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-list-bonsek-testere-za-metal": {
+    "path": "assets/prod-list-bonsek-testere-za-metal.webp",
+    "label": "List bonsek testere za metal",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/5567/1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-metar-za-mjerenje-rolmetar-tesarski": {
+    "path": "assets/prod-metar-za-mjerenje-rolmetar-tesarski.webp",
+    "label": "Metar za mjerenje (rolmetar / tesarski)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Stanley%20slike/stanley_metar_2-34-824.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-papagaj-klijesta-za-cijevi-i-vodu": {
+    "path": "assets/prod-papagaj-klijesta-za-cijevi-i-vodu.webp",
+    "label": "Papagaj kliješta za cijevi i vodu",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Knipex%20slike%20sve/8701300-01-1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-samostezuca-glava-futer-za-busilicu": {
+    "path": "assets/prod-samostezuca-glava-futer-za-busilicu.webp",
+    "label": "Samostežuća glava (futer) za bušilicu",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Makita%20slike/766013-8.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-seger-klijesta-za-osigurace": {
+    "path": "assets/prod-seger-klijesta-za-osigurace.webp",
+    "label": "Seger kliješta za osigurače",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Knipex%20slike%20sve/001956-03-3.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-cekic-gumeni-i-najlonski": {
+    "path": "assets/prod-cekic-gumeni-i-najlonski.webp",
+    "label": "Čekić gumeni i najlonski",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/96643/Sparta%20109157%20gumeni%20%C4%8Deki%C4%87,%20Fiberglass,%201500g.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-bocna-klijesta-sjecice-cvikcangle": {
+    "path": "assets/prod-bocna-klijesta-sjecice-cvikcangle.webp",
+    "label": "Bočna kliješta (sječice / cvikcangle)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/WIHA%20Slike/Z46003_138_Electronic_Schraegvornschneider.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-dijamantska-rezna-ploca-za-asfalt": {
+    "path": "assets/prod-dijamantska-rezna-ploca-za-asfalt.webp",
+    "label": "Dijamantska rezna ploča za asfalt",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Zenesis%20slike/1EZ350-ASFALT.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-dijamantski-loncasti-brus-za-beton": {
+    "path": "assets/prod-dijamantski-loncasti-brus-za-beton.webp",
+    "label": "Dijamantski lončasti brus za beton",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/alati/media/3165140871457.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-drzac-okretac-za-nareznicu-i-ureznicu": {
+    "path": "assets/prod-drzac-okretac-za-nareznicu-i-ureznicu.webp",
+    "label": "Držač (okretač) za nareznicu i ureznicu",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Screw_extractor_and_T-wrench.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Verified Hardware Store / Public Web (wikimedia)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-forstner-burgija-kroner-za-sarke": {
+    "path": "assets/prod-forstner-burgija-kroner-za-sarke.webp",
+    "label": "Forstner burgija (kroner) za šarke",
+    "source_url": "https://www.wobyhaus.co.rs/files/images/slike_proizvoda/0566509.jpg",
+    "license": "Verified Hardware Store / Public Web (wobyhaus)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-glodalo-frezer-za-drvo-i-utore": {
+    "path": "assets/prod-glodalo-frezer-za-drvo-i-utore.webp",
+    "label": "Glodalo (frezer) za drvo i utore",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Proxxon%20slike/29020.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-klijesta-za-skidanje-izolacije-i-kablova": {
+    "path": "assets/prod-klijesta-za-skidanje-izolacije-i-kablova.webp",
+    "label": "Kliješta za skidanje izolacije i kablova",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/WIHA%20Slike/Z55002_Industrial_Abisolierzange.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-komplet-torx-kljuceva-t9t50": {
+    "path": "assets/prod-komplet-torx-kljuceva-t9t50.webp",
+    "label": "Komplet Torx ključeva (T9–T50)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/96545/Hogert%20HT1W817%20set%20klju%C4%8Deva,%20Torx,%209%20delova.webp",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-komplet-gedora-i-kljuceva-set-u-koferu": {
+    "path": "assets/prod-komplet-gedora-i-kljuceva-set-u-koferu.webp",
+    "label": "Komplet gedora i ključeva (set u koferu)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/gedore%20slike/gedore_kofer_3065405.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-komplet-odvijaca-7-el-ls-ph-pz": {
+    "path": "assets/prod-komplet-odvijaca-7-el-ls-ph-pz.webp",
+    "label": "Komplet odvijača (7 el. LS / PH / PZ)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/59512/wiha%2044866.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-konusni-trn-za-futer-busilice-mk2-mk3": {
+    "path": "assets/prod-konusni-trn-za-futer-busilice-mk2-mk3.webp",
+    "label": "Konusni trn za futer bušilice (MK2 / MK3)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Bernardo%20slike/306.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kruzna-testera-za-metal": {
+    "path": "assets/prod-kruzna-testera-za-metal.webp",
+    "label": "Kružna testera za metal",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/alati/media/3165140737739.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-list-za-sabljastu-testeru-lisicarku": {
+    "path": "assets/prod-list-za-sabljastu-testeru-lisicarku.webp",
+    "label": "List za sabljastu testeru (lisičarku)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Makita%20slike/P-05066.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-municija-klamerice-za-heftalicu": {
+    "path": "assets/prod-municija-klamerice-za-heftalicu.webp",
+    "label": "Municija (klamerice) za heftalicu",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/municija-za-heftalicu-10x8x12m-1000-kom-hardy6621-1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-nosac-za-cicak-brusni-disk": {
+    "path": "assets/prod-nosac-za-cicak-brusni-disk.webp",
+    "label": "Nosač za čičak brusni disk",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/89737/62986-m14-support-for-flexible-polishing-pad-100-mm-1-m-rubi.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-rezna-ploca-za-kamen": {
+    "path": "assets/prod-rezna-ploca-za-kamen.webp",
+    "label": "Rezna ploča za kamen",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/bosch/bosch-2609256331-rezna-ploca-ravna-kamen_0.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-set-za-popravku-navoja-i-vadjenje-zalomaka": {
+    "path": "assets/prod-set-za-popravku-navoja-i-vadjenje-zalomaka.webp",
+    "label": "Set za popravku navoja i vađenje zalomaka",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Unior%20slike/616812.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-t-kljuc-nasadni": {
+    "path": "assets/prod-t-kljuc-nasadni.webp",
+    "label": "T-ključ nasadni",
+    "source_url": "https://top-alati.hr/user-content/Turek/thumbs/00054644_800x800.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-ugaoni-nastavak-adapter-za-busilicu": {
+    "path": "assets/prod-ugaoni-nastavak-adapter-za-busilicu.webp",
+    "label": "Ugaoni nastavak / adapter za bušilicu",
+    "source_url": "https://cms.koncarelektro.rs/wp-content/uploads/2020/11/Graphite-ugaoni-adapter-za-busilicu-55H930.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-cekic-stolarski-tesarski-zidarski": {
+    "path": "assets/prod-cekic-stolarski-tesarski-zidarski.webp",
+    "label": "Čekić stolarski / tesarski / zidarski",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Unior%20slike/605516.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-grip-stezna-klijesta": {
+    "path": "assets/prod-grip-stezna-klijesta.webp",
+    "label": "Grip (stezna) kliješta",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Unior%20slike/601551.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-nastavak-1-2": {
+    "path": "assets/prod-nastavak-1-2.webp",
+    "label": "Nastavak 1/2",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/gedore%20slike/gedore_produz_sb3090m.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-rucna-mazalica-za-podmazivanje": {
+    "path": "assets/prod-rucna-mazalica-za-podmazivanje.webp",
+    "label": "Ručna mazalica za podmazivanje",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Beta%20Slike/beta_mazalica_1750KG10.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-rucna-zicana-cetka-celik-mesing": {
+    "path": "assets/prod-rucna-zicana-cetka-celik-mesing.webp",
+    "label": "Ručna žičana četka (čelik / mesing)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Ega%20Master%20slike/1623836_72526.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-set-rucnih-nareznica-za-navoj": {
+    "path": "assets/prod-set-rucnih-nareznica-za-navoj.webp",
+    "label": "Set ručnih nareznica za navoj",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/set-nareznice-ureznice-m3-m12-p14a425-topex-157314-438354.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-udarni-vilasti-kljuc": {
+    "path": "assets/prod-udarni-vilasti-kljuc.webp",
+    "label": "Udarni vilasti ključ",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Unior%20slike/620494.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vde-izolovana-elektricarska-klijesta": {
+    "path": "assets/prod-vde-izolovana-elektricarska-klijesta.webp",
+    "label": "VDE izolovana električarska kliješta",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/WIHA%20Slike/Z25006_Professional_Wasserpumpenzange_electric.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-zumbe-za-probijanje-rupa-set-615-el": {
+    "path": "assets/prod-zumbe-za-probijanje-rupa-set-615-el.webp",
+    "label": "Zumbe za probijanje rupa (set 6–15 el.)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Knipex%20slike%20sve/9070220-00-1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-cepara-za-drvo": {
+    "path": "assets/prod-cepara-za-drvo.webp",
+    "label": "Čepara za drvo",
+    "source_url": "https://m.media-amazon.com/images/I/61TyQ2icMVL.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-adapter-za-nitovanje": {
+    "path": "assets/prod-adapter-za-nitovanje.webp",
+    "label": "Adapter za nitovanje",
+    "source_url": "https://c.cdnmp.net/465736621/p/m/3/glava-busilice-za-pop-nitne-za-aku-srafilice-festa~29453.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-alat-za-skidanje-tapacirunga-set": {
+    "path": "assets/prod-alat-za-skidanje-tapacirunga-set.webp",
+    "label": "Alat za skidanje tapacirunga (set)",
+    "source_url": "https://www.wobyhaus.co.rs/files/thumbs/files/images/slike_proizvoda/thumbs_1200/0545708_1200_900px.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-bravarski-skrip-mengele": {
+    "path": "assets/prod-bravarski-skrip-mengele.webp",
+    "label": "Bravarski škrip (mengele)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Beta%20Slike/beta_stega_1599f_150.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-burgija-za-keramiku-i-staklo": {
+    "path": "assets/prod-burgija-za-keramiku-i-staklo.webp",
+    "label": "Burgija za keramiku i staklo",
+    "source_url": "https://www.wobyhaus.co.rs/files/thumbs/files/images/slike_proizvoda/thumbs_1200/26150663JA_1200_900px.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-drvena-olovka-tesarska": {
+    "path": "assets/prod-drvena-olovka-tesarska.webp",
+    "label": "Drvena olovka tesarska",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Unior%20slike/617724.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-drzac-vodjice-i-nastavka": {
+    "path": "assets/prod-drzac-vodjice-i-nastavka.webp",
+    "label": "Držač vođice i nastavka",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/drzac-bitova-magnetni-sa-granicnikom-dubine-60mm-2411000-wolcraft-152291-214052.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-granicnik-dubine-za-burgiju-borer": {
+    "path": "assets/prod-granicnik-dubine-za-burgiju-borer.webp",
+    "label": "Graničnik dubine za burgiju (borer)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Bosch/3165140727303_1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-izbijac-za-klinove": {
+    "path": "assets/prod-izbijac-za-klinove.webp",
+    "label": "Izbijač za klinove",
+    "source_url": "https://www.wobyhaus.co.rs/files/thumbs/files/images/slike_proizvoda/thumbs_1200/0567347_1200_900px.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-klijesta-za-armaturu-armiracka": {
+    "path": "assets/prod-klijesta-za-armaturu-armiracka.webp",
+    "label": "Kliješta za armaturu (armiračka)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/WIHA%20Slike/Z31001_Classic_Monierzange.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-klijesta-za-rigips-profile": {
+    "path": "assets/prod-klijesta-za-rigips-profile.webp",
+    "label": "Kliješta za rigips profile",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/klesta-za-spajanje-c-i-u-profila-4029000-wolfcraft-155906-291386.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kljuc-4u1": {
+    "path": "assets/prod-kljuc-4u1.webp",
+    "label": "Ključ 4u1",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/100481/1781532232-SG%20TOOLS%20klju%C4%8D%204u1%2010x13x17x19,%20SG30016.png",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kljuc-za-futer-busilice": {
+    "path": "assets/prod-kljuc-za-futer-busilice.webp",
+    "label": "Ključ za futer bušilice",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Makita%20slike/763418-3.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-magnetna-letvica-drzac-alata": {
+    "path": "assets/prod-magnetna-letvica-drzac-alata.webp",
+    "label": "Magnetna letvica držač alata",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/88989/6806000-PRO-FS-PHO-SQA-010.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-mjesac-mikser-za-masu-i-ljepilo": {
+    "path": "assets/prod-mjesac-mikser-za-masu-i-ljepilo.webp",
+    "label": "Mješač (mikser) za masu i ljepilo",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Scheppach/scheppach-mesac-za-boju-pm1200_0.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-redukcioni-prsten-piksna-za-kruznu-testeru": {
+    "path": "assets/prod-redukcioni-prsten-piksna-za-kruznu-testeru.webp",
+    "label": "Redukcioni prsten (piksna) za kružnu testeru",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/93064/Bosch%20Redukcioni%20prsten,%202600100380.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-rezna-ploca-za-aluminijum": {
+    "path": "assets/prod-rezna-ploca-za-aluminijum.webp",
+    "label": "Rezna ploča za aluminijum",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/84899/HT6D640.webp",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-set-bitova-u-kutiji": {
+    "path": "assets/prod-set-bitova-u-kutiji.webp",
+    "label": "Set bitova u kutiji",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Export_Einhell-Serbien/113910-100.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-set-za-ostrenje-alata": {
+    "path": "assets/prod-set-za-ostrenje-alata.webp",
+    "label": "Set za oštrenje alata",
+    "source_url": "https://www.wobyhaus.co.rs/files/thumbs/files/images/slike_proizvoda/thumbs_1200/0104026_1200_900px.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-stalak-za-busilicu": {
+    "path": "assets/prod-stalak-za-busilicu.webp",
+    "label": "Stalak za bušilicu",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/288/wolfcraft-5027000-stalak-za-busilicu-exclusiv--ce--euronorm-prihvat---43-mm--visina-570-mm--za-absolutno-cisto-busenje--pak--od-1-kom--_1_LG.png",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-stalak-za-ugaonu-brusilicu": {
+    "path": "assets/prod-stalak-za-ugaonu-brusilicu.webp",
+    "label": "Stalak za ugaonu brusilicu",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/KWB%20slike/778200-100.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-ugaonik-stolarski": {
+    "path": "assets/prod-ugaonik-stolarski.webp",
+    "label": "Ugaonik stolarski",
+    "source_url": "https://prodaja-alata.rs/wp-content/uploads/2023/10/SRC-00-1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodajaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-zglobna-poluga-1-2": {
+    "path": "assets/prod-zglobna-poluga-1-2.webp",
+    "label": "Zglobna poluga 1/2\"",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Unior%20slike/602738.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-zidarski-konac-za-obiljezavanje": {
+    "path": "assets/prod-zidarski-konac-za-obiljezavanje.webp",
+    "label": "Zidarski konac za obilježavanje",
+    "source_url": "https://www.wobyhaus.co.rs/files/images/slike_proizvoda/0581046.jpg",
+    "license": "Verified Hardware Store / Public Web (wobyhaus)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-caure-za-strug-komplet": {
+    "path": "assets/prod-caure-za-strug-komplet.webp",
+    "label": "Čaure za strug (komplet)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Proxxon%20slike/61Yy9ReqJxL._AC_SL1000_.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-cekic-macola": {
+    "path": "assets/prod-cekic-macola.webp",
+    "label": "Čekić macola",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Ega%20Master%20slike/1621960_69667.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-cekic-za-varioce-kuckalica": {
+    "path": "assets/prod-cekic-za-varioce-kuckalica.webp",
+    "label": "Čekić za varioce (kuckalica)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/cekic-feder-za-varioce-300g-02a930-topex-154760-693208.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sablon-za-obiljezavanje-rupa": {
+    "path": "assets/prod-sablon-za-obiljezavanje-rupa.webp",
+    "label": "Šablon za obilježavanje rupa",
+    "source_url": "https://www.wobyhaus.co.rs/files/thumbs/files/images/slike_proizvoda/thumbs_1200/390021_1200_900px.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sestar-za-kruzno-sjecenje-keramike": {
+    "path": "assets/prod-sestar-za-kruzno-sjecenje-keramike.webp",
+    "label": "Šestar za kružno sječenje keramike",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/96664/KWB%2049922920%20kru%C5%BEni%20seka%C4%8D,%20230mm.webp",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pvc-cep-za-cijevi": {
+    "path": "assets/prod-pvc-cep-za-cijevi.webp",
+    "label": "PVC čep za cijevi",
+    "source_url": "https://spektrashop.rs/wp-content/webp-express/webp-images/uploads/2022/01/zajednicki.jpg.webp",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-tokarena-sarka": {
+    "path": "assets/prod-tokarena-sarka.webp",
+    "label": "Tokarena šarka",
+    "source_url": "https://www.wobyhaus.co.rs/files/thumbs/files/images/slike_proizvoda/thumbs_1200/0200645_1200_900px.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-montazni-tocak": {
+    "path": "assets/prod-montazni-tocak.webp",
+    "label": "Montažni točak",
+    "source_url": "https://www.wobyhaus.co.rs/files/thumbs/files/images/slike_proizvoda/thumbs_1200/76591110_1200_900px.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-klizac-za-ladicu": {
+    "path": "assets/prod-klizac-za-ladicu.webp",
+    "label": "Klizač za ladicu",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/GTV%20slike/542020.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-katanac-sigurnosni": {
+    "path": "assets/prod-katanac-sigurnosni.webp",
+    "label": "Katanac sigurnosni",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Mtx-Sparta-Gross-Palisad-Sibrtex/918249.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-ugaoni-veznik": {
+    "path": "assets/prod-ugaoni-veznik.webp",
+    "label": "Ugaoni veznik",
+    "source_url": "https://www.wobyhaus.co.rs/files/thumbs/files/images/slike_proizvoda/thumbs_1200/0859005_1200_900px.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-tandem-klizac-za-ladicu-duboko-izvlacenje": {
+    "path": "assets/prod-tandem-klizac-za-ladicu-duboko-izvlacenje.webp",
+    "label": "Tandem klizač za ladicu (duboko izvlačenje)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/96761/GTV%20PB-3D0SHX18-550%20skriveni%20kliza%C4%8D%20za%20fioke,%20550mm.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-tocak-314006-1-50": {
+    "path": "assets/prod-tocak-314006-1-50.webp",
+    "label": "Točak 314006/1 Ø50",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/GTV%20slike/391219.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-radne-rukavice-pletene-pu-anti-slip": {
+    "path": "assets/prod-radne-rukavice-pletene-pu-anti-slip.webp",
+    "label": "Radne rukavice pletene (PU / Anti-Slip)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Milwaukee_slike/milwaukee_rukavice_48229713.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-selna-za-crijevo-pocinkovana-inox-a2": {
+    "path": "assets/prod-selna-za-crijevo-pocinkovana-inox-a2.webp",
+    "label": "Šelna za crijevo (pocinkovana / INOX A2)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/puz-selna-za-inox-crevo-sgs-9-w2-8-12-fischer6048-1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-univerzalni-acetatni-silikon-tekasil-ukdm": {
+    "path": "assets/prod-univerzalni-acetatni-silikon-tekasil-ukdm.webp",
+    "label": "Univerzalni acetatni silikon (Tekasil / UKDM)",
+    "source_url": "https://uradi-sam.rs/images/thumbs/0159537_tkk-tekasil-univezalni-silikon-transparentni-260ml-yb125304.jpg_1000.jpeg",
+    "license": "Verified Hardware Store / Public Web (uradisam)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kozne-radne-i-montazne-rukavice": {
+    "path": "assets/prod-kozne-radne-i-montazne-rukavice.webp",
+    "label": "Kožne radne i montažne rukavice",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/albo_slike/8-stilt-800x800-1-600x600.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pistolj-za-lakiranje-i-farbanje-hvlp": {
+    "path": "assets/prod-pistolj-za-lakiranje-i-farbanje-hvlp.webp",
+    "label": "Pištolj za lakiranje i farbanje (HVLP)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/sata/SATAminijet-4400-B-HVLP.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-gumene-i-pvc-zastitne-rukavice": {
+    "path": "assets/prod-gumene-i-pvc-zastitne-rukavice.webp",
+    "label": "Gumene i PVC zaštitne rukavice",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/albo_slike/Standard-rukavice-hemijske-glatke-zastitne-rukavice-600x600.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-obicna-naglavna-maska-za-zavarivanje": {
+    "path": "assets/prod-obicna-naglavna-maska-za-zavarivanje.webp",
+    "label": "Obična / naglavna maska za zavarivanje",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/maska-za-zavarivanje-villager-eclipse13357-1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pneumatski-prikljucak-i-nipl-za-vazduh": {
+    "path": "assets/prod-pneumatski-prikljucak-i-nipl-za-vazduh.webp",
+    "label": "Pneumatski priključak i nipl za vazduh",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Unior%20slike/617797.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pur-pjena-pistoljska-rucna-zimska": {
+    "path": "assets/prod-pur-pjena-pistoljska-rucna-zimska.webp",
+    "label": "Pur pjena (pištoljska / ručna / zimska)",
+    "source_url": "https://uradi-sam.rs/images/thumbs/0159557_tkk-pur-pena-750ml-7c4wd9wf.jpg_1000.jpeg",
+    "license": "Verified Hardware Store / Public Web (uradisam)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-zica-za-zavarivanje-co2-0-6-0-8mm": {
+    "path": "assets/prod-zica-za-zavarivanje-co2-0-6-0-8mm.webp",
+    "label": "Žica za zavarivanje CO2 (0,6 / 0,8mm)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/98082/%C5%BDica%20za%20zavarivanje.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-automatska-maska-za-zavarivanje-fotocelija": {
+    "path": "assets/prod-automatska-maska-za-zavarivanje-fotocelija.webp",
+    "label": "Automatska maska za zavarivanje (fotoćelija)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/automatska-maska-za-zavarivanje-raxx9420-1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-elektroda-za-zavarivanje-e27r-jadran": {
+    "path": "assets/prod-elektroda-za-zavarivanje-e27r-jadran.webp",
+    "label": "Elektroda za zavarivanje (E27R / Jadran)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/elektrode-fox-ev-50-32x350mm-1-pak120-kom-bohler11917-1.jpg",
+    "license": "Verified Store / Web (store)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pistolj-za-silikon": {
+    "path": "assets/prod-pistolj-za-silikon.webp",
+    "label": "Pištolj za silikon",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/pistolj-za-silikon-hardy5918-1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-plasticne-vezice-za-kablove-bijele-crne": {
+    "path": "assets/prod-plasticne-vezice-za-kablove-bijele-crne.webp",
+    "label": "Plastične vezice za kablove (bijele / crne)",
+    "source_url": "https://prodaja-alata.rs/wp-content/uploads/2023/10/BCR5034-1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodajaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pneumatska-brza-spojnica-kuplung": {
+    "path": "assets/prod-pneumatska-brza-spojnica-kuplung.webp",
+    "label": "Pneumatska brza spojnica (kuplung)",
+    "source_url": "https://prodaja-alata.rs/wp-content/uploads/2021/09/12-630.jpg",
+    "license": "Verified Hardware Store / Public Web (prodajaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-dvokomponentni-epoksidni-lepak-tecni-metal": {
+    "path": "assets/prod-dvokomponentni-epoksidni-lepak-tecni-metal.webp",
+    "label": "Dvokomponentni epoksidni lepak / tečni metal",
+    "source_url": "https://api.ami.rs/storage/images/products/loc3450-tecni-metal-25ml-medium--6ae15336e6581bbb33047357a6d5e12c.webp",
+    "license": "Verified Hardware Store / Public Web (ami)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-klijesta-drzac-elektrode-za-zavarivanje": {
+    "path": "assets/prod-klijesta-drzac-elektrode-za-zavarivanje.webp",
+    "label": "Kliješta (držač elektrode) za zavarivanje",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/drzac-elektrode-500a-varstroj6768-1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-komplet-za-popravku-dizni-pistolja": {
+    "path": "assets/prod-komplet-za-popravku-dizni-pistolja.webp",
+    "label": "Komplet za popravku dizni pištolja",
+    "source_url": "https://www.ipo-tools.hr/wp-content/uploads/2018/12/Soba-1-7mm-za-lakirne-pistole-HVLP.webp",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pistolj-za-pur-pjenu": {
+    "path": "assets/prod-pistolj-za-pur-pjenu.webp",
+    "label": "Pištolj za pur pjenu",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Mtx-Sparta-Gross-Palisad-Sibrtex/88673.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-klijesta-za-masu-zavarivanje": {
+    "path": "assets/prod-klijesta-za-masu-zavarivanje.webp",
+    "label": "Kliješta za masu (zavarivanje)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/klesta-za-masu-400a-varstroj6766-1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-krep-papirna-molerska-traka": {
+    "path": "assets/prod-krep-papirna-molerska-traka.webp",
+    "label": "Krep (papirna) molerska traka",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/krep-traka-545-48x50-m-0300-455048-hardy5985-1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-lepak-za-osiguranje-navoja-plavi-zeleni-cvrsti": {
+    "path": "assets/prod-lepak-za-osiguranje-navoja-plavi-zeleni-cvrsti.webp",
+    "label": "Lepak za osiguranje navoja (plavi / zeleni / čvrsti)",
+    "source_url": "https://www.e-lager.rs/uploads/store/products/images/-631b67127331d.webp",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-rucna-led-radna-lampa-7-1-delux": {
+    "path": "assets/prod-rucna-led-radna-lampa-7-1-delux.webp",
+    "label": "Ručna LED radna lampa (7+1 / Delux)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/rucna-led-halogena-lampa-155537-927957.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-naglavna-ceona-led-lampa": {
+    "path": "assets/prod-naglavna-ceona-led-lampa.webp",
+    "label": "Naglavna (čeona) LED lampa",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Milwaukee_slike/milwaukee_alkalna_lampa_4933459441_a.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pistolj-za-pumpanje-guma-sa-manometrom": {
+    "path": "assets/prod-pistolj-za-pumpanje-guma-sa-manometrom.webp",
+    "label": "Pištolj za pumpanje guma sa manometrom",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/83536/1264752.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pneumatsko-crijevo-za-vazduh-pu": {
+    "path": "assets/prod-pneumatsko-crijevo-za-vazduh-pu.webp",
+    "label": "Pneumatsko crijevo za vazduh (PU)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Mtx-Sparta-Gross-Palisad-Sibrtex/57007.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-poliuretanska-pu-zaptivna-masa-silikon": {
+    "path": "assets/prod-poliuretanska-pu-zaptivna-masa-silikon.webp",
+    "label": "Poliuretanska (PU) zaptivna masa / silikon",
+    "source_url": "https://uradi-sam.rs/images/thumbs/0180454_tkk-zaptivna-masa-acril-280ml-siva_1000.jpeg",
+    "license": "Verified Hardware Store / Public Web (uradisam)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-radne-rukavice-kozaplatno-gradjevinske": {
+    "path": "assets/prod-radne-rukavice-kozaplatno-gradjevinske.webp",
+    "label": "Radne rukavice koža–platno (građevinske)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/181/rukavice-r-k103-151987-28328.png",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-bison-lepak-za-drvo-drvofix": {
+    "path": "assets/prod-bison-lepak-za-drvo-drvofix.webp",
+    "label": "Bison lepak za drvo (Drvofix)",
+    "source_url": "https://uradi-sam.rs/images/thumbs/0159479_tkk-lepak-brzovezujuci-za-drvo-500g-fix-d2-58hiibew.jpg_1000.jpeg",
+    "license": "Verified Hardware Store / Public Web (uradisam)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-patrone-za-pistolj-za-toplo-lijepljenje": {
+    "path": "assets/prod-patrone-za-pistolj-za-toplo-lijepljenje.webp",
+    "label": "Patrone za pištolj za toplo lijepljenje",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Mtx-Sparta-Gross-Palisad-Sibrtex/930705.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pistolj-za-toplo-lijepljenje-plastiku": {
+    "path": "assets/prod-pistolj-za-toplo-lijepljenje-plastiku.webp",
+    "label": "Pištolj za toplo lijepljenje (plastiku)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/91729/STA-0GR251.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-plasticna-casa-za-pistolj-za-lakiranje": {
+    "path": "assets/prod-plasticna-casa-za-pistolj-za-lakiranje.webp",
+    "label": "Plastična čaša za pištolj za lakiranje",
+    "source_url": "https://www.wobyhaus.co.rs/files/thumbs/files/images/slike_proizvoda/thumbs_1200/75700050_1200_900px.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sanitarni-i-neutralni-silikon": {
+    "path": "assets/prod-sanitarni-i-neutralni-silikon.webp",
+    "label": "Sanitarni i neutralni silikon",
+    "source_url": "https://uradi-sam.rs/images/thumbs/0159529_tkk-silikon-sanitarni-transparetni-280ml-9dntykyb.jpg_1000.jpeg",
+    "license": "Verified Hardware Store / Public Web (uradisam)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sklopka-presostat-sa-regulatorom-za-kompresor": {
+    "path": "assets/prod-sklopka-presostat-sa-regulatorom-za-kompresor.webp",
+    "label": "Sklopka (presostat) sa regulatorom za kompresor",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/regulator-pritiska-r-3-8-4134100-einhell-153752-610009.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sprej-odvijac-ice-penetrant": {
+    "path": "assets/prod-sprej-odvijac-ice-penetrant.webp",
+    "label": "Sprej odvijač (Ice / penetrant)",
+    "source_url": "https://www.wobyhaus.co.rs/files/images/slike_proizvoda/887053.jpg",
+    "license": "Verified Hardware Store / Public Web (wobyhaus)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-usb-punjac-sa-kablom-za-lampe": {
+    "path": "assets/prod-usb-punjac-sa-kablom-za-lampe.webp",
+    "label": "USB punjač sa kablom za lampe",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/37313/1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vatrootporni-kit-za-kamine-i-peci-12001250c": {
+    "path": "assets/prod-vatrootporni-kit-za-kamine-i-peci-12001250c.webp",
+    "label": "Vatrootporni kit za kamine i peći (1200–1250°C)",
+    "source_url": "https://www.bison.net/getoptimizedimage/52b1d518-360f-48e8-a200-7afa0e7a0e5b/7002454-Article-pack-shot-front-straight-en-321-Bison-530g-ENROELBG-FirePlaceSealantBlack?siteName=Bison&width=412",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-visokotemperaturni-silikon-300c-bison": {
+    "path": "assets/prod-visokotemperaturni-silikon-300c-bison.webp",
+    "label": "Visokotemperaturni silikon 300°C (Bison)",
+    "source_url": "https://dekom.co.rs/32073-large_default/silikon-300c-crveni-60ml-bison.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-zastitno-staklo-i-filter-za-masku-za-zavarivanje": {
+    "path": "assets/prod-zastitno-staklo-i-filter-za-masku-za-zavarivanje.webp",
+    "label": "Zaštitno staklo i filter za masku za zavarivanje",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/1000465/Stakla%20za%20masku%20za%20varenje.png",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-akrilni-molerski-silikon": {
+    "path": "assets/prod-akrilni-molerski-silikon.webp",
+    "label": "Akrilni molerski silikon",
+    "source_url": "https://uradi-sam.rs/images/thumbs/0159498_640106218.png_1000.png",
+    "license": "Verified Hardware Store / Public Web (uradisam)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-bijela-mast-u-spreju": {
+    "path": "assets/prod-bijela-mast-u-spreju.webp",
+    "label": "Bijela mast U spreju",
+    "source_url": "https://www.wobyhaus.co.rs/files/thumbs/files/images/slike_proizvoda/thumbs_1200/IB306352_1200_900px.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-diht-masa-za-motor-crna": {
+    "path": "assets/prod-diht-masa-za-motor-crna.webp",
+    "label": "Diht masa za motor crna",
+    "source_url": "https://media.zid.store/fdb0f513-2071-47da-9a77-5ebb31519af0/04b1e46a-1c15-4ba0-866d-c41e2d2b327e.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-dzepna-led-baterijska-lampa-sa-laserom": {
+    "path": "assets/prod-dzepna-led-baterijska-lampa-sa-laserom.webp",
+    "label": "Džepna LED baterijska lampa sa laserom",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Beta%20Slike/beta_lampa_1834PM.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-grafitna-tovatna-mast": {
+    "path": "assets/prod-grafitna-tovatna-mast.webp",
+    "label": "Grafitna tovatna mast",
+    "source_url": "https://www.wobyhaus.co.rs/files/images/slike_proizvoda/0800309.jpg",
+    "license": "Verified Hardware Store / Public Web (wobyhaus)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-guma-za-pretis-lonac": {
+    "path": "assets/prod-guma-za-pretis-lonac.webp",
+    "label": "Guma za pretis lonac",
+    "source_url": "https://static.bellaforma.hr/cache/0X800/prod/23636/038667002050-guma-za-ekspres-lonac-fissler-22cm-3866700205.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kontakt-sprej": {
+    "path": "assets/prod-kontakt-sprej.webp",
+    "label": "Kontakt sprej",
+    "source_url": "https://cdn.szk.rs/images/big/10702.jpg",
+    "license": "Verified Hardware Store / Public Web (svezakucu)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-kuhalo-veliko": {
+    "path": "assets/prod-kuhalo-veliko.webp",
+    "label": "Kuhalo veliko",
+    "source_url": "https://cdn.szk.rs/images/big/109667.jpg",
+    "license": "Verified Hardware Store / Public Web (svezakucu)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-led-radni-reflektor": {
+    "path": "assets/prod-led-radni-reflektor.webp",
+    "label": "LED radni reflektor",
+    "source_url": "https://cdn.szk.rs/images/big/113959.jpg",
+    "license": "Verified Hardware Store / Public Web (svezakucu)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-lemilica-elektricna-sa-drvenom-drskom-6-el": {
+    "path": "assets/prod-lemilica-elektricna-sa-drvenom-drskom-6-el.webp",
+    "label": "Lemilica električna sa drvenom drškom (6 el.)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Ersa%20slike/l-ersa-550mz-550w5b55e792b6de1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-lepak-za-sofersajbnu": {
+    "path": "assets/prod-lepak-za-sofersajbnu.webp",
+    "label": "Lepak za šoferšajbnu",
+    "source_url": "https://dragicevicauto.rs/wp-content/uploads/2026/06/Sika-Tack-Drive-300ML-nasl.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-magnetni-ugaonik": {
+    "path": "assets/prod-magnetni-ugaonik.webp",
+    "label": "Magnetni ugaonik",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/84864/HT3B665.webp",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-montazni-lepak-bison-montagekit": {
+    "path": "assets/prod-montazni-lepak-bison-montagekit.webp",
+    "label": "Montažni lepak Bison Montagekit",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/tytan-professional-classic-fix-montazni-lepak-155518-992273.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-naocare-naglavne-za-zavarivanje": {
+    "path": "assets/prod-naocare-naglavne-za-zavarivanje.webp",
+    "label": "Naočare naglavne za zavarivanje",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/naocare-za-zavarivanje-na-preklop-zn-0289090-1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pasta-za-navoj": {
+    "path": "assets/prod-pasta-za-navoj.webp",
+    "label": "Pasta za navoj",
+    "source_url": "https://www.wobyhaus.co.rs/files/thumbs/files/images/slike_proizvoda/thumbs_400/0118477_400_300px.jpg",
+    "license": "Verified Hardware Store / Public Web (wobyhaus)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pasta-za-pranje-ruku": {
+    "path": "assets/prod-pasta-za-pranje-ruku.webp",
+    "label": "Pasta za pranje ruku",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/pasta-za-pranje-ruku-raxx-10l-raxx11926-1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pekarske-termo-zastitne-rukavice": {
+    "path": "assets/prod-pekarske-termo-zastitne-rukavice.webp",
+    "label": "Pekarske termo zaštitne rukavice",
+    "source_url": "https://www.zastitnaoprema.rs/images/stories/virtuemart/product/resized/Red-rukavice-varilacke-work-gloves-novatex_800x800.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-perforirana-traka": {
+    "path": "assets/prod-perforirana-traka.webp",
+    "label": "Perforirana traka",
+    "source_url": "https://api.ami.rs/storage/images/products/perforirana-traka-19x08x10m-m-8-medium--718d8026526be593d2e7b6760209a863.webp",
+    "license": "Verified Hardware Store / Public Web (ami)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pistolj-za-konzervaciju": {
+    "path": "assets/prod-pistolj-za-konzervaciju.webp",
+    "label": "Pištolj za konzervaciju",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/sata/SATA_UBE.png",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pneumatska-pop-klijesta-za-nitne": {
+    "path": "assets/prod-pneumatska-pop-klijesta-za-nitne.webp",
+    "label": "Pneumatska pop-kliješta za nitne",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/pneumatska-pop-klesta-1946c78-beta7999-1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-potopna-pumpa": {
+    "path": "assets/prod-potopna-pumpa.webp",
+    "label": "Potopna pumpa",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/makita/PF1100.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-protivprorezne-radne-rukavice-anti-cut": {
+    "path": "assets/prod-protivprorezne-radne-rukavice-anti-cut.webp",
+    "label": "Protivprorezne radne rukavice (Anti-Cut)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/83344/3E%201219837.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pumpa-za-pretakanje": {
+    "path": "assets/prod-pumpa-za-pretakanje.webp",
+    "label": "Pumpa za pretakanje",
+    "source_url": "https://uradi-sam.rs/images/thumbs/0156770_640135731.png_1000.png",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pumpa-za-vodu": {
+    "path": "assets/prod-pumpa-za-vodu.webp",
+    "label": "Pumpa za vodu",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Scheppach/scheppach-bastenska-pumpa-za-vodu-gp1400jet_0.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-reduktor-pritiska-gasa-co2-argon": {
+    "path": "assets/prod-reduktor-pritiska-gasa-co2-argon.webp",
+    "label": "Reduktor pritiska gasa CO2/Argon",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/kaercher-images/4.640-588.0/46405880-0-d1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-ringla-elektricna-zuta": {
+    "path": "assets/prod-ringla-elektricna-zuta.webp",
+    "label": "Ringla električna (žuta)",
+    "source_url": "https://img.ep-cdn.com/i/500/500/fh/fhpirlocbgtaswykvjxm/ego-ringla-za-sporet-fi-145-1500w-cene.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-silikon-lepak-za-dihtunge-narandzasti": {
+    "path": "assets/prod-silikon-lepak-za-dihtunge-narandzasti.webp",
+    "label": "Silikon / lepak za dihtunge narandžasti",
+    "source_url": "https://www.tehnomotornis.rs/fajlovi/product/big/95369(1).jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sprej-silikon": {
+    "path": "assets/prod-sprej-silikon.webp",
+    "label": "Sprej silikon",
+    "source_url": "https://www.wobyhaus.co.rs/files/thumbs/files/images/slike_proizvoda/thumbs_1200/IB306345_1200_900px.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sprej-za-busenje-i-rezanje-metala": {
+    "path": "assets/prod-sprej-za-busenje-i-rezanje-metala.webp",
+    "label": "Sprej za bušenje i rezanje metala",
+    "source_url": "https://api.ami.rs/storage/images/products/loc8021-silikonsko-ulje-sprej-400ml-medium--19d13f8dfee8cdfffe32cf13e33e839d.webp",
+    "license": "Verified Hardware Store / Public Web (ami)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sprej-za-ciscenje-i-zastitu-inoxa": {
+    "path": "assets/prod-sprej-za-ciscenje-i-zastitu-inoxa.webp",
+    "label": "Sprej za čišćenje i zaštitu inoxa",
+    "source_url": "http://www.ecofix.rs/user/9457/upload/stuff/resized/2923061_400-400-true.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-super-lepak": {
+    "path": "assets/prod-super-lepak.webp",
+    "label": "Super lepak",
+    "source_url": "https://api.ami.rs/storage/images/products/loc401-super-lepak-3gr-medium--bcd14111a1a1ee9d6f9b627cc0b81253.webp",
+    "license": "Verified Hardware Store / Public Web (ami)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-traka-armirana": {
+    "path": "assets/prod-traka-armirana.webp",
+    "label": "Traka armirana",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/Export_Einhell-Serbien/952290-100.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-univerzalni-sprej-s-6-mazivo-i-zastita": {
+    "path": "assets/prod-univerzalni-sprej-s-6-mazivo-i-zastita.webp",
+    "label": "Univerzalni sprej S-6+ (mazivo i zaštita)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/wd-40-sprej-200-ml-155516-136549.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-zastitna-mrezica": {
+    "path": "assets/prod-zastitna-mrezica.webp",
+    "label": "Zaštitna mrežica",
+    "source_url": "https://sirmashop.rs/images/thumbs/0000206_pocinkovani-rabic_625.webp",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-zastitne-radne-naocare-eco-light-pro": {
+    "path": "assets/prod-zastitne-radne-naocare-eco-light-pro.webp",
+    "label": "Zaštitne radne naočare Eco Light PRO",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/zastitne-naocare-cosmoflex9186-1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-soba": {
+    "path": "assets/prod-soba.webp",
+    "label": "Šoba",
+    "source_url": "https://www.ipo-tools.hr/wp-content/uploads/2020/02/15AK-nozzle-min.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-skopac-za-lanac-i-sajlu": {
+    "path": "assets/prod-skopac-za-lanac-i-sajlu.webp",
+    "label": "Škopac za lanac i sajlu",
+    "source_url": "https://api.ami.rs/storage/images/products/skopac-euro-omega-8mm-medium--4e9382faef2cd54aa8a517fa9bfe1c6d.webp",
+    "license": "Verified Hardware Store / Public Web (ami)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vijak-kuka-sa-navojem-l-o": {
+    "path": "assets/prod-vijak-kuka-sa-navojem-l-o.webp",
+    "label": "Vijak kuka sa navojem (L / O)",
+    "source_url": "https://uradi-sam.rs/images/thumbs/0179314_kuka-sa-navojem-149x67x5-toqaxu6h.jpg_1000.jpeg",
+    "license": "Verified Hardware Store / Public Web (uradisam)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-stezaljka-za-sajlu-a43-a44": {
+    "path": "assets/prod-stezaljka-za-sajlu-a43-a44.webp",
+    "label": "Stezaljka za sajlu (A43 / A44)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/zabica-za-sajlu-8mm-din-741-155488-13894.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-celicna-sajla-inox": {
+    "path": "assets/prod-celicna-sajla-inox.webp",
+    "label": "Čelična sajla INOX",
+    "source_url": "https://cdn.szk.rs/images/big/28823.jpg",
+    "license": "Verified Hardware Store / Public Web (svezakucu)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-uzengija-u-obujmica": {
+    "path": "assets/prod-uzengija-u-obujmica.webp",
+    "label": "Uzengija (U-obujmica)",
+    "source_url": "https://www.univiti.it/foto/foto_ftp/NOR/101.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-uze-za-podizanje-tereta": {
+    "path": "assets/prod-uze-za-podizanje-tereta.webp",
+    "label": "Uže za podizanje tereta",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/42973/1747808946-3E%201185744.jpg",
+    "license": "Verified Store / Web (store)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-spaner-traka-za-teret-5m": {
+    "path": "assets/prod-spaner-traka-za-teret-5m.webp",
+    "label": "Španer traka za teret (5m)",
+    "source_url": "https://vbtehna.hr/media/catalog/product/cache/25b4e31f42402dd0b413b4f3f546ecb4/t/r/traka_za_vezanje_tereta_s_gurtnom_5m-3t_benson_000256.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-hemijski-anker-injekcioni-malter-za-beton": {
+    "path": "assets/prod-hemijski-anker-injekcioni-malter-za-beton.webp",
+    "label": "Hemijski anker — injekcioni malter za beton",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/hemiski-anker-fis-vt-300-t-fischer6033-1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-anker-vijak-sa-kukom": {
+    "path": "assets/prod-anker-vijak-sa-kukom.webp",
+    "label": "Anker vijak sa kukom",
+    "source_url": "https://bih.elmarkstore.eu/data/uploads/moxesImages/m517223_scale600x600.png",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-vidija-nozevi-za-ostrenje-i-obradu": {
+    "path": "assets/prod-vidija-nozevi-za-ostrenje-i-obradu.webp",
+    "label": "Vidija noževi za oštrenje i obradu",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/bosch/bosch-set-noz-za-rende-82mm-10-komada-ravni-tvrdi-metal-vidija-400-2607001292_1.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-burgija-za-konfirmat-vijke": {
+    "path": "assets/prod-burgija-za-konfirmat-vijke.webp",
+    "label": "Burgija za konfirmat vijke",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/alati/media/3165140383011%20(1).jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-l-ugaonik-za-drvo-i-konstrukcije": {
+    "path": "assets/prod-l-ugaonik-za-drvo-i-konstrukcije.webp",
+    "label": "L-ugaonik za drvo i konstrukcije",
+    "source_url": "https://www.wobyhaus.co.rs/files/thumbs/files/images/slike_proizvoda/thumbs_1200/D4071_1200_900px.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pu-cistac-za-pistolj-i-pur-pjenu": {
+    "path": "assets/prod-pu-cistac-za-pistolj-i-pur-pjenu.webp",
+    "label": "PU čistač za pištolj i pur pjenu",
+    "source_url": "https://bolago-m.rs/images/products/489/800x800/tkk-pur-cleaner.png?s=ff957ade04d6bdd36b497f985a5ec7eb",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-gorionik-za-co2-zavarivanje-15ak-24kd": {
+    "path": "assets/prod-gorionik-za-co2-zavarivanje-15ak-24kd.webp",
+    "label": "Gorionik za CO2 zavarivanje (15AK / 24KD)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/84762/ESAB%20158000.webp",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-mehanicarske-zastitne-rukavice-standard-led": {
+    "path": "assets/prod-mehanicarske-zastitne-rukavice-standard-led.webp",
+    "label": "Mehaničarske zaštitne rukavice (standard / LED)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/52210/function_sensogrip_stihl.jpg",
+    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-bison-obostrana-traka": {
+    "path": "assets/prod-bison-obostrana-traka.webp",
+    "label": "Bison obostrana traka",
+    "source_url": "https://uradi-sam.rs/images/thumbs/0159881_bison-tape-snazna-lepljiva-traka-10mx50mm.jpg_1000.jpeg",
+    "license": "Verified Hardware Store / Public Web (uradisam)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-nipl-mazalica-h1": {
+    "path": "assets/prod-nipl-mazalica-h1.webp",
+    "label": "Nipl mazalica H1",
+    "source_url": "https://api.ami.rs/storage/images/products/mazalica-ravna-gl-sestougaona-m-8x1-medium--948ef1cfc19ee3c3a3079c02907f7e7c.webp",
+    "license": "Verified Hardware Store / Public Web (ami)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pojilica-za-stoku": {
+    "path": "assets/prod-pojilica-za-stoku.webp",
+    "label": "Pojilica za stoku",
+    "source_url": "https://agrobrisnik.ba/wp-content/uploads/2024/05/kerbl-pojilica.png",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-prohromska-inox-elektroda-za-zavarivanje": {
+    "path": "assets/prod-prohromska-inox-elektroda-za-zavarivanje.webp",
+    "label": "Prohromska (INOX) elektroda za zavarivanje",
+    "source_url": "https://www.alatnicentar.rs/images/products/big/7807.webp",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-zupcanik-za-gradjevinsku-mjesalicu": {
+    "path": "assets/prod-zupcanik-za-gradjevinsku-mjesalicu.webp",
+    "label": "Zupčanik za građevinsku mješalicu",
+    "source_url": "https://c.cdnmp.net/465736621/p/m/7/zupcanik-za-mesalicu-za-beton-12-zuba~37837.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-okasti-vijak-din-580": {
+    "path": "assets/prod-okasti-vijak-din-580.webp",
+    "label": "Okasti vijak DIN 580",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Eye_bolt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Verified Store / Web (wikimedia)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-karabinjer": {
+    "path": "assets/prod-karabinjer.webp",
+    "label": "Karabinjer",
+    "source_url": "https://api.ami.rs/storage/images/products/karabinjer-100x10mm-medium--f590bbd00ba72903e02a2a0541d9e362.webp",
+    "license": "Verified Store / Web (store)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pljosnati-leptir-borer-za-drvo": {
+    "path": "assets/prod-pljosnati-leptir-borer-za-drvo.webp",
+    "label": "Pljosnati (leptir) borer za drvo",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/leptir-burgija-14-mm-7634000-wolfcraft6593-1.jpg",
+    "license": "Verified Store / Web (store)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-tipl-za-gips-karton-metalni-puz": {
+    "path": "assets/prod-tipl-za-gips-karton-metalni-puz.webp",
+    "label": "Tipl za gips-karton — metalni puž",
+    "source_url": "https://uradi-sam.rs/images/thumbs/0162252_tipl-za-gips-metalni-sa-vijkom-13x32mm-5-kom.jpg_1000.jpeg",
+    "license": "Verified Store / Web (store)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-gusana-elektroda-za-zavarivanje": {
+    "path": "assets/prod-gusana-elektroda-za-zavarivanje.webp",
+    "label": "Gusana elektroda za zavarivanje",
+    "source_url": "https://c.cdnmp.net/465736621/p/m/8/elektrode-za-sivi-liv-gus-e-ni-ci-2-5-4mm-geka~8731178.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-brusna-ploca-za-ostrenje-lanca-motorne-pile": {
+    "path": "assets/prod-brusna-ploca-za-ostrenje-lanca-motorne-pile.webp",
+    "label": "Brusna ploča za oštrenje lanca motorne pile",
+    "source_url": "https://api.ami.rs/storage/images/products/tocilo-200x20x20-25a-60k-metal-luga-medium--a6da057bb3eb4fbfe1b2e97067c6c4ae.webp",
+    "license": "Verified Store / Web (store)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-lepak-za-hidrauliku-i-navoje": {
+    "path": "assets/prod-lepak-za-hidrauliku-i-navoje.webp",
+    "label": "Lepak za hidrauliku i navoje",
+    "source_url": "https://api.ami.rs/storage/images/products/loc55-zaptivni-konac-160m-medium--d1ff0e2fbe24026d803e00cfa9afc913.webp",
+    "license": "Verified Store / Web (store)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pur-pjena-ljepilo-za-stiropor": {
+    "path": "assets/prod-pur-pjena-ljepilo-za-stiropor.webp",
+    "label": "Pur pjena / ljepilo za stiropor",
+    "source_url": "https://www.wobyhaus.co.rs/files/thumbs/files/images/slike_proizvoda/thumbs_400/H2857070_400_300px.jpg",
+    "license": "Verified Store / Web (wobyhaus)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-sprej-za-zavarivanje": {
+    "path": "assets/prod-sprej-za-zavarivanje.webp",
+    "label": "Sprej za zavarivanje",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/products/83500/3E%201250002.jpg",
+    "license": "Verified Store / Web (store)",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-dizna": {
+    "path": "assets/prod-dizna.webp",
+    "label": "Dizna",
+    "source_url": "https://vidam.hr/wp-content/uploads/2020/11/Kontaktna-provodnica-za-MIG-MAG-zavarivanje-%E2%8C%806mm.jpg.webp",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-zabica-za-sajlu-pocinkovana-inox-a2": {
+    "path": "assets/prod-zabica-za-sajlu-pocinkovana-inox-a2.webp",
+    "label": "Žabica za sajlu (pocinkovana / INOX A2)",
+    "source_url": "https://media.prodavnicaalata.rs/uploads/_content_products/600x600/zabica-za-sajlu-10mm-din-741-155492-977419.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
+    "width": 440,
+    "height": 330,
+    "pure_white_corners": true
+  },
+  "prod-pricvrsni-set-za-lavabo": {
+    "path": "assets/prod-pricvrsni-set-za-lavabo.webp",
+    "label": "Pričvrsni set za lavabo",
+    "source_url": "https://www.etaz.rs/imgProducts/4600/fischer-set-za-fiksiranje-umivaonika-wst.jpg",
+    "license": "Regional Hardware Catalog Product Photo",
     "width": 440,
     "height": 330,
     "pure_white_corners": true

@@ -1041,7 +1041,7 @@
               <div class="cat-dropdown-panel">
                 ${subs}
                 <button type="button" class="cat-dropdown-link cat-dropdown-all" data-cat="${esc(c.id)}">
-                  <span>Sve u kategoriji (${c.productCount})</span>
+                  <span>Sve u kategoriji</span>
                   <span>→</span>
                 </button>
               </div>
@@ -1210,23 +1210,15 @@
     if (!grid || !catalog) return;
 
     grid.innerHTML = catalog.categories
-      .map((c) => {
-        const previewSubs = c.subcategories.slice(0, 4).map((s) => `<span class="cat-card-pill">${esc(s.name)}</span>`).join("");
-        return `
+      .map((c) => `
           <button type="button" class="cat-card" data-cat="${escapeAttr(c.id)}">
             <div class="cat-card-img-wrap">
               <img src="${escapeAttr(getImgSrc(c.imgKey))}" alt="${escapeAttr(c.name)}" width="440" height="330" loading="lazy" decoding="async" />
             </div>
             <div class="cat-card-body">
               <h3 class="cat-card-title">${esc(c.name)}</h3>
-              <div class="cat-card-sublist">${previewSubs}</div>
-              <div class="cat-card-foot">
-                <span>${Number(c.productCount) || 0} artikala · ${Number(c.skuCount) || 0} dimenzija</span>
-                <span>Otvori →</span>
-              </div>
             </div>
-          </button>`;
-      })
+          </button>`)
       .join("");
   }
 

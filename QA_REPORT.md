@@ -2,22 +2,22 @@
 
 - **Izvorni Excel redovi (očišćeni od zaglavlja i zbirova):** 2581
 - **Spojeni globalni duplikati (popis):** 51
-- **Ukupno grupisanih proizvoda (roditelji + pojedinačni):** 971
+- **Ukupno grupisanih proizvoda (roditelji + pojedinačni):** 426
 - **Vijčana roba — konsolidovane porodice:** 109
 - **Ukupno jedinstvenih šifri / varijacija (SKU):** 3239 (`2530` popis `SAR-` + `709` dopunjeni komercijalni standard `SAR-STD-`)
-- **Jedinstvenih studijskih slika u upotrebi:** 92 / 93 odobrenih
-- **Proizvoda sa preciznim preporukama (cross-sell):** 957 / 971
+- **Jedinstvenih studijskih slika u upotrebi:** 350 / 403 odobrenih
+- **Proizvoda sa preciznim preporukama (cross-sell):** 405 / 426
 
 ## Raspodela po kategorijama
 
 | Kategorija | Proizvoda | Varijacija (SKU) |
 | :--- | ---: | ---: |
 | Vijčana roba | 109 | 1767 |
-| Ankeri, tiple i nitne | 70 | 203 |
-| Alat i oprema | 428 | 748 |
-| Okov i galanterija | 105 | 168 |
-| Potrošni materijal i oprema | 231 | 278 |
-| Sajle, lanci i teretni pribor | 28 | 75 |
+| Ankeri, tiple i nitne | 21 | 204 |
+| Alat i oprema | 124 | 746 |
+| Okov i galanterija | 62 | 168 |
+| Potrošni materijal i oprema | 96 | 279 |
+| Sajle, lanci i teretni pribor | 14 | 75 |
 
 ## Spojeni Excel duplikati
 
@@ -33,6 +33,7 @@
 - `SAR-1571` (*Pistolj za silikon*) → spojeno u `SAR-1015` (*Pištolj za silikon*)
 - `SAR-1579` (*Vijak DIN965 5X60*) → spojeno u `SAR-1215` (*Maš.vijak din965 5x60*)
 - `SAR-1618` (*KLIJESTA komb.3K 180mm*) → spojeno u `SAR-1617` (*KLIJESTA komb.3K 180mm*)
+- `SAR-1658` (*MAKAZE ZA LIM LIJEVE*) → spojeno u `SAR-1363` (*Skare za lim lijeve*)
 - `SAR-1770` (*VIJAK za drvo TX 6X150*) → spojeno u `SAR-1495` (*Vijak TX 30 6X150*)
 - `SAR-1228` (*Podloška inox M10*) → spojeno u `SAR-1908` (*PODL.125 A2 M10*)
 - `SAR-1946` (*VIJAK 7991 10,9 8X50*) → spojeno u `SAR-1160` (*Imbus vijak din 7991 8x50*)
@@ -40,8 +41,8 @@
 - `SAR-1967` (*Imbus vij.912 KV12.9 16X50*) → spojeno u `SAR-1263` (*Imbus din 912  12,9  16X50*)
 - `SAR-2005` (*MATICA DIN985 14X1.5*) → spojeno u `SAR-1901` (*MATICA 985 14X1,5*)
 - `SAR-2007` (*MATICA DIN 985 M18*) → spojeno u `SAR-1425` (*Matica DIN985 M18*)
-- `SAR-2013` (*KLIJ.ZA MASU*) → spojeno u `SAR-0964` (*Kliješta za masu*)
 - `SAR-2046` (*SILIKON SANITAR BIJELI*) → spojeno u `SAR-1628` (*Silikon SANITAR BIJELI*)
+- `SAR-2071` (*3-K KLIJESTA 180mm*) → spojeno u `SAR-1615` (*3K KLIJESTA 180mm*)
 - `SAR-2130` (*SABLON ZA OBILJEZAVANJE*) → spojeno u `SAR-1404` (*Sablon za obiljezavanje*)
 - `SAR-2134` (*SILIKON UKDM  BRAON*) → spojeno u `SAR-1607` (*Silikon UKDM braon*)
 - `SAR-2138` (*VIJAK 933 88 20X60*) → spojeno u `SAR-1252` (*Maš.vijak 8,8 M20x60*)
@@ -69,6 +70,5 @@
 - `SAR-2521` (*Ravna podloska A2 M10*) → spojeno u `SAR-1908` (*PODL.125 A2 M10*)
 - `SAR-2545` (*Lim vijak S.G. 4,2x19*) → spojeno u `SAR-2325` (*Lim vijak s.g. 4,2x19*)
 - `SAR-2566` (*Speed TX 5x60*) → spojeno u `SAR-1978` (*Vijak TX20 5x60*)
-- `SAR-2568` (*Pop nitna bijela 3,2x10*) → spojeno u `SAR-1583` (*Popnitna Bijela 3,2x10*)
 - `SAR-2584` (*7995 A2 4,5x35*) → spojeno u `SAR-1964` (*VIJAK 7995 TX20 4,5X35 A2*)
 - `SAR-2588` (*Speed 4x50*) → spojeno u `SAR-1776` (*VIJ.ZA DRVO TX20 4X50*)

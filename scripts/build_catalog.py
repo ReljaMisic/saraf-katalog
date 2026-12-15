@@ -41,6 +41,8 @@ OUT_DIR = "/home/antigravity/saraf-katalog"
 PLAN_PATH = os.path.join(OUT_DIR, "scripts", "warehouse_catalog_plan.json")
 IMAGE_SPEC_PATH = os.path.join(OUT_DIR, "scripts", "engineer_image_spec.json")
 MANIFEST_PATH = os.path.join(OUT_DIR, "scripts", "asset_manifest.json")
+OVERRIDES_PATH = os.path.join(OUT_DIR, "scripts", "user_image_overrides.json")
+from non_fastener_consolidation import consolidate_non_fastener, NON_FASTENER_ALIAS_HINTS
 JSON_OUT = os.path.join(OUT_DIR, "data", "catalog.json")
 CSV_OUT_DATA = os.path.join(OUT_DIR, "data", "Katalog_Saraf_WooCommerce_Clean.csv")
 CSV_OUT_LEGACY = os.path.join(OUT_DIR, "Katalog_WooCommerce_v3_CLEAN.csv")
@@ -1957,6 +1959,12 @@ def assign_precision_cross_sells(products: list, plan: dict):
         "Trake, vezice i šelne": lambda p: ["odvijac-ravni", "klijesta-komb-3k", "crijevo-vazduh-pu"],
         "Baterije i osvetljenje": lambda p: ["rukavica", "metar-tesarski"],
         "Ostala oprema i domaćinstvo": lambda p: ["selna", "traka-teflon" if "traka-teflon" in valid_ids else "izolir-traka"],
+        "Ankeri za beton": lambda p: ["burgija-za-beton-sds-plus", "kljuc-o-v", "podloska-ravna-din-125"] if "kljuc-o-v" in valid_ids else ["burgija-za-beton-sds-plus", "okasto-vilasti-kljuc", "podloska-ravna-din-125"],
+        "Najlonski i udarni tiplovi": lambda p: ["burgija-za-beton-sds-plus", "vijak-za-drvo-sestougaoni-din-571", "odvijac-pz2"],
+        "Pop nitne i zakovice": lambda p: ["klijesta-za-pop-nitne-i-pop-matice", "burgija-hss-co", "naocare-eco-light-pro"],
+        "Sajle i lanci": lambda p: ["zabica-za-sajlu-pocinkovana-inox-a2", "spaner-zatezac-za-sajlu-i-zicu-din-1480", "karabinjer"],
+        "Španeri i karabinjeri": lambda p: ["celicna-sajla-inox", "zabica-za-sajlu-pocinkovana-inox-a2", "skopac-za-lanac-i-sajlu"],
+        "Žabice, škopci i kuke": lambda p: ["celicna-sajla-inox", "spaner-zatezac-za-sajlu-i-zicu-din-1480", "karabinjer"],
     }
 
     for p in products:
@@ -1997,12 +2005,15 @@ def assign_precision_cross_sells(products: list, plan: dict):
                                 break
                     if not cand:
                         cand = entry.get("fallback")
+                if cand:
+                    cand = NON_FASTENER_ALIAS_HINTS.get(cand, cand)
                 if cand and cand != p["id"] and cand in valid_ids and cand not in resolved:
                     resolved.append(cand)
-        else:
+        if len(resolved) < 2:
             fn = non_vij_fallback.get(p["subcat"])
             if fn:
                 for cand in fn(p):
+                    cand = NON_FASTENER_ALIAS_HINTS.get(cand, cand)
                     if cand != p["id"] and cand in valid_ids and cand not in resolved:
                         resolved.append(cand)
 
@@ -2064,8 +2075,13 @@ def main():
                     parsed["l_num"] = 2000.0
         else:
             target_id = None
-            parent_title = build_parent_title(parsed)
-            dim_label = parsed["dim_label"]
+            raw_base = parsed.get("base_name") or build_parent_title(parsed)
+            c_title, c_subcat, c_var = consolidate_non_fastener(
+                cat_id, subcat, raw_base, parsed["dim_label"], r["raw_name"]
+            )
+            subcat = c_subcat
+            parent_title = c_title
+            dim_label = c_var
 
         cleaned_records.append(
             {
@@ -2296,6 +2312,28 @@ def main():
             }
         )
 
+    # Apply persistent user image overrides (split-group rules + per-product ID overrides)
+    if os.path.exists(OVERRIDES_PATH):
+        with open(OVERRIDES_PATH, "r", encoding="utf-8") as ovf:
+            user_overrides = json.load(ovf)
+        by_group_rules = user_overrides.get("byGroupRules", [])
+        by_product_id = user_overrides.get("byProductId", {})
+        for rule in by_group_rules:
+            r_key = rule.get("imgKey")
+            if not r_key:
+                continue
+            r_cat = rule.get("catId")
+            r_pids = set(rule.get("productIds") or [])
+            r_pat = re.compile(rule["pattern"], re.IGNORECASE) if rule.get("pattern") else None
+            for p in products:
+                if r_cat and p["catId"] != r_cat:
+                    continue
+                if p["id"] in r_pids or (r_pat and r_pat.search(p["name"])):
+                    p["imgKey"] = r_key
+        for p in products:
+            if p["id"] in by_product_id and by_product_id[p["id"]]:
+                p["imgKey"] = by_product_id[p["id"]]
+
     cat_order = {c["id"]: i for i, c in enumerate(CATEGORIES)}
     products.sort(key=lambda p: (cat_order.get(p["catId"], 99), -len(p["variations"]), p["name"]))
 
@@ -2303,10 +2341,12 @@ def main():
     assign_precision_cross_sells(products, plan)
 
     # Build clean imageMap exclusively from approved manifest keys (ZERO deprecated keys)
-    approved_keys = set(image_spec["metadata"]["keptApprovedKeys"]) | set(
-        image_spec["metadata"]["newOrReplacedApprovedKeys"]
-    )
     deprecated_keys = set(image_spec["metadata"]["deprecatedRemovedKeys"])
+    approved_keys = (
+        set(image_spec["metadata"]["keptApprovedKeys"])
+        | set(image_spec["metadata"]["newOrReplacedApprovedKeys"])
+        | (set(manifest.keys()) - deprecated_keys)
+    )
 
     image_map = {
         "hero": "assets/hero-fasteners.webp",
