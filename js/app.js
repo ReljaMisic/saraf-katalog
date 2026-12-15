@@ -2,7 +2,7 @@
   "use strict";
 
   const STORAGE_KEY = "saraf_inquiry_v1";
-  const ASSET_VERSION = "20261215v2";
+  const ASSET_VERSION = "20261215v3";
   const PER_PAGE = 24;
   const MAX_SEARCH_LEN = 120;
   const MAX_HASH_LEN = 256;
@@ -13,6 +13,12 @@
   const SAFE_IMG_PATH_RE = /^assets\/[a-zA-Z0-9._-]+\.(?:webp|png|jpe?g)(?:\?v=[a-zA-Z0-9._-]+)?$/i;
   const ALLOWED_FACETS = new Set(["diams", "lenRanges", "standards", "strengths", "materials"]);
   const SR_COLLATOR = new Intl.Collator("sr", { sensitivity: "base", numeric: true });
+  const SHOP_CONTACT = {
+    phoneDisplay: "",
+    phoneHref: "",
+    whatsappNumber: "",
+    email: "",
+  };
   const VERIFIED_DIN_SET = new Set([
     "DIN 933", "DIN 931", "DIN 912", "DIN 7991", "DIN 965",
     "DIN 934", "DIN 985", "DIN 125", "DIN 9021", "DIN 975",
@@ -1276,7 +1282,7 @@
           <button type="button" class="product-thumb-btn" data-product-id="${escapeAttr(p.id)}" aria-label="Detalji za ${escapeAttr(p.name)}">
             <img src="${escapeAttr(getImgSrc(p.imgKey))}" alt="${escapeAttr(p.name)}" width="440" height="330" loading="lazy" decoding="async" />
           </button>
-          <div class="card-img-note">Slika je informativnog karaktera</div>
+          <div class="card-img-note">Slika je informativnog karaktera · za proizvođača i cijenu pošaljite upit ili nas pozovite</div>
         </div>
         <div class="product-body">
           <div class="product-main-col">
@@ -1669,7 +1675,81 @@
     }
   }
 
-  function renderSidebarFacets(baseList) {
+  function getAllowedFacetsForContext() {
+    const cat = state.catId;
+    const sub = state.subcat;
+
+    if (cat === "vijcana-roba") {
+      return {
+        diams: true,
+        diamTitle: "Prečnik / Navoj",
+        lengths: sub !== "Matice i navrtke" && sub !== "Podloške",
+        standards: true,
+        strengths: true,
+        materials: true,
+      };
+    }
+    if (cat === "ankeri-tiple-nitne") {
+      return {
+        diams: true,
+        diamTitle: "Prečnik",
+        lengths: true,
+        standards: false,
+        strengths: false,
+        materials: true,
+      };
+    }
+    if (cat === "sajle-lanci") {
+      return {
+        diams: true,
+        diamTitle: "Prečnik / Veličina",
+        lengths: false,
+        standards: true,
+        strengths: false,
+        materials: true,
+      };
+    }
+    if (cat === "alat-oprema") {
+      return {
+        diams: sub === "Burgije, boreri i krune",
+        diamTitle: "Prečnik burgije",
+        lengths: false,
+        standards: false,
+        strengths: false,
+        materials: false,
+      };
+    }
+    if (cat === "okov-galanterija" || cat === "potrosni-materijal") {
+      return {
+        diams: false,
+        diamTitle: "Prečnik / Navoj",
+        lengths: false,
+        standards: false,
+        strengths: false,
+        materials: false,
+      };
+    }
+
+    // "Sve kategorije" (root catalog or global search)
+    return {
+      diams: false,
+      diamTitle: "Prečnik / Navoj",
+      lengths: false,
+      standards: true,
+      strengths: true,
+      materials: true,
+    };
+  }
+
+  function pruneDisallowedFacets(allowed) {
+    if (!allowed.diams) state.diams.clear();
+    if (!allowed.lengths) state.lenRanges.clear();
+    if (!allowed.standards) state.standards.clear();
+    if (!allowed.strengths) state.strengths.clear();
+    if (!allowed.materials) state.materials.clear();
+  }
+
+  function renderSidebarFacets(baseList, allowed = getAllowedFacetsForContext()) {
     const diamCounts = new Map();
     const lenCounts = new Map();
     const stdCounts = new Map();
@@ -1677,21 +1757,37 @@
     const matCounts = new Map();
 
     baseList.forEach((p) => {
-      p._diams.forEach((d) => diamCounts.set(d, (diamCounts.get(d) || 0) + 1));
-      p._lenRanges.forEach((lr) => lenCounts.set(lr, (lenCounts.get(lr) || 0) + 1));
-      if (p.standard) stdCounts.set(p.standard, (stdCounts.get(p.standard) || 0) + 1);
-      if (p.strength) strCounts.set(p.strength, (strCounts.get(p.strength) || 0) + 1);
-      if (p.material) matCounts.set(p.material, (matCounts.get(p.material) || 0) + 1);
+      if (allowed.diams) {
+        p._diams.forEach((d) => diamCounts.set(d, (diamCounts.get(d) || 0) + 1));
+      }
+      if (allowed.lengths) {
+        p._lenRanges.forEach((lr) => lenCounts.set(lr, (lenCounts.get(lr) || 0) + 1));
+      }
+      if (allowed.standards && p.standard) {
+        stdCounts.set(p.standard, (stdCounts.get(p.standard) || 0) + 1);
+      }
+      if (allowed.strengths && p.strength) {
+        strCounts.set(p.strength, (strCounts.get(p.strength) || 0) + 1);
+      }
+      if (allowed.materials && p.material) {
+        matCounts.set(p.material, (matCounts.get(p.material) || 0) + 1);
+      }
     });
 
-    // 1. Prečnik / Navoj pill grid (Fabory / Würth style)
+    // 1. Prečnik / Navoj pill grid (context-aware)
     const diamBlock = $("#filter-diam-block");
     const diamContainer = $("#filter-diams");
     const diamHint = $("#filter-diam-hint");
+    const diamTitle = $("#filter-diam-title");
+    if (diamTitle) {
+      diamTitle.textContent = allowed.diamTitle || "Prečnik / Navoj";
+    }
     if (diamBlock && diamContainer) {
-      const sortedDiams = sortDiamLabels([...diamCounts.keys()]);
-      if (sortedDiams.length === 0) {
+      const sortedDiams = allowed.diams ? sortDiamLabels([...diamCounts.keys()]) : [];
+      if (!allowed.diams || sortedDiams.length === 0) {
         diamBlock.hidden = true;
+        diamContainer.innerHTML = "";
+        if (diamHint) diamHint.textContent = "";
       } else {
         diamBlock.hidden = false;
         if (diamHint) {
@@ -1711,13 +1807,16 @@
       }
     }
 
-    // 2. Dužina pill grid
+    // 2. Dužina pill grid (context-aware)
     const lenBlock = $("#filter-len-block");
     const lenContainer = $("#filter-lengths");
     if (lenBlock && lenContainer) {
-      const activeBuckets = LENGTH_BUCKETS.filter((b) => (lenCounts.get(b) || 0) > 0);
-      if (activeBuckets.length === 0) {
+      const activeBuckets = allowed.lengths
+        ? LENGTH_BUCKETS.filter((b) => (lenCounts.get(b) || 0) > 0)
+        : [];
+      if (!allowed.lengths || activeBuckets.length === 0) {
         lenBlock.hidden = true;
+        lenContainer.innerHTML = "";
       } else {
         lenBlock.hidden = false;
         lenContainer.innerHTML = activeBuckets
@@ -1735,13 +1834,19 @@
     }
 
     // 3. Checkbox groups: Standard, Klasa čvrstoće, Materijal
-    const renderCheckGroup = (blockSel, listSel, countsMap, selectedSet, facetType) => {
+    const renderCheckGroup = (blockSel, listSel, isAllowed, countsMap, selectedSet, facetType) => {
       const block = $(blockSel);
       const container = $(listSel);
       if (!block || !container) return;
+      if (!isAllowed) {
+        block.hidden = true;
+        container.innerHTML = "";
+        return;
+      }
       const entries = [...countsMap.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
       if (entries.length === 0) {
         block.hidden = true;
+        container.innerHTML = "";
         return;
       }
       block.hidden = false;
@@ -1757,13 +1862,16 @@
         .join("");
     };
 
-    renderCheckGroup("#filter-std-block", "#filter-standards", stdCounts, state.standards, "standards");
-    renderCheckGroup("#filter-str-block", "#filter-strengths", strCounts, state.strengths, "strengths");
-    renderCheckGroup("#filter-mat-block", "#filter-materials", matCounts, state.materials, "materials");
+    renderCheckGroup("#filter-std-block", "#filter-standards", allowed.standards, stdCounts, state.standards, "standards");
+    renderCheckGroup("#filter-str-block", "#filter-strengths", allowed.strengths, strCounts, state.strengths, "strengths");
+    renderCheckGroup("#filter-mat-block", "#filter-materials", allowed.materials, matCounts, state.materials, "materials");
   }
 
   function renderCatalogView() {
     if (!catalog) return;
+
+    const allowedFacets = getAllowedFacetsForContext();
+    pruneDisallowedFacets(allowedFacets);
 
     const cat = state.catId ? catMap.get(state.catId) : null;
     const bc = $("#catalog-breadcrumbs");
@@ -1797,7 +1905,7 @@
     renderSubcatControls();
 
     const baseList = getBaseFilteredProducts();
-    renderSidebarFacets(baseList);
+    renderSidebarFacets(baseList, allowedFacets);
 
     const filtered = sortProducts(applyFacetFilters(baseList));
     const total = filtered.length;
@@ -2247,7 +2355,7 @@
         </button>`;
 
     const photoDisclaimerHtml = !isDinTab
-      ? `<p class="photo-disclaimer">Fotografija je informativnog karaktera — stvarni izgled proizvoda može se neznatno razlikovati po završnici ili pakovanju.</p>`
+      ? `<p class="photo-disclaimer">Fotografija je informativnog karaktera — za tačnog proizvođača i cijenu pošaljite upit ili nas još brže pozovite telefonom.</p>`
       : "";
 
     const mediaTabsHtml = hasDin
@@ -2668,6 +2776,31 @@
         return;
       }
 
+      // Homepage quick-access shortcuts & inquiry drawer triggers
+      const quickDinBtn = target.closest("[data-quick-din]");
+      if (quickDinBtn) {
+        const stdVal = quickDinBtn.dataset.quickDin;
+        if (stdVal) {
+          openCategory("vijcana-roba", null);
+          state.standards.add(stdVal);
+          state.page = 1;
+          renderCatalogView();
+        }
+        return;
+      }
+      if (target.closest("[data-quick-inox]")) {
+        openCategory("vijcana-roba", null);
+        state.materials.add("A2 (Prohrom)");
+        state.materials.add("A4 (Prohrom)");
+        state.page = 1;
+        renderCatalogView();
+        return;
+      }
+      if (target.closest("[data-open-inquiry]")) {
+        openInquiryDrawer();
+        return;
+      }
+
       // Category / Subcategory clicks (top bar, dropdown, home cards, footer, mobile)
       const catBtn = target.closest("[data-cat]");
       if (catBtn) {
@@ -2903,7 +3036,11 @@
       if (target.closest("#inquiry-wa-btn")) {
         if (inquiryItems.length === 0) return;
         const text = buildInquiryText();
-        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+        const waNum = sanitizeText(SHOP_CONTACT.whatsappNumber, 24).replace(/[^\d]/g, "");
+        const waUrl = waNum
+          ? `https://wa.me/${waNum}?text=${encodeURIComponent(text)}`
+          : `https://wa.me/?text=${encodeURIComponent(text)}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
         return;
       }
       if (target.closest("#inquiry-viber-btn")) {
@@ -2916,7 +3053,9 @@
         if (inquiryItems.length === 0) return;
         const text = buildInquiryText();
         const subject = "Upit za ponudu — TR. Šaraf Bijeljina";
-        window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+        const emailTo = sanitizeText(SHOP_CONTACT.email, 120);
+        const mailTarget = emailTo ? encodeURIComponent(emailTo) : "";
+        window.location.href = `mailto:${mailTarget}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
         return;
       }
 

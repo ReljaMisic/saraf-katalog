@@ -2783,8 +2783,8 @@
   "prod-lemilica-elektricna-sa-drvenom-drskom-6-el": {
     "path": "assets/prod-lemilica-elektricna-sa-drvenom-drskom-6-el.webp",
     "label": "Lemilica električna sa drvenom drškom (6 el.)",
-    "source_url": "https://media.prodavnicaalata.rs/uploads/Ersa%20slike/l-ersa-550mz-550w5b55e792b6de1.jpg",
-    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "source_url": "user://upload/prod-lemilica-elektricna-sa-drvenom-drskom-6-el",
+    "license": "User Supplied Asset",
     "width": 440,
     "height": 330,
     "pure_white_corners": true
@@ -3143,8 +3143,8 @@
   "prod-gorionik-za-co2-zavarivanje-15ak-24kd": {
     "path": "assets/prod-gorionik-za-co2-zavarivanje-15ak-24kd.webp",
     "label": "Gorionik za CO2 zavarivanje (15AK / 24KD)",
-    "source_url": "https://media.prodavnicaalata.rs/uploads/products/84762/ESAB%20158000.webp",
-    "license": "Verified Hardware Store / Public Web (prodavnicaalata)",
+    "source_url": "user://upload/prod-gorionik-za-co2-zavarivanje-15ak-24kd",
+    "license": "User Supplied Asset",
     "width": 440,
     "height": 330,
     "pure_white_corners": true
@@ -3170,8 +3170,8 @@
   "prod-nipl-mazalica-h1": {
     "path": "assets/prod-nipl-mazalica-h1.webp",
     "label": "Nipl mazalica H1",
-    "source_url": "https://api.ami.rs/storage/images/products/mazalica-ravna-gl-sestougaona-m-8x1-medium--948ef1cfc19ee3c3a3079c02907f7e7c.webp",
-    "license": "Verified Hardware Store / Public Web (ami)",
+    "source_url": "user://upload/prod-nipl-mazalica-h1",
+    "license": "User Supplied Asset",
     "width": 440,
     "height": 330,
     "pure_white_corners": true
